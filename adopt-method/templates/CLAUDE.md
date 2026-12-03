@@ -33,6 +33,10 @@ Before working, read `[status path, default docs/status.md]`. Area details live 
 - Tests: `testing` skill. Security: `security` skill. Data: `data-migration` skill.
 - Architecture decisions: ADRs in `[agreed path, default docs/decisions/]`.
 - The status file is the current state, not a history.
+- If the owner asks to understand something technical: plain explanation first, detail
+  only if asked; an example from this project's code or structure; the official source.
+  No file is modified while explaining. If it leads to a decision, add it to the BACKLOG
+  or propose an ADR.
 
 ## 6. Code and structure
 - [Agreed structure and its source; per-area rules in `.claude/rules/`.]
