@@ -1,0 +1,84 @@
+---
+name: testing
+description: Method for deciding what to test, how to write each test, how to protect existing code with characterization tests, and how to audit a bloated suite. Use when building a plan's test list, when writing or reviewing tests, and when cleaning up the suite of an existing project.
+---
+
+# Testing
+
+## Sources
+- Beck, K. (2019). *Test Desiderata*.
+- Winters, Manshreck and Wright (2020). *Software Engineering at Google*, ch. 11 to 14.
+- Khorikov, V. (2020). *Unit Testing Principles, Practices, and Patterns*.
+- Feathers, M. (2004). *Working Effectively with Legacy Code*, ch. 13 (characterization).
+- Google Testing Blog (2020). *Code Coverage Best Practices*.
+- Fowler, M. (2012). *TestCoverage*, martinfowler.com.
+- Petrović, Ivanković, Fraser and Just (2021). *Practical Mutation Testing at Scale*,
+  IEEE TSE (mutation testing on the diff).
+- Savoia and Evans (2007), CRAP metric, original threshold 30; Martin, ub-mode (2026),
+  stricter variant < 10. The owner chooses the threshold.
+- Fowler, M. *ContractTest*, martinfowler.com (contracts between services).
+
+Concrete tools (runner, coverage, mutation) are chosen per stack with the procedure in
+`adopt-method/stack.md`.
+
+## 1. Main rule
+A test exists because it protects a behavior someone cares about. Every test is justified
+by an acceptance criterion (`AC-n`) or a risk (`R-n`). A test is never written to raise
+coverage.
+
+## 2. What to test (Khorikov)
+| Kind of code | What to do |
+|---|---|
+| Domain and algorithms (money, taxes, rules) | Unit tests, the bulk of them |
+| Code that only coordinates (controllers, routes, views) | A few integration tests |
+| Trivial (accessors, data structures, direct mappings) | Not tested |
+| Complex and with many dependencies | Refactor before testing |
+
+Always, when the change touches it: money, permissions, data isolation between users or
+companies, idempotency, data migrations.
+
+## 3. How to write it
+- Every test meets Beck's properties (isolated, deterministic, fast, readable,
+  behavioral and structure-insensitive).
+- Behaviors, not methods (Google, ch. 12). A name that states the behavior.
+- Given / When / Then. No logic in the test; literal values.
+- State over interaction; test doubles only for uncontrolled external dependencies. The
+  project's own database is tested for real when the stack allows it.
+- One owning test per rule; variants parameterized.
+- Deterministic: clock and randomness injected, no network dependency.
+
+## 4. Scope and size
+By scope, Google gives a very rough guide: 80% unit, 15% integration, 5% end-to-end
+(ch. 11). Test data: built in the test or with factories; never production copies
+without scrubbing personal data. Between frontend and backend, or between services, a
+contract test catches when one side breaks the other (Fowler, *ContractTest*). **Large or
+slow tests** (volume, performance) are tagged separately and do not run in the normal
+suite; their latest result is kept as evidence with date and commit (Google, ch. 14).
+
+## 5. Coverage
+- Measured on the lines of the change. Google: 60% acceptable, 75% commendable, 90%
+  exemplary for the project; per commit, 90% as a floor and 99% reasonable; there is no
+  universal ideal number, and legacy code improves gradually (2020).
+- "Total coverage never goes down" is a project convention, to be decided with an ADR.
+- Fowler expects high values from well-designed tests and distrusts requiring 100%.
+- Coverage points at gaps; it does not justify tests.
+
+## 6. Report-only checks
+Mutation testing on the diff in critical modules, complexity (CRAP), duplication. A
+finding is resolved by splitting, deleting code or proposing a criterion; never with an
+automatic test.
+
+## 7. Existing code
+- Before modifying code without reliable tests: **characterization tests**
+  (`characterization.md`).
+- To clean up a bloated suite: **audit** (`suite-audit.md`).
+
+## 8. Warning signs
+- Change detectors: tests that copy configuration or lists from the code verbatim.
+- Nearly identical tests → parameterize.
+- Breaks on refactoring without behavior change → implementation test.
+- Nobody knows what it protects → delete. Flaky → fix or delete in the same cycle.
+
+## 9. Reviewing the list
+The goldfish and the reviewer apply sections 1 to 4 and 8. Also: each test's layer is the
+lowest one that verifies the behavior.

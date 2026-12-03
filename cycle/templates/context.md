@@ -1,0 +1,20 @@
+# NNN. Context
+
+Written by the main session before calling the planner. It is everything the planner
+will know about the conversation.
+
+## Goal
+What the owner wants and why.
+
+## Agreed
+- 
+
+## Constraints
+- (dates, compatibility, data, budget, what must not be touched)
+
+## Ruled out
+- (options considered and why not)
+
+## Skills that apply
+- testing
+- [security | data-migration, if applicable]
