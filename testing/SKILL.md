@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Method for deciding what to test, how to write each test, how to protect existing code with characterization tests, and how to audit a bloated suite. Use when building a plan's test list, when writing or reviewing tests, and when cleaning up the suite of an existing project.
+description: "Decide what to test and how, characterize legacy code and audit bloated suites. Use when building a test list, writing or reviewing tests, or cleaning up a suite."
 ---
 
 # Testing

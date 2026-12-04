@@ -1,6 +1,6 @@
 ---
 name: data-migration
-description: Safe database migrations in new or existing projects - schema baseline, parallel changes (expand, migrate, contract), backup with a tested restore, locking cost and post-migration validation. Use when planning or reviewing any schema or data change.
+description: "Safe schema and data changes: baseline, expand-migrate-contract, tested backup, locking cost and validation. Use when planning or reviewing any database change."
 ---
 
 # Data migration

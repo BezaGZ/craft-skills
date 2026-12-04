@@ -1,6 +1,6 @@
 ---
 name: cycle
-description: Work cycle with the Elephant-Goldfish model - context, specification, plan, TDD, verification, review without context, close and release. Use when starting any task that adds behavior or touches data, money, permissions or security, in any project that has adopted the method.
+description: "Work cycle with the Elephant-Goldfish model: context, spec, plan, TDD, review without context, close. Use for tasks that add behavior or touch data, money, permissions or security."
 ---
 
 # Work cycle
@@ -31,6 +31,14 @@ do not ask the owner: they return results, options and questions.
 **Elephant** = `planner`; its context is `context.md`, written by the main session.
 **Goldfish** = `goldfish` and `code-reviewer`: they only read what they are pointed to.
 Whoever writes does not review their own work. Agent templates in `agents/`.
+
+The main session appends every review's findings to `docs/spec/NNN-topic/review.md`.
+
+**Where the agents live.** In Claude Code they are files in the project's
+`.claude/agents/`, copied by `/adopt-method`; if they are missing, stop and suggest
+running `/adopt-method` first. In a claude.ai chat there is no `.claude/agents/`: launch
+each one as a subagent whose prompt is the body of its file in `agents/`, plus the fixed
+message of its step.
 
 **Neither the agents nor the main session write to git.** The `delivery` skill hands over
 the commands and the owner runs them.

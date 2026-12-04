@@ -1,6 +1,6 @@
 ---
 name: adopt-method
-description: Adopts the working method (Elephant-Goldfish cycle, justified tests, security, deliveries, data migrations) in a new or existing project on any stack. Interviews, diagnoses without changing anything, proposes a staged plan and, with approval, creates or edits the method's files in the repository.
+description: "Adopts the working method in a new or existing project on any stack: interview, read-only diagnosis, staged plan and, with approval, the method's files."
 disable-model-invocation: true
 ---
 
@@ -52,11 +52,13 @@ disable-model-invocation: true
   memory.
 - `.claude/rules/` per area, with `paths:` when applicable: git, dependencies and one per
   part of the stack, written from the official documentation found.
-- `.claude/agents/` copied from `${CLAUDE_SKILL_DIR}/../cycle/agents/`, with `model` set
-  as agreed in the interview. If that folder does not exist, stop and report that the
-  `cycle` skill is missing.
+- In Claude Code: `.claude/agents/` copied from `${CLAUDE_SKILL_DIR}/../cycle/agents/`,
+  with `model` set as agreed in the interview. If that folder does not exist, stop and
+  report that the `cycle` skill is missing. In a claude.ai chat, skip this step: the
+  `cycle` skill launches the agents as subagents.
 - Git lock (`templates/settings-git.json` + `templates/git_guard.py`) if the owner asks
-  for it. Requires `python3` and Claude Code v2.1.295 or later (`onFailure`). Mandatory
+  for it: the settings are merged into `.claude/settings.json` and the script is copied
+  to `.claude/hooks/git_guard.py`. Requires `python3` and Claude Code v2.1.295 or later (`onFailure`). Mandatory
   warning: it is a local aid that only covers the Bash tool, not a security boundary;
   the real barrier is branch protection on the server.
 

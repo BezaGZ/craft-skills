@@ -1,6 +1,6 @@
 ---
 name: delivery
-description: Delivery assistant. Use when the owner wants to save changes, propose them to the main branch, publish a release or deploy ("I want to push what I did", "I want to cut a release"). Reads the git state without modifying it, explains the changes and hands over the commands for the owner to run.
+description: "Guided commits, pull requests, releases and deployments: reads git without changing it, explains, and hands over the commands. Use when saving, proposing or releasing work."
 ---
 
 # Delivery

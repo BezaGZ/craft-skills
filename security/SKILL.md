@@ -1,6 +1,6 @@
 ---
 name: security
-description: Security requirements and checklist based on OWASP ASVS 5.0 and OWASP Top 10:2025, with a guide to rebuilding users and passwords in existing systems. Use when specifying or reviewing changes that touch authentication, permissions, personal data, money, secrets, uploaded files or external services.
+description: "Security checklist from OWASP ASVS 5.0 and Top 10:2025, plus migrating users and passwords. Use for changes touching auth, permissions, personal data, money or secrets."
 ---
 
 # Security
