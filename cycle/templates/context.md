@@ -3,6 +3,9 @@
 Written by the main session before calling the planner. It is everything the planner
 will know about the conversation.
 
+## The owner's request, in their words
+> (copy it as written, not summarized)
+
 ## Goal
 What the owner wants and why.
 

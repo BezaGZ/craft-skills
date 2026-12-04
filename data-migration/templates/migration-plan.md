@@ -27,6 +27,7 @@
 - If it fails in the expand phase:
 - If it fails in the migrate phase:
 - Point of no return (after contracting):
+- Rollback tested (date, environment):
 
 ## Validation
 | Check | Before | After |

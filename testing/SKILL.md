@@ -46,6 +46,8 @@ companies, idempotency, data migrations.
   project's own database is tested for real when the stack allows it.
 - One owning test per rule; variants parameterized.
 - Deterministic: clock and randomness injected, no network dependency.
+- A disposable test database, separate from development, with a guard that refuses to
+  run against any other (house rule).
 
 ## 4. Scope and size
 By scope, Google gives a very rough guide: 80% unit, 15% integration, 5% end-to-end
@@ -80,5 +82,6 @@ automatic test.
 - Nobody knows what it protects → delete. Flaky → fix or delete in the same cycle.
 
 ## 9. Reviewing the list
-The goldfish and the reviewer apply sections 1 to 4 and 8. Also: each test's layer is the
+The code reviewer applies sections 1 to 4 and 8; the goldfish only checks what
+`goldfish.md` lists. Also: each test's layer is the
 lowest one that verifies the behavior.

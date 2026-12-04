@@ -27,6 +27,8 @@ and only confirmed. Each question states what its answer changes.
    → They are edited or their paths respected; never duplicated.
 
 ## Round 3 — Way of working
+(Ask also: is there something that is easy to get wrong in this project, such as dates,
+money or units? → `CLAUDE.md` §7 and, if it repeats, a project skill.)
 8. Language of the conversation, the code, the documentation and the commits?
 9. Is the folder structure kept or should it evolve?
    → If it evolves, options from `architecture.md`.
@@ -38,9 +40,17 @@ and only confirmed. Each question states what its answer changes.
     → Weight of human reviews and of the repository server.
 12. Which pieces to adopt? (testing, security, delivery, data migration, dependency
     policy, extra agents). The Elephant-Goldfish cycle is always included.
-13. Working practices? Strict TDD or tests after the code; criteria as Given / When /
-    Then or as a list; is there a user interface, and is it multilingual?
-    → Spec and plan templates and definition of done.
-14. Which models per agent, and what budget?
+13. Working practices? Strict TDD or tests after the code; acceptance criteria as Given /
+    When / Then (North, 2006) or EARS (Mavin et al., 2009); is there a user interface, and is it multilingual?
+    → `CLAUDE.md` §5, spec and plan templates, and definition of done.
+
+## Round 4 — Rules and delivery
+14. Is this a client project? Should the delivered repository exclude `docs/`, `.claude/`
+    and the instructions? Are there folders with real data that must never be read?
+    → Clean delivery copy and forbidden paths in `CLAUDE.md`.
+15. Which optional rules from `standard-rules.md` do you want? Show them grouped, with
+    the reason and source of each; skip the ones already answered in 13 and 14.
+    → `CLAUDE.md` and `.claude/rules/`.
+16. Which models per agent, and what budget?
     → Each agent's `model` field. Suggestion: the strongest model for the planner and
     for the reviewer on full-level cycles; measure usage during the first cycles.

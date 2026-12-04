@@ -1,7 +1,6 @@
 # Current status
 
-The project's current state. Not a history (git is for that). Short: fits on one screen
-(house rule).
+The project's current state. Not a history (git is for that). At most 40 lines (house rule).
 
 ## Phase
 [What stage the project is in.]

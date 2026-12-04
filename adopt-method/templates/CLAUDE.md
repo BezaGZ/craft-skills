@@ -2,7 +2,8 @@
 
 [One or two lines: what the system is and its stack.]
 
-Before working, read `[status path, default docs/status.md]`. Area details live in
+Before working, read `[status path, default docs/status.md]`. Document index:
+`docs/README.md`. Area details live in
 `.claude/rules/` and procedures in the skills (loaded when they apply).
 
 ## 1. Main rule
@@ -30,6 +31,7 @@ Before working, read `[status path, default docs/status.md]`. Area details live 
 ## 5. Way of working
 - Nothing is built without an agreed scope (Sommerville, 2015, ch. 4).
 - Changes with new behavior follow the `cycle` skill (elephant and goldfish).
+- Acceptance criteria: [Given / When / Then | EARS].
 - Tests: `testing` skill. Security: `security` skill. Data: `data-migration` skill.
 - Architecture decisions: ADRs in `[agreed path, default docs/decisions/]`.
 - The status file is the current state, not a history.
@@ -39,10 +41,24 @@ Before working, read `[status path, default docs/status.md]`. Area details live 
   or propose an ADR.
 
 ## 6. Code and structure
-- [Agreed structure and its source; per-area rules in `.claude/rules/`.]
+- [Agreed structure and its source; per-area rules in `.claude/rules/`, each with its
+  verification commands.]
 - Names that say what they do; comments only for the why.
 - No dead code, no magic numbers (Martin, *Clean Code*, 2008, ch. 17).
 
-## 7. Data and security
+## 7. Known traps
+[What is easy to get wrong and an agent cannot deduce from the code. Link the project
+skill if there is one.]
+
+## 8. Limits
+- Always: [what it does without asking].
+- Ask first: everything in §1, plus [project-specific, e.g. data format changes].
+- Never: [what it must not touch].
+
+## 9. Verification
+- [Exact commands to run tests, lint, types and build, copy-ready.]
+
+## 10. Data and security
 - No real data outside production; no personal data or secrets in logs.
+- Never read: [forbidden paths with real data, if any].
 - No new dependency without approval (`.claude/rules/dependencies.md`).

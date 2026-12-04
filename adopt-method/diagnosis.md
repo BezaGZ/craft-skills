@@ -18,6 +18,7 @@ format) only with approval and in a local or test environment.
 | Dependencies | Vulnerabilities, unsupported versions | Stack scanner, OSV database, end-of-life dates |
 | Security | Secrets in code and history; ASVS checklist for the chosen level | Secret scanner; `security` skill |
 | Data | Schema with or without migration history; tested backup | Migrations folder; ask |
+| Recurring traps | Bugs that repeat on the same topic (dates, money, units, permissions) | `git log` messages of fixes; ask |
 | Documentation | Useful README, written decisions, existing agent configuration | Reading |
 | Delivery | CI, test environment, how it deploys and rolls back | CI files; ask |
 

@@ -9,7 +9,9 @@
 |  |  |
 
 ## Steps
-1. 
+Small steps in dependency order. If there are more than about 10, split the cycle.
+- [ ] 1. <step>. Covers: AC-1
+  - Done when: <verifiable check>.
 
 ## Risks and mitigation
 | Risk | Mitigation |
@@ -38,4 +40,5 @@ None | see `data-migration/templates/migration-plan.md`.
 None | new or changed text (per language, if the project is multilingual).
 
 ## Manual verification
-None | what to check by hand and on which device or environment.
+None | what to check by hand and on which device or environment (UI criteria: in a
+browser, including a mobile width, if a browser tool is available).

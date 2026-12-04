@@ -34,7 +34,8 @@ disable-model-invocation: true
    points to. Do not read secret values; knowing they exist and where is enough.
 
 ## Phases
-1. **Interview** (`interview.md`): 2 or 3 short rounds, not everything at once.
+1. **Interview** (`interview.md`): 3 or 4 short rounds, not everything at once. It
+   offers the catalog in `standard-rules.md`; the owner picks.
 2. **Read-only diagnosis** (`diagnosis.md`). Delivers a report with a baseline.
 3. **Adoption plan** (`adoption-order.md`): pieces ordered by the owner's goals, each
    with effort, benefit and source. The owner chooses.
@@ -46,10 +47,12 @@ disable-model-invocation: true
 ## What it generates (as approved)
 - A short `CLAUDE.md`; the Claude Code documentation recommends under 200 lines.
   `AGENTS.md` only if the project also uses other agents besides Claude Code.
+- `docs/README.md` indexing every document (`templates/docs-README.md`), if chosen.
 - Project status file, BACKLOG and decisions folder with retroactive ADRs. Paths as
   agreed in the interview; defaults `docs/status.md`, `docs/BACKLOG.md` and
   `docs/decisions/`. Do not use the name `MEMORY.md`: Claude Code uses it for its auto
   memory.
+- Project skills for recurring traps, if approved (see below).
 - `.claude/rules/` per area, with `paths:` when applicable: git, dependencies and one per
   part of the stack, written from the official documentation found.
 - In Claude Code: `.claude/agents/` copied from `${CLAUDE_SKILL_DIR}/../cycle/agents/`,
@@ -58,9 +61,15 @@ disable-model-invocation: true
   `cycle` skill launches the agents as subagents.
 - Git lock (`templates/settings-git.json` + `templates/git_guard.py`) if the owner asks
   for it: the settings are merged into `.claude/settings.json` and the script is copied
-  to `.claude/hooks/git_guard.py`. Requires `python3` and Claude Code v2.1.295 or later (`onFailure`). Mandatory
-  warning: it is a local aid that only covers the Bash tool, not a security boundary;
+  to `.claude/hooks/git_guard.py`. Requires `python3` and Claude Code v2.1.295 or
+  later (`onFailure`). Mandatory warning: it is a local aid that only covers the Bash tool, not a security boundary;
   the real barrier is branch protection on the server.
+
+## Project skills for recurring traps
+If the diagnosis finds a trap that repeats (dates and time zones, money and rounding,
+units, permissions), propose a small project skill in `.claude/skills/<topic>/SKILL.md`
+with its rules and a review checklist, and a description that says when to use it.
+Only with the owner's approval.
 
 ## After each batch
 - Summary of what was created and edited, with the source of each rule.

@@ -20,6 +20,11 @@ Source for both: trunk-based development (trunkbaseddevelopment.com; DORA,
 ## Authorship
 - [Author.] [Whether AI traces are allowed in commits and pull requests.]
 
+## Delivery (client projects)
+- [If chosen: delivered copy without `docs/`, `.claude/` and instructions, built with
+  `git archive` and `export-ignore` in `.gitattributes`.]
+- [If chosen: delivered documentation matches the delivered tag and commit.]
+
 ## Integration and versions
 - [Squash or merge, if branches are used.]
 - [Agreed versioning scheme. E.g.: Semantic Versioning 2.0.0, semver.org, with annotated tags.]

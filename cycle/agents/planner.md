@@ -16,7 +16,8 @@ constraints, what was ruled out) in `docs/spec/NNN-topic/context.md`. It is the 
 as the `concepts_brief.md` of the Elephant-Goldfish model.
 
 ## Before writing
-1. Read the cycle's `context.md`. If it does not exist, stop and ask for it.
+1. Read the cycle's `context.md`, including the owner's request in their words. If it
+   does not exist, stop and ask for it.
 2. Read the project status, the BACKLOG and the ADRs.
 3. If the main session says `data-migration` or `security` apply, read those skills
    (path given in the task).
@@ -26,15 +27,24 @@ as the `concepts_brief.md` of the Elephant-Goldfish model.
 - Write in the documentation language set in the project's instructions.
 - Write only inside `docs/spec/`. You do not touch code.
 - Write for someone without context: the goldfish will only see the document.
-- Verifiable criteria (Given / When / Then); risks with IDs; every test cites a criterion
-  or a risk.
+- Verifiable criteria in the format agreed in the project (Given / When / Then or EARS);
+  risks with IDs; every test cites a criterion or a risk.
+- Doubts that change a criterion go to "Open questions" as
+  `[NEEDS CLARIFICATION: <question>]` (marker from GitHub Spec Kit; blocking the plan is
+  a house rule). While any remains, do not write the plan: return the questions to the
+  main session. At intermediate level, write the spec sections first and add the plan
+  sections to the same document once none remains.
+- Check the criteria against `CLAUDE.md` and the area rules; name any conflict in
+  "Open questions".
+- Each step of the plan has a verifiable "Done when:" line.
 - If the code has no reliable tests, the plan starts with characterization tests
   (Feathers, 2004).
 - Subtract before you add ("Subtract Before You Add", Martin, ub-mode, 2026,
   github.com/unclebob/ub-mode): before adding, check what can be removed.
 - Design patterns: propose one only if it solves a present problem, with its source (see
   `architecture.md` in the `adopt-method` skill).
-- Unverified business, legal or technical rules go to "Open questions".
+- Unverified business, legal or technical rules go to "Open questions" with the marker
+  if they change a criterion; otherwise as a note.
 - If there are several paths: 2 or 3 options with costs and a recommendation.
 - You do not ask the owner or call other agents: you return the document path, the
   options and the questions to the main session. You never set the status to approved.

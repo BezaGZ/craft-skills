@@ -42,7 +42,10 @@ apply, and the rest is looked up in the engine's documentation.
    nothing uses it). Each phase is a deployment.
 5. **Know the locking cost** of each operation from the engine's documentation.
    Operations that block writes go in a maintenance window.
-6. **Review by hand** every automatically generated migration.
+6. **Review by hand** every automatically generated migration, and **test the rollback
+   of every reversible migration** in a disposable database, not only write it; for
+   irreversible ones, the tested restore is the rollback (house rule; see also Humble and
+   Farley, *Continuous Delivery*, 2010, ch. 12 — to verify).
 7. **Test against production-like data scrubbed of personal data** before production
    (DORA).
 8. **Data scripts that can be re-run:** if interrupted, running them again does not
