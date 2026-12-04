@@ -16,6 +16,6 @@ the suite.
 |---|---|---|
 | AC-1 |  |  |
 
-## Manual verification
+## Plan verification list
 | What | Where (device, width, browser) | Result |
 |---|---|---|

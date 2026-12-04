@@ -27,3 +27,14 @@ format) only with approval and in a local or test environment.
 - The top 3 to 5 risks, ordered by impact.
 - What is good and worth keeping.
 - What could not be measured and why.
+
+## Imported method (if Round 0 found one)
+For each piece of the owner's existing method (instructions, templates, agents, scripts):
+**take** as is, **adapt** to this project, or **does not apply**, with one line of reason.
+- Client-specific content (names, codes, contract rules, data) is never copied; it is
+  listed so the owner can confirm it stays out.
+- Scripts that check files or paths are adapted to this project's paths and run once
+  before being proposed.
+- Documents that grew past their limit (`file-guide.md`) are split, not copied whole.
+The table goes into `docs/adoption.md` (the one file approved at the start of the
+interview).

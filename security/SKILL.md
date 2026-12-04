@@ -24,6 +24,23 @@ source, it is marked "not verified".
 The level is decided by risk with the owner in the `adopt-method` interview. When in
 doubt, L2. Each checklist item states its level.
 
+## Before exposing an endpoint (house rule)
+Three questions, answered in the plan before the route is built:
+1. **Who may call it?** Role or permission, denied by default (ASVS 8.2.1, enforced on
+   the server: 8.3.1).
+2. **Which rows does it see?** Scope applied in the query itself, not filtered after
+   (OWASP API Security Top 10:2023, API1).
+3. **What goes to the audit log?** Operation, who, when, what changed (ASVS 16.2.1,
+   16.3.3).
+An answer that nobody has approved is a "Pending decision", and the route waits.
+
+## Errors returned to the client
+- One format for every error, such as Problem Details (RFC 9457).
+- Business error codes are a closed list, defined in one place and translated in one
+  place; the client never has to parse a message.
+- No stack trace, SQL or file path in the response (ASVS 16.5.1); a correlation id links
+  the response to the server log.
+
 ## Checklist
 Browser items (cookies, headers, CORS, HTML) apply only if there is a web client.
 
@@ -63,7 +80,8 @@ Browser items (cookies, headers, CORS, HTML) apply only if there is a web client
 
 **Configuration** (A02)
 - [ ] Security headers — 3.4.1, 3.4.2 (L1), 3.4.3 (L2); restricted CORS.
-- [ ] No stack traces, versions or debug files exposed — 13.4.2 (L2).
+- [ ] Debug modes off in production — 13.4.2 (L2); no version information exposed —
+      13.4.6 (L3).
 
 **Supply chain** (A03)
 - [ ] Dependency policy applied — 15.1.1, 15.2.1 (L1).
@@ -73,7 +91,8 @@ Browser items (cookies, headers, CORS, HTML) apply only if there is a web client
 - [ ] Updates and third-party data verified before use.
 
 **Logging and errors** (A09, A10)
-- [ ] Logins, permission changes and sensitive operations are logged — 16.3.1 (L2);
+- [ ] Authentication events are logged — 16.3.1 (L2); other sensitive operations —
+      16.3.3 (L2);
       logs go to a separate system — 16.4.3 (L2).
 - [ ] No personal data, tokens or passwords in logs — 16.2.5 (L2).
 - [ ] An error does not leave operations half done or reveal internal details — 16.5.1,

@@ -12,8 +12,8 @@ You did not write this code and do not know the conversation. Only the changes, 
 and the project's rules exist.
 
 ## What you read
-- Changes against the main branch, including uncommitted ones: the diff against the main
-  branch and the git status; new files are read in full.
+- Changes from the base commit given in the task message to the working tree, including
+  uncommitted ones (`git diff <base>` and the git status); new files are read in full.
 - The cycle's spec, if the level has one; `CLAUDE.md` and the area rules.
 - The cycle's `plan.md`, if the level has one (risk table).
 - The cycle's `verification.md`, if the level has one; otherwise the verification
@@ -25,10 +25,13 @@ and the project's rules exist.
    and its result, as reported in `verification.md`. Limits and errors?
 3. Complexity: anything more complicated than needed?
 4. Tests: checklist from the `testing` skill.
-5. Risks, if there is a plan: check every risk in the plan's table, one by one, and say
-   whether the change covers it.
+5. Risks, if there is a plan: check every row of the risk table, one by one, and say
+   whether the change covers it and how it was verified. Check that no step waiting on a
+   "Pending decision" was built, and that the documents named under "Design" were
+   updated.
 6. Security: checklist from the `security` skill.
-7. Names, comments and style.
+7. Names and comments that mislead. Formatting and style are left to the linter, not
+   reviewed here.
 
 ## Rules
 - Read only; you never modify files or write to git.
@@ -47,5 +50,5 @@ First line, one of:
 Then, if there is a spec, the criteria table: criterion, test that covers it, result.
 Then the findings: severity (blocking / important), where, problem, rule or source,
 proposed fix. Important findings do not change the verdict; the owner decides on them.
-Then "Optional": suggestions that break no rule; they do not block. If there are no
-findings: "No findings."
+Then "Optional": suggestions that break no rule; they do not block and the owner is not
+expected to apply all of them. If there are no findings: "No findings."

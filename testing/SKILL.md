@@ -37,6 +37,24 @@ coverage.
 Always, when the change touches it: money, permissions, data isolation between users or
 companies, idempotency, data migrations.
 
+### Per layer: what each one proves
+Adapt the layers to the project and write the result in `.claude/rules/testing.md`.
+
+| Layer | What its tests prove | What they do not need to prove |
+|---|---|---|
+| Domain rules | Every rule and its limits, with literal values | Database, HTTP |
+| Data access | Real queries on a real test database: filters, scope, constraints | Business rules already covered |
+| API / routes | Status codes, error format, permission and scope per route, validation at the edge | Every rule variant |
+| UI | Behavior the user sees: states, errors, what each role sees | Styles |
+| End to end | The few critical journeys, start to finish | Edge cases |
+
+### Never reduced (house rule)
+When a suite is trimmed (`suite-audit.md`), these tests stay, for every area where they
+apply: **permission** (denied without the role), **data scope** (another user's or
+company's rows are not visible), **rollback** (an error mid-operation leaves nothing half
+written) and **race** (two concurrent writes with real connections, if the area can have
+them).
+
 ## 3. How to write it
 - Every test meets Beck's properties (isolated, deterministic, fast, readable,
   behavioral and structure-insensitive).
@@ -56,6 +74,11 @@ without scrubbing personal data. Between frontend and backend, or between servic
 contract test catches when one side breaks the other (Fowler, *ContractTest*). **Large or
 slow tests** (volume, performance) are tagged separately and do not run in the normal
 suite; their latest result is kept as evidence with date and commit (Google, ch. 14).
+
+### During a step and at verification
+During a cycle, run the tests affected by each step; at verification (end of the cycle,
+`cycle` step 7), the full suite. A step is
+not green until its affected tests pass.
 
 ## 5. Coverage
 - Measured on the lines of the change. Google: 60% acceptable, 75% commendable, 90%

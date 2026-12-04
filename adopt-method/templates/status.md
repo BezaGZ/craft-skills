@@ -1,15 +1,13 @@
 # Current status
 
-The project's current state. Not a history (git is for that). At most 40 lines (house rule).
+Current state only. Limit: 40 lines and 4,000 characters (house rule). No cycle history
+(git and `cycle-log.md`), no decision detail (ADRs), no open questions (`questions.md`).
 
 ## Phase
 [What stage the project is in.]
 
-## Decided
-- [Decision] ([ADR NNNN](decisions/NNNN-topic.md)).
-
-## Open decisions
-1. [Pending question and who decides.]
+## Waiting for the owner
+1. [What, and the link to where it is explained.]
 
 ## Next step
 [One line.]

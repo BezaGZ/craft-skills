@@ -87,14 +87,19 @@ versions (see "Later: project-owned copies").
 
 ## Example flow
 
-1. `/adopt-method` → interview, read-only diagnosis, plan; you approve each batch.
-2. Ask for a task. `cycle` picks a level (urgent, small, intermediate, full).
+1. `/adopt-method` → asks first whether you already have a method elsewhere and builds on
+   it; then an interview one question at a time, a read-only diagnosis and a plan. You
+   approve each batch.
+2. Ask for a task. `cycle` picks a level (urgent, small, intermediate, full); when in
+   doubt, intermediate, unless a critical area is touched.
 3. The main session writes the context; the planner writes the spec; the goldfish
    reviews it.
 4. You reply "approved". The planner writes the plan; the goldfish reviews it; you
    approve it.
-5. The developer builds with TDD; the code reviewer checks the changes.
-6. The closer updates status and backlog; `delivery` hands you the git commands.
+5. The developer builds with TDD, one step at a time; `delivery` can hand you a commit
+   per green step. The code reviewer checks the changes.
+6. The closer updates status, backlog and the cycle log; `delivery` hands you the git
+   commands.
 
 ## Reference structure
 
@@ -103,23 +108,30 @@ full-level cycle:
 
 ```
 project/
-├── CLAUDE.md                 # short rules for agents
+├── CLAUDE.md                 # short rules for agents (optional: @AGENTS.md)
 ├── docs/
+│   ├── README.md             # index of documents
 │   ├── status.md             # current state, not a history
 │   ├── BACKLOG.md
+│   ├── questions.md          # open questions for whoever decides
+│   ├── cycle-log.md          # one line per cycle
 │   ├── decisions/            # ADRs
+│   ├── design/               # data, permissions, design system (when needed)
+│   ├── reference/            # client source documents (when there is a client)
+│   ├── archive/              # closed audits and reviews
 │   └── spec/NNN-topic/       # context, spec, plan, verification, review
 │                             #   (full level; lower levels write fewer)
 └── .claude/
-    ├── settings.json         # optional git lock
-    ├── hooks/git_guard.py    # optional git lock (with settings.json)
-    ├── rules/                # git, dependencies, and one per part of the stack
+    ├── settings.json         # deny rules, attribution, optional git lock and Stop hook
+    ├── hooks/                # git_guard.py, stop_check.py (optional)
+    ├── rules/                # git, dependencies, ui, api, security, data, testing
     ├── agents/               # planner, goldfish, developer, code-reviewer, closer
     └── skills/               # optional: project skills (recurring traps, own versions)
 ```
 
 In an existing project, `/adopt-method` keeps the paths and conventions it already has
-for status, backlog and decisions. Cycle documents always live in `docs/spec/`.
+for status, backlog and decisions. Cycle documents always live in `docs/spec/`. Sizes,
+owners and when each file is created: `adopt-method/file-guide.md`.
 
 ## Later: project-owned copies
 
@@ -142,6 +154,7 @@ same name.
 
 - Claude Code v2.1.271 or later.
 - For the optional git lock: Claude Code v2.1.295 or later and `python3`.
+- For the optional Stop hook: `python3`.
 
 ## Main sources
 
@@ -151,6 +164,8 @@ same name.
 - Fowler, *Strangler Fig*; *Patterns of Enterprise Application Architecture* (2002)
 - OWASP ASVS 5.0 and Top 10:2025
 - Sommerville, *Software Engineering*, 10th ed. (2015)
+- Anthropic, *Best practices for Claude Code* — code.claude.com/docs
+- DORA, *2025 State of AI-assisted Software Development* — dora.dev
 
 Each skill lists its full sources.
 

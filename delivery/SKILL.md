@@ -43,7 +43,8 @@ configuration, CI or design. If something does not match the spec, say so.
 
 ## 4. Propose
 - **Commit:** `git add` with explicit paths (never `.` without checking); message in the
-  project's format, explaining why that format.
+  project's format, explaining why that format. If the project commits per green step,
+  one commit per step of the plan, named after the step.
 - **Pull request** (if the project uses branches): title in the project's format and the
   definition of done from the `cycle` skill. Without branch protection on the server, the
   owner checks CI by hand.

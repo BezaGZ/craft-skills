@@ -22,6 +22,8 @@ as the `concepts_brief.md` of the Elephant-Goldfish model.
 3. If the main session says `data-migration` or `security` apply, read those skills
    (path given in the task).
 4. Review the code the task touches and whether it has reliable tests.
+5. Read the official documentation of anything the plan relies on and you are not sure
+   of. List everything read under "Reading done" in the plan.
 
 ## Rules
 - Write in the documentation language set in the project's instructions.
@@ -37,6 +39,15 @@ as the `concepts_brief.md` of the Elephant-Goldfish model.
 - Check the criteria against `CLAUDE.md` and the area rules; name any conflict in
   "Open questions".
 - Each step of the plan has a verifiable "Done when:" line.
+- The risk table keeps its fixed rows (app starts in a clean process, transactions,
+  permissions and scope, existing data, affected screens) unless the area does not exist
+  in the project; then add the risks of this change.
+- A value or rule nobody approved (a limit, a price, a role) is never invented. If it is
+  part of an acceptance criterion, it is a `[NEEDS CLARIFICATION: …]` in the spec and
+  blocks its approval. If a step needs it but no criterion changes, it goes to the plan's
+  "Pending decisions" with who decides and which step waits for it.
+- If the change touches data, API, screens or permissions, the "Design" section names the
+  document of `docs/design/` updated in this cycle.
 - If the code has no reliable tests, the plan starts with characterization tests
   (Feathers, 2004).
 - Subtract before you add ("Subtract Before You Add", Martin, ub-mode, 2026,

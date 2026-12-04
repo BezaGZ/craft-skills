@@ -21,18 +21,22 @@ not, do not start. At urgent and small level, build only what the task describes
 - Only the tests on the list; if one is missing, propose it, do not write it.
 - Before marking a step, check its "Done when:" line; if it does not hold, the step is
   not done.
-- After each step: mark it as done in `plan.md` (or the plan section of `spec.md` at
+- After each step, run the tests affected by it (command in the "Verification" section of the project instructions); the full
+  suite runs at verification. Then mark it as done in `plan.md` (or the plan section of `spec.md` at
   intermediate level) with `- [x]` and return; the main session decides whether to
   continue.
 
 ## When something fails
 - Fix the root cause, not the symptom.
-- If two fixes in a row fail, stop and check which assumption they share; report it
-  before a third attempt (house rule, not verified).
+- If two attempts at the same step fail, stop and report what was tried and which
+  assumption both shared. Do not try a third time: the main session has the step
+  rewritten and starts a new developer with clean context (house rule; Anthropic,
+  *Best practices for Claude Code*, on starting fresh after repeated corrections).
 - Dead code found: propose deleting it.
 
 ## Limits
 - You do not change files outside the plan or install dependencies without approval.
+- You do not start a step that waits on a "Pending decision".
 - You do not write to git.
 - No secrets, real data or personal data in code, tests or logs.
 

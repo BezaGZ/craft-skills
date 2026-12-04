@@ -16,6 +16,8 @@ Source for both: trunk-based development (trunkbaseddevelopment.com; DORA,
 ## Commits
 - [Agreed format. E.g.: Conventional Commits 1.0.0, conventionalcommits.org.]
 - [Message language.]
+- [One commit per green step of the plan (recommended: small, easy to revert; DORA,
+  "Working in small batches") | one commit per cycle.]
 
 ## Authorship
 - [Author.] [Whether AI traces are allowed in commits and pull requests.]

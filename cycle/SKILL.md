@@ -18,11 +18,19 @@ description: "Work cycle with the Elephant-Goldfish model: context, spec, plan, 
 - Böckeler, B. (2025). *Understanding Spec-Driven-Development: Kiro, spec-kit, and
   Tessl*. martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html
 - Beck, K. *Test-Driven Development: By Example*, Addison-Wesley (2003).
-- DORA, *Working in small batches*, dora.dev.
+- DORA, *Working in small batches*, dora.dev; DORA, *2025 State of AI-assisted Software
+  Development* (dora.dev): AI amplifies the strengths and weaknesses of the existing way
+  of working.
+- METR (10 Jul 2025). Experienced open-source developers took 19% longer with early-2025
+  AI tools while believing they were faster (METR's 24 Feb 2026 update says current tools
+  probably do better). Perception is not measurement: hence the cycle log.
+- Anthropic, *Best practices for Claude Code*, code.claude.com/docs (give the model a way
+  to verify its work; start fresh after repeated failed corrections).
 - Claude Code documentation on subagents and skills, code.claude.com/docs.
 
 House rules of the method, with no external source: the four levels, the limit of two
-review rounds, the word "approved" and blocking the plan while questions remain open.
+review rounds and of two failed attempts per step, the word "approved", blocking the
+plan while questions remain open, and the cycle log.
 
 ## Language
 Talk to the owner in their language; write documents in the language set in the
@@ -58,7 +66,8 @@ the commands and the owner runs them.
 | **Intermediate** | New behavior without money, permissions, sensitive data or security | Spec and plan in a single document | One goldfish pass |
 | **Full** | Touches money, permissions, sensitive data, security or migrations | `spec.md` and `plan.md` | One per document |
 
-The project's critical areas are defined in its instructions. When in doubt, go up a level.
+The project's critical areas are defined in its instructions. When in doubt between
+levels, intermediate; full whenever a critical area is touched.
 At intermediate level, steps 3 and 5 produce one document (spec sections first, plan
 sections once no open-question marker remains), reviewed and approved once. Fixed
 message at that level: *"Read only `docs/spec/NNN-topic/spec.md` and review the spec and
@@ -69,8 +78,9 @@ As defined in the project's `.claude/rules/git.md`. If the project uses branches
 main session hands over the command to create one.
 
 ## 2. Context — main session
-Write `docs/spec/NNN-topic/context.md` from `templates/context.md`: the owner's request
-in their words, goal, what was agreed
+Write `docs/spec/NNN-topic/context.md` from `templates/context.md`: the base commit
+(output of `git rev-parse HEAD` before any change), the owner's request in their words,
+goal, what was agreed
 with the owner, constraints, what was ruled out, and which skills apply. Without it the
 planner does not start. When calling the planner, the main session gives it the absolute
 paths of `templates/spec.md` and `templates/plan.md`, of each skill listed in
@@ -87,6 +97,18 @@ In existing code: if the task touches code without reliable tests, the plan star
 it according to your instructions."* Findings go to `review.md`. Two rounds at most;
 after that the owner decides.
 
+## Questions, clarifications and pending decisions
+- `[NEEDS CLARIFICATION: …]`: in `spec.md`, a doubt that changes what a criterion says
+  (including a value that is part of the criterion). Blocks approval of the spec.
+- "Pending decision": in `plan.md`, a value or rule a step needs that does not change any
+  criterion (a page size, a label, a default). Blocks only the steps that depend on it.
+- `docs/questions.md`: the main session records every question it takes to the owner or
+  to whoever decides, with its date. When answered, the answer goes into the spec, the
+  plan or an ADR, and the row is deleted.
+A pending decision answered after the plan was approved: the planner fills in the value,
+the owner confirms that single change in one line, and the plan stays approved. If the
+answer changes a criterion, follow "Changing an approved spec".
+
 ## 4. Approval
 The owner replies **"approved"** (or the agreed word in their language). The main
 session sets the status to `approved (YYYY-MM-DD)`. Without it, nothing moves forward.
@@ -94,9 +116,10 @@ A spec with any `[NEEDS CLARIFICATION: …]` marker cannot be approved: the main
 asks the owner and the planner updates the spec.
 
 ## 5. Plan — `planner`
-`plan.md` from `templates/plan.md`: files, small steps, risks, **test list** (`testing` skill), new dependencies,
-migrations (`data-migration` skill), UI text if any, design patterns if any, and manual
-verification. If it does not fit in one reviewable change, split it into cycles.
+`plan.md` from `templates/plan.md`: reading done, files, small steps, risk table with
+its fixed rows, pending decisions, **test list** (`testing` skill), design, new
+dependencies, migrations (`data-migration` skill), UI text if any, and the verification
+list. If it does not fit in one reviewable change, split it into cycles.
 
 `goldfish` review, fixed message: *"Read only `spec.md` and `plan.md` in
 `docs/spec/NNN-topic/` and review the plan according to your instructions."* Approval as
@@ -104,33 +127,53 @@ with the spec.
 
 ## 6. Build — `developer`
 One step at a time. For each test on the list: red, green, refactor. The developer does
-one step, marks it in `plan.md` and returns. The main session reports it to the owner
-and launches the next step, unless there was a deviation or the owner asked to approve
-each step. If something unplanned shows up: stop and report. Verification runs after
-the last step.
+one step, runs the affected tests, marks it in `plan.md` and returns. The main session
+reports it to the owner and launches the next step, unless there was a deviation or the
+owner asked to approve each step. If something unplanned shows up: stop and report.
+
+- **Commit per green step**, if the project chose it (`.claude/rules/git.md`): after each
+  green step the main session hands over the commit commands with the `delivery` skill.
+  Small commits are easy to review and revert (DORA, small batches).
+- **Two failed attempts** on the same step: stop. The planner rewrites or splits the
+  step; the owner approves the rewritten step in one line (if it changes the files or
+  the tests of the plan, the goldfish reviews the plan again first). Then a new
+  `developer` subagent does it with clean context, not the one that failed.
+
+Verification of the whole project runs after the last step.
 
 ## 7. Verification
-Commands in `CLAUDE.md` §9 (whole project) and in `.claude/rules/` (per area): tests,
-lint, types if the stack has them, architecture, coverage of the change, report-only
-checks. Without CI, the main session runs them locally, in an environment that does not
-point to production. It also runs the manual verification of the plan (UI criteria in a
-browser, including a mobile width, if a browser tool is available). It writes the
-results to `docs/spec/NNN-topic/verification.md`.
+Commands in the "Verification" section of `CLAUDE.md` (or `AGENTS.md`) for the whole
+project and in `.claude/rules/` (per area): full test suite, lint, types if the stack
+has them, architecture, coverage of the change, report-only checks. Without CI, the main
+session runs them locally, in an environment that does not point to production. It also
+checks every item of the plan's "Verification" list (UI criteria in a browser, including
+a mobile width, if a browser tool is available). It writes the results to
+`docs/spec/NNN-topic/verification.md`.
 
 ## 8. Review — `code-reviewer`
-Fixed message: *"Review the changes on the current branch against the main branch, with
-`docs/spec/NNN-topic/spec.md`, `plan.md` and `verification.md` where they exist."* For
-urgent and small levels: *"Review the changes on the current branch against the main
-branch. Verification results: <pasted by the main session>."*
+Fixed message: *"Review the changes from `<base commit>` to the working tree (commits and
+uncommitted changes), with `docs/spec/NNN-topic/spec.md`, `plan.md` and
+`verification.md` where they exist."* The base commit comes from `context.md`; with
+commits per step on the main branch, comparing against the main branch would show
+nothing. For urgent and small levels, the main session notes `git rev-parse HEAD` before
+the change and sends: *"Review the changes from `<base commit>` to the working tree.
+Verification results: <pasted by the main session>."*
 
 On `CHANGES NEEDED`, the developer fixes, step 7 runs again and the review repeats. Two
 rounds at most; after that the owner decides.
 
 ## 9. Close — `closer`
-The main session gives it a summary of what was decided. If the closer proposes moving a
-rule to `CLAUDE.md`, the main session applies it with the owner's approval. It updates the project status,
-the BACKLOG and the roadmap if any, and proposes an ADR if a decision was made. Then the
-main session uses the `delivery` skill.
+The main session gives the closer a summary of what was decided and, at urgent and
+small levels (no cycle folder), the level, review rounds and findings accepted and
+dismissed. The closer updates the project status, the BACKLOG and the roadmap if any,
+adds one line to `docs/cycle-log.md`, and proposes an ADR if a decision was made. With
+the owner's approval, the main session applies what the closer proposes: moving a rule
+to `CLAUDE.md` and moving closed documents to `docs/archive/` (fixing the links to
+them). Then the main session uses the `delivery` skill.
+
+Every 5 to 10 cycles, the main session shows the owner the cycle log: levels used,
+review rounds, findings dismissed, defects found later. The method is adjusted with
+data, not impressions.
 
 ## Changing an approved spec
 Within a cycle the spec leads the code (house rule; compare "spec-first" in Böckeler,
@@ -151,6 +194,7 @@ one round (house rule).
 
 ## Definition of done
 - [ ] Every acceptance criterion has its test and it passes.
+- [ ] No "Pending decision" left in the plan.
 - [ ] Verification green (or reported, if there is no CI).
 - [ ] No `[NEEDS CLARIFICATION: …]` left in the spec.
 - [ ] Review verdict `PASS`.

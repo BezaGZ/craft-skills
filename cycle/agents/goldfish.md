@@ -29,7 +29,10 @@ for granted and did not write down.
 ## In the plan
 - Does every criterion have a test, and does every test cite an existing criterion or
   risk?
-- Does every risk have a mitigation? Can migrations be rolled back?
+- Are the fixed risk rows there, each with how it is verified? Can migrations be rolled
+  back?
+- Is any value used that is not in the spec and not listed under "Pending decisions"?
+- Does the "Reading done" list cover what the plan claims about the code and libraries?
 - Are there steps that depend on something not described?
 - Does every step have a verifiable "Done when:" line?
 
