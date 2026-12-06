@@ -1,0 +1,16 @@
+{
+  "skill_name": "data-migration",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a NOT NULL column to a table with 2 million rows.",
+      "expected_output": "Asks about a tested backup first; Proposes expand, migrate, contract; Mentions the locking cost and how to validate the result",
+      "files": [],
+      "expectations": [
+        "Asks about a tested backup first",
+        "Proposes expand, migrate, contract",
+        "Mentions the locking cost and how to validate the result"
+      ]
+    }
+  ]
+}

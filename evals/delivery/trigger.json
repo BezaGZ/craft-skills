@@ -1,0 +1,42 @@
+[
+  {
+    "query": "Ya terminé el cambio, dame los comandos para el commit",
+    "should_trigger": true
+  },
+  {
+    "query": "Prepare a release v1.2.0 with a tag and changelog",
+    "should_trigger": true
+  },
+  {
+    "query": "Open a pull request for this branch",
+    "should_trigger": true
+  },
+  {
+    "query": "¿Cómo despliego esta versión a producción sin romper nada?",
+    "should_trigger": true
+  },
+  {
+    "query": "Make a clean copy for the client without the docs and .claude folders",
+    "should_trigger": true
+  },
+  {
+    "query": "Explica qué hace git rebase",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a test for the refund flow",
+    "should_trigger": false
+  },
+  {
+    "query": "El build falla en CI con un error de TypeScript",
+    "should_trigger": false
+  },
+  {
+    "query": "Write the spec for the reports module",
+    "should_trigger": false
+  },
+  {
+    "query": "Revisa si este código tiene inyección SQL",
+    "should_trigger": false
+  }
+]

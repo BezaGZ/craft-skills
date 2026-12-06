@@ -21,6 +21,10 @@ What the owner wants and why.
 ## Ruled out
 - (options considered and why not)
 
+## Links
+- Brief: [docs/ideas/NNN-topic.md, if the cycle comes from an idea]
+- Debug log: [docs/debug/YYYY-MM-DD-topic.md, if the cycle fixes a bug]
+
 ## Skills that apply
 - testing
 - [security | data-migration, if applicable]

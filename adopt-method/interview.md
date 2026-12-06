@@ -32,8 +32,9 @@
 
 Round 6 questions not in the catalog:
 - Working alone or with others? → Weight of human review and of the repository server.
-- Which pieces to adopt (testing, security, delivery, data migration, dependency policy,
-  extra agents)? The Elephant-Goldfish cycle is always included.
+- Which pieces to adopt (testing, security, delivery, data migration, brainstorm,
+  dependency policy, extra agents)? The Elephant-Goldfish cycle is always included, with
+  `testing` and `debugging`, which its developer agent uses.
 - Traps that repeat in this project (dates and time zones, money and rounding, units,
   permissions)? → `CLAUDE.md`, "Known traps" and, if they repeat, a project skill.
 - Which optional rules from `standard-rules.md`? Skip the ones already answered.

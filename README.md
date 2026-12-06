@@ -19,6 +19,8 @@ the language you choose during the interview.
 | `security` | Checklist based on OWASP ASVS 5.0 and Top 10:2025; migrating users and passwords |
 | `delivery` | Guided commits, pull requests, releases and deployments: reads git, explains, and hands over the commands |
 | `data-migration` | Schema and data changes in three phases, with backup and validation (relational databases) |
+| `debugging` | Root cause before the fix: reproduce, compare, one hypothesis at a time, failing test, then the fix |
+| `brainstorm` | Turns a vague idea into an approved brief (why, success, appetite, approaches, first cycles) before any spec |
 
 ## Principles
 
@@ -46,11 +48,11 @@ Download the repository (**Code → Download ZIP** on GitHub, or `git clone`).
 
 ### Claude Code
 
-Copy the six folders directly into `~/.claude/skills/` (not as a `craft-skills`
+Copy the eight folders directly into `~/.claude/skills/` (not as a `craft-skills`
 subfolder):
 
 ```
-cp -R adopt-method cycle testing security delivery data-migration ~/.claude/skills/
+cp -R adopt-method cycle testing security delivery data-migration debugging brainstorm ~/.claude/skills/
 ```
 
 Check with `/skills`. Then, inside your project, run `/adopt-method`. It copies the
@@ -115,6 +117,8 @@ project/
 │   ├── BACKLOG.md
 │   ├── questions.md          # open questions for whoever decides
 │   ├── cycle-log.md          # one line per cycle
+│   ├── ideas/                # briefs from brainstorm (when used)
+│   ├── debug/                # one log per investigated bug
 │   ├── decisions/            # ADRs
 │   ├── design/               # data, permissions, design system (when needed)
 │   ├── reference/            # client source documents (when there is a client)
@@ -135,7 +139,7 @@ owners and when each file is created: `adopt-method/file-guide.md`.
 
 ## Later: project-owned copies
 
-Once a project's stack and rules are settled, you can copy the five working skills (not
+Once a project's stack and rules are settled, you can copy the working skills (not
 `adopt-method`) into the project's `.claude/skills/` and adapt them. The general skills
 ask; the project's own versions already know the answers, and they travel with the
 repository.
@@ -149,6 +153,11 @@ repository.
 
 Note that precedence differs for agents: a project agent overrides a user agent with the
 same name.
+
+## Testing the skills
+
+`evals/` holds test cases for every skill: messages that should and should not load it,
+and expected behavior. How to run them and the results so far: `evals/README.md`.
 
 ## Requirements
 

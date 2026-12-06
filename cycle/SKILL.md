@@ -73,6 +73,14 @@ sections once no open-question marker remains), reviewed and approved once. Fixe
 message at that level: *"Read only `docs/spec/NNN-topic/spec.md` and review the spec and
 the plan sections according to your instructions."*
 
+## Before the cycle
+- **A bug, a failing test or unexpected behavior:** the `debugging` skill finds the
+  cause first; the fix then goes through the level that fits it, and `context.md` (when
+  the level has one) links the debug log.
+- **A vague idea** (a new product or module whose why or scope is open): the `brainstorm`
+  skill produces an approved brief; each of its first cycles starts here, and
+  `context.md` links the brief.
+
 ## 1. Branch
 As defined in the project's `.claude/rules/git.md`. If the project uses branches, the
 main session hands over the command to create one.

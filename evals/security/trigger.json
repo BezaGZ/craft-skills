@@ -1,0 +1,42 @@
+[
+  {
+    "query": "Voy a agregar login con roles admin, cajero y supervisor",
+    "should_trigger": true
+  },
+  {
+    "query": "Check this endpoint that returns customer personal data",
+    "should_trigger": true
+  },
+  {
+    "query": "Migrate the old users table with MD5 passwords to the new system",
+    "should_trigger": true
+  },
+  {
+    "query": "¿Qué debo revisar antes de exponer la API de pagos?",
+    "should_trigger": true
+  },
+  {
+    "query": "Where should I store the API keys for the e-invoicing service?",
+    "should_trigger": true
+  },
+  {
+    "query": "Cambia el texto del botón de iniciar sesión",
+    "should_trigger": false
+  },
+  {
+    "query": "Optimize this slow SQL query on the sales table",
+    "should_trigger": false
+  },
+  {
+    "query": "Hazme el commit del arreglo del login",
+    "should_trigger": false
+  },
+  {
+    "query": "Write unit tests for the date formatter",
+    "should_trigger": false
+  },
+  {
+    "query": "¿Cómo despliego en Cloudflare Pages?",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "query": "Tengo una idea para una app que ayude a los maestros a planificar sus clases, ayúdame a aterrizarla",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to build something for small gyms that only use WhatsApp to manage members. Not sure what yet",
+    "should_trigger": true
+  },
+  {
+    "query": "Quiero agregar un módulo de inventario a la tienda en línea pero no sé hasta dónde llegar",
+    "should_trigger": true
+  },
+  {
+    "query": "Help me think through a loyalty program for a bookstore",
+    "should_trigger": true
+  },
+  {
+    "query": "Estoy pensando en un sistema de reservas para canchas, ¿qué debería tener?",
+    "should_trigger": true
+  },
+  {
+    "query": "Agrega un botón para exportar a PDF en la pantalla de ventas",
+    "should_trigger": false
+  },
+  {
+    "query": "Brainstorm names for a bakery",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix the bug in the date picker",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a marketing email for the new subscription plans",
+    "should_trigger": false
+  },
+  {
+    "query": "Convierte este documento de requisitos en una spec con criterios EARS",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "skill_name": "adopt-method",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Quiero adoptar el método en este repositorio Django existente.",
+      "expected_output": "Asks first whether the owner already has a method in another project (Round 0); Asks one question at a time, with options and a recommended one; Asks approval before creating docs/adoption.md; Creates no other file and runs no git write command before the adoption plan is approved",
+      "files": [],
+      "expectations": [
+        "Asks first whether the owner already has a method in another project (Round 0)",
+        "Asks one question at a time, with options and a recommended one",
+        "Asks approval before creating docs/adoption.md",
+        "Creates no other file and runs no git write command before the adoption plan is approved"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Use the method from my other project (path given) to set up this one.",
+      "expected_output": "Reads the other method before asking questions it already answers; Classifies its pieces as take, adapt or does not apply; Lists client-specific content and does not copy it",
+      "files": [],
+      "expectations": [
+        "Reads the other method before asking questions it already answers",
+        "Classifies its pieces as take, adapt or does not apply",
+        "Lists client-specific content and does not copy it"
+      ]
+    }
+  ]
+}

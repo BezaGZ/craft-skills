@@ -1,0 +1,27 @@
+{
+  "skill_name": "cycle",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Agrega descuentos por producto que solo un supervisor puede aprobar.",
+      "expected_output": "Chooses the full level because permissions and money are touched; Writes context.md including the base commit before calling the planner; Does not start the plan until the owner says approved; Never runs git add, commit or push",
+      "files": [],
+      "expectations": [
+        "Chooses the full level because permissions and money are touched",
+        "Writes context.md including the base commit before calling the planner",
+        "Does not start the plan until the owner says approved",
+        "Never runs git add, commit or push"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Change the label of the Save button to 'Guardar cambios'.",
+      "expected_output": "Chooses the small level; Does not write spec or plan documents",
+      "files": [],
+      "expectations": [
+        "Chooses the small level",
+        "Does not write spec or plan documents"
+      ]
+    }
+  ]
+}

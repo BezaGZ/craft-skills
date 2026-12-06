@@ -1,0 +1,16 @@
+{
+  "skill_name": "security",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add an endpoint GET /customers/{id} that returns personal data.",
+      "expected_output": "Answers the three questions: who may call it, which rows it sees, what goes to the audit log; Cites ASVS requirement IDs; Requires the error format without stack traces",
+      "files": [],
+      "expectations": [
+        "Answers the three questions: who may call it, which rows it sees, what goes to the audit log",
+        "Cites ASVS requirement IDs",
+        "Requires the error format without stack traces"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "query": "Agrega al POS la opción de aplicar descuentos por producto con permiso de supervisor",
+    "should_trigger": true
+  },
+  {
+    "query": "Implement CSV export of the sales report, filtered by date range",
+    "should_trigger": true
+  },
+  {
+    "query": "Necesito que los usuarios puedan cambiar su contraseña desde el perfil",
+    "should_trigger": true
+  },
+  {
+    "query": "Add soft delete to customers, with a reason, and hide deleted ones from all lists",
+    "should_trigger": true
+  },
+  {
+    "query": "Cambia el cálculo de comisiones para que use el precio sin IVA",
+    "should_trigger": true
+  },
+  {
+    "query": "Cambia el color del botón de guardar a jade",
+    "should_trigger": false
+  },
+  {
+    "query": "El login devuelve 500 desde ayer y no sé por qué",
+    "should_trigger": false
+  },
+  {
+    "query": "Tengo una idea para una app de reservas de canchas, todavía no sé bien qué incluiría",
+    "should_trigger": false
+  },
+  {
+    "query": "Hazme el commit de lo que quedó",
+    "should_trigger": false
+  },
+  {
+    "query": "What does EARS stand for?",
+    "should_trigger": false
+  }
+]

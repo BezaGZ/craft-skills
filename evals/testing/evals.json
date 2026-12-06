@@ -1,0 +1,15 @@
+{
+  "skill_name": "testing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "This invoice module has no tests and I need to change rounding.",
+      "expected_output": "Proposes characterization tests before the change; Includes the never-reduced tests where they apply (permission, scope, rollback, race) or says why not",
+      "files": [],
+      "expectations": [
+        "Proposes characterization tests before the change",
+        "Includes the never-reduced tests where they apply (permission, scope, rollback, race) or says why not"
+      ]
+    }
+  ]
+}

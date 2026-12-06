@@ -1,0 +1,42 @@
+[
+  {
+    "query": "Necesito agregar una columna obligatoria a la tabla ventas que ya tiene 2 millones de filas",
+    "should_trigger": true
+  },
+  {
+    "query": "Rename the column 'nombre' to 'first_name' in production without downtime",
+    "should_trigger": true
+  },
+  {
+    "query": "Move customer data from the old MySQL schema to the new one",
+    "should_trigger": true
+  },
+  {
+    "query": "Esta migración de Flyway borra una columna, ¿está bien?",
+    "should_trigger": true
+  },
+  {
+    "query": "Split the address field into street, city and zip for existing records",
+    "should_trigger": true
+  },
+  {
+    "query": "Diseña el modelo de datos para un sistema de citas nuevo",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a query that returns sales per day",
+    "should_trigger": false
+  },
+  {
+    "query": "Back up my laptop to an external drive",
+    "should_trigger": false
+  },
+  {
+    "query": "Cambia el formato de fecha en la pantalla de reportes",
+    "should_trigger": false
+  },
+  {
+    "query": "How do I install MySQL 8 on macOS?",
+    "should_trigger": false
+  }
+]

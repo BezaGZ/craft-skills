@@ -1,6 +1,6 @@
 ---
 name: delivery
-description: "Guided commits, pull requests, releases and deployments: reads git without changing it, explains, and hands over the commands. Use when saving, proposing or releasing work."
+description: "Guided commits, pull requests, releases and deployments: reads git without changing it, explains, and hands over the commands. Use when saving, proposing or releasing work, or delivering a clean copy."
 ---
 
 # Delivery
@@ -55,6 +55,14 @@ configuration, CI or design. If something does not match the spec, say so.
 - **Deployment:** before deploying, confirm how to roll back: previous version and, if
   there was a migration, the backup and the rollback from the migration plan
   (`data-migration` skill).
+- **Clean copy for a client** (if `.claude/rules/git.md` has a "Delivery" section): the
+  paths that must not be delivered (`docs/`, `.claude/`, the instructions and
+  `.gitattributes` itself) are marked `export-ignore` in `.gitattributes`. The edit is
+  proposed and made with the owner's approval, and it must be committed before the tag:
+  `git archive` reads the attributes of the tree it archives. The owner then runs
+  `git archive --format=zip -o <name>-<version>.zip <tag>` (git-scm.com/docs/gitattributes,
+  git-scm.com/docs/git-archive). Before handing it over, list the contents of the ZIP and
+  confirm no excluded path is inside.
 
 ## 5. Verify
 The owner pastes the output; confirm with read-only commands or explain the error with

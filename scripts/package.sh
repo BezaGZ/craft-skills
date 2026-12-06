@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p dist
-for skill in adopt-method cycle testing security delivery data-migration; do
+for skill in adopt-method cycle testing security delivery data-migration debugging brainstorm; do
   rm -f "dist/$skill.zip"
   zip -qr "dist/$skill.zip" "$skill" -x "*.DS_Store" -x "*/__pycache__/*"
   echo "dist/$skill.zip"

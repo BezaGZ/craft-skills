@@ -1,0 +1,42 @@
+[
+  {
+    "query": "What should I test in this invoice calculation module before refactoring it?",
+    "should_trigger": true
+  },
+  {
+    "query": "La suite de pruebas tarda 20 minutos y tiene muchas pruebas repetidas, ayúdame a limpiarla",
+    "should_trigger": true
+  },
+  {
+    "query": "This module has no tests and I need to change it; how do I avoid breaking it?",
+    "should_trigger": true
+  },
+  {
+    "query": "Write the test list for the discount rules",
+    "should_trigger": true
+  },
+  {
+    "query": "¿Estas pruebas de permisos están bien escritas? test_permissions.py",
+    "should_trigger": true
+  },
+  {
+    "query": "El test test_totals falla de forma intermitente en CI",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up GitHub Actions to run on every push",
+    "should_trigger": false
+  },
+  {
+    "query": "Agrega un endpoint para listar productos",
+    "should_trigger": false
+  },
+  {
+    "query": "Review this migration that adds an index",
+    "should_trigger": false
+  },
+  {
+    "query": "¿Cómo configuro Vitest en Angular 22?",
+    "should_trigger": false
+  }
+]

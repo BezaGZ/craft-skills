@@ -1,0 +1,42 @@
+# Evals
+
+Test cases for the skills, in the format of Anthropic's `skill-creator` skill
+(github.com/anthropics/skills, `skill-creator/references/schemas.md`).
+
+| File | What it checks |
+|---|---|
+| `<skill>/trigger.json` | Whether the skill is chosen: 5 messages that should load it and 5 near misses that should not |
+| `<skill>/evals.json` | Whether the skill behaves as written: a prompt and the expectations a reviewer checks |
+
+## How to run them
+In Claude Code, signed in, from this repository:
+
+1. **Choice between skills.** In a scratch project, put all the skills in
+   `.claude/skills/`, and make sure `~/.claude/skills/` and the account's synced skills
+   hold no skills with the same names (they would be loaded instead). For each message
+   of the `trigger.json` files, run
+   `claude -p "<message>" --output-format stream-json --verbose` and read the first
+   `Skill` tool call in the output. Run each message three times. A message passes if
+   at least two of the three runs pick the expected skill (or, for a near miss, do not
+   pick it).
+2. **One description at a time.** Ask Claude to use `skill-creator` to run the trigger
+   evaluation and the description improver for `<skill>` with `evals/<skill>/trigger.json`.
+3. **Behavior.** Ask Claude to use `skill-creator` to run `evals/<skill>/evals.json`
+   against `<skill>/` and grade each expectation. The expectations check the first turn
+   only, unless the prompt contains the conversation so far.
+
+Record the date, the Claude Code version and the model with each result: they change
+over time.
+
+## Accepted overlap
+A new feature that touches authentication or permissions can fairly load `cycle` or
+`security` first: `cycle` applies `security` at full level, and `security` points to
+`cycle` for the work. A miss between these two on such messages is recorded, not fixed.
+
+## Results
+| Date | Run | Result | Notes |
+|---|---|---|---|
+| 2026-12-05 | Proxy, not Claude Code: Claude Sonnet chose one skill per message from the descriptions alone. Competing skills listed: engineering:debug, engineering:testing-strategy, engineering:code-review, engineering:incident-response, design:user-research. One run | 78 / 80 | Earlier descriptions. Misses: "change password" went to `security` (accepted overlap); "clean copy" missed `delivery` (description fixed) |
+| 2026-12-05 | Same proxy, current descriptions and trigger files, one run | 79 / 80 | Miss: "login with roles" went to `cycle` (accepted overlap) |
+
+A proxy run is not a substitute for step 1.

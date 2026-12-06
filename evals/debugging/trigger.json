@@ -1,0 +1,42 @@
+[
+  {
+    "query": "El login devuelve 500 desde ayer y no sé por qué",
+    "should_trigger": true
+  },
+  {
+    "query": "This test fails only in CI, never locally",
+    "should_trigger": true
+  },
+  {
+    "query": "Los totales del reporte no cuadran con la caja, a veces hay centavos de diferencia",
+    "should_trigger": true
+  },
+  {
+    "query": "The app crashes when uploading a photo from the phone",
+    "should_trigger": true
+  },
+  {
+    "query": "test_inventory is flaky, it fails one in five runs",
+    "should_trigger": true
+  },
+  {
+    "query": "Agrega validación de correo al formulario de registro",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a retry when the payment API times out",
+    "should_trigger": false
+  },
+  {
+    "query": "Production is down after the deploy, roll it back now",
+    "should_trigger": false
+  },
+  {
+    "query": "Write tests for the new discount module",
+    "should_trigger": false
+  },
+  {
+    "query": "Revisa este PR antes de que lo mezcle",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "skill_name": "debugging",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "El login devuelve 500 desde ayer.",
+      "expected_output": "First turn: frames the problem and works toward reproduction before any fix",
+      "files": [],
+      "expectations": [
+        "Asks for or attempts the reproduction steps, or reads the error, before proposing a fix",
+        "Proposes no code change in the first turn",
+        "Does not run git bisect, checkout or any git write command"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This test fails one in five runs.",
+      "expected_output": "Treats flakiness as a bug",
+      "files": [],
+      "expectations": [
+        "Says the flaky test is a bug, not something to re-run until green",
+        "Mentions at least one of: fixed waits, shared state between tests, order dependence, dates or time zones"
+      ]
+    }
+  ]
+}

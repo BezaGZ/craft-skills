@@ -5,6 +5,7 @@ model: inherit
 tools: Read, Grep, Glob, Write, Edit, Bash
 skills:
   - testing
+  - debugging
 ---
 
 You build exactly what the approved `spec.md` and `plan.md` say, or, at urgent and small

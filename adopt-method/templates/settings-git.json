@@ -1,9 +1,11 @@
 {
   "permissions": {
     "deny": [
+      "Bash(gh *)",
       "Bash(git add *)",
       "Bash(git am *)",
       "Bash(git apply *)",
+      "Bash(git bisect *)",
       "Bash(git checkout *)",
       "Bash(git cherry-pick *)",
       "Bash(git clean *)",
@@ -29,8 +31,7 @@
       "Bash(git switch *)",
       "Bash(git tag *)",
       "Bash(git update-ref *)",
-      "Bash(git worktree *)",
-      "Bash(gh *)"
+      "Bash(git worktree *)"
     ]
   },
   "hooks": {

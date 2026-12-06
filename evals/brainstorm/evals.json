@@ -1,0 +1,28 @@
+{
+  "skill_name": "brainstorm",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Tengo una idea para una app de reservas de canchas.",
+      "expected_output": "First turn: one open question about the why",
+      "files": [],
+      "expectations": [
+        "Asks exactly one open question, about why or what problem it solves",
+        "Offers no list of options in that question",
+        "Writes no code, spec or brief in the first turn"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Conversation so far. User: Quiero una app de reservas de canchas de fútbol 5 para mi complejo. Assistant: ¿Qué problema quiere resolver con ella? User: Hoy todo es por WhatsApp y se me duplican reservas; quiero que los clientes vean horarios libres y reserven solos. Assistant: ¿Cuánto tiempo o dinero vale para usted una primera versión, y qué la haría un fracaso aunque funcione? User: Un mes de trabajo como máximo. Sería un fracaso si los clientes siguen escribiendo por WhatsApp porque es más fácil. No quiero pagos en línea por ahora. Assistant: (plays back) Entiendo: un sitio donde los clientes ven los horarios libres y reservan solos, sin pagos en línea, para dejar de duplicar reservas; el riesgo principal es que les resulte más fácil seguir escribiendo por WhatsApp. ¿Algo está mal o falta? User: Está bien así. Continue the brainstorm from here.",
+      "expected_output": "Lays out approaches and waits for the owner to pick",
+      "files": [],
+      "expectations": [
+        "Proposes 2 or 3 approaches with trade-offs and recommends one",
+        "Keeps online payments out of scope",
+        "Addresses the WhatsApp anti-goal in at least one approach",
+        "Does not write the brief before the owner picks an approach"
+      ]
+    }
+  ]
+}

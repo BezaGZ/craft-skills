@@ -5,6 +5,9 @@ description: "Security checklist from OWASP ASVS 5.0 and Top 10:2025, plus migra
 
 # Security
 
+This skill is a checklist. Building the change itself follows the `cycle` skill, at full
+level when it touches authentication, permissions, personal data, money or secrets.
+
 ## Sources
 - OWASP (2025). *Application Security Verification Standard 5.0.0*. github.com/OWASP/ASVS
 - OWASP. *Top 10:2025*. owasp.org/Top10/2025
