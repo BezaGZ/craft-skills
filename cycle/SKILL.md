@@ -59,7 +59,8 @@ chat; the owner gives the verification commands; there is no status line and no 
 and the follow-up goes into the debug log. Propose `/adopt-method` after the incident.
 
 **Neither the agents nor the main session write to git.** The `delivery` skill hands over
-the commands and the owner runs them.
+the commands and the owner runs them. Only exception: cloud sessions, as the project's
+`.claude/rules/git.md` says in "Cloud sessions" (`delivery` skill).
 
 ## 0. Choose the level
 | Level | When | Documents | Document review | Code review |
@@ -112,7 +113,14 @@ reason. Only the owner dismisses.
 
 ## 1. Branch
 As defined in the project's `.claude/rules/git.md`. If the project uses branches, the
-main session hands over the command to create one.
+main session hands over the command to create one. In a cloud session the owner created
+it before (`git.md`, "Cloud sessions").
+
+**Built in another session** (decided in a chat, built in Claude Code or the cloud): the
+build session checks that the base commit in `context.md` is an ancestor of `HEAD`
+(`git merge-base --is-ancestor`); if not, or if there is no base commit, it records
+`HEAD` as the base. It updates
+the "Active cycle" line from there.
 
 ## 2. Context — main session
 First, the main session asks the owner, one at a time, the open questions of
@@ -181,7 +189,9 @@ owner asked to approve each step. If something unplanned shows up: stop and repo
 - **Commit per green step**, if the project chose it (`.claude/rules/git.md`): after each
   green step the main session hands over the short form of `delivery` (`git status
   --short`, then `git add` and `git commit`) and waits for "done" before the next step.
-  Nothing is pushed until the code review says `PASS`. Small commits are easy to review
+  In a cloud session, it commits locally itself (`git.md`, "Cloud sessions").
+  Nothing is pushed until the code review says `PASS`, except in the cloud-session
+  case of `git.md`. Small commits are easy to review
   and revert (DORA, small batches).
 - **Documents of `docs/design/`** that the plan's "Design" section names are updated by
   the developer, as steps of the plan.

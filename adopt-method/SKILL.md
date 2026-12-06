@@ -33,7 +33,9 @@ disable-model-invocation: true
    If the owner already has a method in another project, it is the base and these
    templates only fill its gaps; client-specific content from it is never copied.
 7. **Agents never write to git.** The owner runs commits, merges and releases with the
-   commands the `delivery` skill hands over.
+   commands the `delivery` skill hands over. Only exception, if the owner chooses it:
+   cloud sessions commit and push to the cycle's branch (`templates/git.md`, "Cloud
+   sessions"); then the git lock goes in `.claude/settings.local.json`.
 8. **Nothing against production.** Before running anything, confirm which environment it
    points to. Do not read secret values; knowing they exist and where is enough.
 
@@ -50,7 +52,7 @@ question per message, in this order:
      approve, and only then the files;
    - the skill map, from the "Skills" section of `templates/CLAUDE.md`;
    - that nothing is created without approval and that git commands are handed over,
-     never run.
+     never run (the only optional exception: cloud sessions, `templates/git.md`).
 2. **Check the skills.** The method uses `cycle`, `testing`, `security`, `delivery`,
    `debugging`, `brainstorm` and `data-migration`. Match them by name in the skills
    available in this session, ignoring any prefix (such as `anthropic-skills:cycle`);
@@ -122,10 +124,15 @@ Which file goes where, who writes it and its size limit: `file-guide.md`.
   back once to fix it.
 - In Claude Code: `.claude/agents/` copied from `${CLAUDE_SKILL_DIR}/../cycle/agents/`,
   with `model` set as agreed in the interview. If that folder does not exist, stop and
-  report that the `cycle` skill is missing. In a claude.ai chat, skip this step: the
-  `cycle` skill launches the agents as subagents.
+  report that the `cycle` skill is missing. In a chat: copy them too if the owner
+  will build in Claude Code or in cloud sessions (USAGE.md, ways B and C), and for C
+  they must be committed; otherwise skip this step, because the `cycle` skill launches
+  the agents as subagents.
 - Git lock (`templates/settings-git.json` + `templates/git_guard.py`): default in the
-  complete mode when its requirements are met, on request in the guided mode: the settings are merged into `.claude/settings.json` and the script is copied
+  complete mode when its requirements are met, on request in the guided mode. The
+  settings are merged into `.claude/settings.json` (or, if the project uses cloud
+  sessions, into `.claude/settings.local.json`, added to `.gitignore` in the same batch
+  and confirmed with `git status`; it is per machine) and the script is copied
   to `.claude/hooks/git_guard.py`. Requires `python3` and Claude Code v2.1.295 or
   later (`onFailure`). Mandatory warning: it is a local aid that only covers the Bash tool, not a security boundary;
   the real barrier is branch protection on the server.

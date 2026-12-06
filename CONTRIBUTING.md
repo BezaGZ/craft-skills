@@ -5,7 +5,9 @@ Issues and pull requests are welcome. The method has the same rules for its own 
 ## Rules for a change
 - **Every rule has a verifiable source** (book with chapter, standard with requirement
   ID, official documentation with URL). A rule without one is labeled "house rule".
-- **The skills ask before acting and never write to git.** A change must not weaken that.
+- **The skills ask before acting and never write to git** (the only exception is the
+  optional cloud-session rule in `adopt-method/templates/git.md`). A change must not
+  weaken that.
 - **No stack bias.** Tools and versions are looked up in the stack's official
   documentation; the skills do not ship fixed tools.
 - **Descriptions stay at 200 characters or fewer** (limit of the Claude apps).

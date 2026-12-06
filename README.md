@@ -44,7 +44,8 @@ back every rule with a verifiable source. Stack-agnostic, for new or existing pr
 
 > [!IMPORTANT]
 > The skills tell Claude never to write to git. Every commit, push or release is a
-> command it hands you to run.
+> command it hands you to run. The only exception, if you choose it: a cloud session
+> pushes its own cycle branch for you to review and merge.
 
 ## How it fits together
 
@@ -89,6 +90,19 @@ flowchart LR
 Claude usually picks them from their descriptions and the project's instructions; type
 `/<skill>` to force one. In Claude Code, `adopt-method` always needs `/adopt-method`.
 
+## Ways to work
+
+| Way | Decide in | Build in |
+|---|---|---|
+| A | Claude Code | The same session |
+| B | A Claude app chat (or Cowork) | Claude Code, one session per cycle |
+| C | A Claude app chat | A cloud session, one per cycle; it commits only to the cycle branch |
+| D | A Claude app chat | The same chat |
+
+How each works, the cloud-session rules and message templates you can copy (asking for
+a cycle, building an approved one, reporting a bug, picking up where you left off):
+[`USAGE.md`](USAGE.md).
+
 ## What gets created
 
 Only the essentials at the start; the rest appears the first time it is needed.
@@ -105,7 +119,8 @@ project/
 │   ├── BACKLOG.md       prioritized pending work
 │   └── decisions/       ADRs, starting with 0001 (method and stack)
 └── .claude/
-    ├── settings.json    forbidden paths, git lock, AI attribution (as you chose)
+    ├── settings.json    forbidden paths, git lock, AI attribution (as you chose;
+    │                    with cloud sessions the lock is in settings.local.json)
     ├── hooks/           git_guard.py
     ├── rules/           git, dependencies, testing, security (+ ui, api, data by stack)
     └── agents/          planner, goldfish, developer, code-reviewer, closer
@@ -197,7 +212,7 @@ bash scripts/package.sh
 The ZIPs land in `dist/`. In a chat with the project's folder connected, ask for it by
 name: "use the adopt-method skill". The packaged copy leaves out
 `disable-model-invocation`, a Claude Code field the apps do not accept; the skill's
-text still says to run it only when you ask. In a chat, the `cycle` agents run as subagents; the git lock and
+text still says to run it only when you ask. In a chat, the `cycle` agents run as subagents when the chat can launch them; the git lock and
 `.claude/rules/` only work in Claude Code. To update a skill: delete it and upload the
 new ZIP. Skills uploaded to your account also sync to Claude Code when you sign in with the same
 account (v2.1.273 or later; one-way, not with an API key).
@@ -238,7 +253,8 @@ subagent; check what that tool offers.
   officially supported Google product"); this repository is independent of it.
 - **Offer standard rules, not impose them.** A few are built in; the rest are offered
   (`adopt-method/standard-rules.md`).
-- **Never write to git.** The skills hand over the commands; you run them.
+- **Never write to git.** The skills hand over the commands; you run them. The one
+  exception, if you choose it, is a cloud session committing to its own cycle branch.
 
 ## Later: project-owned copies
 

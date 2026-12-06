@@ -32,6 +32,7 @@ Use them without being asked; the owner can also call one with `/<skill>`.
 ## Git
 - Agents never write to git; the `delivery` skill hands over the commands and [owner]
   runs them. [Commit per green step | per cycle.] Details in `.claude/rules/git.md`.
+  [Cloud sessions: the only exception, in `.claude/rules/git.md`, "Cloud sessions".]
 
 ## Way of working
 - Nothing is built without an agreed scope (Sommerville, 2015, ch. 4). Changes with new

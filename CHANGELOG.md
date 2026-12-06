@@ -6,6 +6,14 @@ method.
 
 ## [Unreleased]
 
+### Added
+- `USAGE.md`: four ways to work (Claude Code; Claude app + Claude Code; Claude app +
+  cloud sessions; Claude app only) and message templates.
+
+### Changed
+- Optional cloud-session rule (`adopt-method/templates/git.md`): a cloud session pushes
+  only its own cycle branch; the git lock moves to `.claude/settings.local.json`.
+
 ## [0.1.0] - 2026-12-05
 First public release.
 

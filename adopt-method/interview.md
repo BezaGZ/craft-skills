@@ -27,7 +27,8 @@ below are the order of asking; "catalog N" refers to `question-catalog.md`.
 8. Catalog 24: real data, forbidden paths, personal data in logs.
 9. Catalog 41: verification commands, proposed from the stack's official documentation
    and confirmed.
-10. Catalog 42: git flow, commit format, commit per green step or per cycle, AI traces.
+10. Catalog 42: git flow, commit format, commit per green step or per cycle, AI traces,
+    and whether cloud sessions will build (USAGE.md, way C).
 11. Catalog 47: is it delivered to a client as a clean copy?
 12. From the answers above, a shortlist: which rules can never be skipped? They go to
     "Rules that never break" in `AGENTS.md` (last section of `question-catalog.md`).
@@ -42,7 +43,7 @@ Rule placeholders that no question answered are never invented: each becomes an 
 | Documents | `docs/README.md`, status, BACKLOG, `decisions/` with ADR 0001; the other folders and files of `file-guide.md` when first needed | `file-guide.md` |
 | Rules | `templates/git.md` and `templates/dependencies.md`; testing and security from `templates/rules/`; ui and api if the stack has them; data if there is a database | `templates/` |
 | Agents | All five copied: planner, goldfish, developer, code-reviewer, closer | `cycle` skill |
-| Settings | Deny rules for `.env` and forbidden paths; empty attribution if no AI traces; git lock if `python3` and Claude Code v2.1.295 or later are available, otherwise offered | `templates/settings-*.json`; Claude Code settings documentation |
+| Settings | Deny rules for `.env` and forbidden paths; empty attribution if no AI traces; git lock if `python3` and Claude Code v2.1.295 or later are available, otherwise offered; with cloud sessions it goes in `.claude/settings.local.json` | `templates/settings-*.json`; Claude Code settings documentation |
 | Stop hook | Offered once the lint and type checks are green | `templates/stop_check.py` |
 | Testing | TDD for new code; characterization tests first in existing code; real disposable test database; the never-reduced tests | `testing` skill |
 | Criteria | Given / When / Then | North (2006) |

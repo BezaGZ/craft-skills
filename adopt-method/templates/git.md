@@ -16,6 +16,40 @@ requests with green CI; main branch protected on the server if the plan allows i
 Source for both: trunk-based development (trunkbaseddevelopment.com; DORA,
 "Trunk-based development", dora.dev).
 
+## Cloud sessions
+[Only if the project uses cloud sessions (claude.ai/code or `claude --cloud`). Delete
+otherwise.]
+
+A session knows it is in the cloud when the environment variable `CLAUDE_CODE_REMOTE`
+is `true` (Claude Code documentation, cloud environments). Exception to "Who runs git",
+only there:
+
+- **Before:** the owner creates the cycle branch `[claude/]cycle-NNN` from the main
+  branch, commits the cycle's documents (`docs/spec/NNN-topic/`, the status file,
+  `docs/questions.md`) and pushes it. The cloud session starts from that branch.
+- **During:** the session works on that branch. With commit per green step, it commits
+  locally after each step without waiting; it pushes nothing yet.
+- **At the end, after the close (step 9):** one push of that branch, including the
+  closer's updates. If the review did not reach `PASS` after two rounds, it still pushes,
+  with the status line saying "Not passed" and why; the owner decides.
+- **Never:** another branch, the main branch, tags, or pull requests. The owner reviews,
+  opens the pull request if any and merges. A later fix goes on a new branch the owner
+  names, such as `[claude/]cycle-NNN.1`.
+- **Author:** [name and email], with `git commit --author`. The committer is the cloud
+  session's identity; if the history must show no AI traces, merge with squash (the
+  owner is then the committer) and keep the branch prefix out of the merge message.
+- **Barriers:** the main branch is protected on the server; that is the real barrier.
+  The local git lock goes in `.claude/settings.local.json`, which must stay out of git
+  (listed in `.gitignore`) so it does not reach the cloud session. It is per machine:
+  each clone installs the lock again.
+- **First run:** test once that a cloud session can push the owner-created cycle branch
+  before relying on this way of working.
+- **Requirements:** the repository on GitHub with the Claude GitHub App able to push;
+  the skills enabled in the Claude account or committed in `.claude/skills/`; setup
+  (dependencies, test database) in a `SessionStart` hook of `.claude/settings.json`
+  that runs only when `CLAUDE_CODE_REMOTE` is `true` (it does not run in a Project's
+  cloud threads).
+
 ## Deployment and rollback
 [Existing project already deployed: filled during adoption. New project: asked at the
 first deployment.]

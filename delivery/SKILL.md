@@ -11,7 +11,10 @@ Sources: Semantic Versioning 2.0.0 (semver.org); Conventional Commits 1.0.0
 
 ## Main rule
 This skill reads, explains and proposes. It never runs git writes, `git fetch`, or the
-repository server's CLI or API. The owner runs each command and pastes the output. The
+repository server's CLI or API. The owner runs each command and pastes the output.
+Only exception: a cloud session (`CLAUDE_CODE_REMOTE` is `true`) in a project whose
+`.claude/rules/git.md` has a "Cloud sessions" section; there, commit and push exactly as
+that section says, and nothing else. The
 remote, the main branch, the flow (direct or with branches and pull requests), the commit
 format and the versioning scheme come from `.claude/rules/git.md`. Explanations go in the
 owner's language.
@@ -39,7 +42,7 @@ use `origin`.
 
 **Short form for a commit per green step** (`cycle` step 6): only `git status --short`,
 then `git add <paths>` and `git commit -m "<step>"`; wait for "done". No push until the
-code review says `PASS`.
+code review says `PASS`, except in the cloud-session case of `.claude/rules/git.md`.
 
 ## 3. Explain in plain words
 Group the changes and point out the delicate ones: migrations, dependencies, possible

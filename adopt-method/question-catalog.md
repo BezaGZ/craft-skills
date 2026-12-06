@@ -77,7 +77,7 @@ area exists in the project.
 | 39 | Acceptance criteria as Given / When / Then or EARS; spec numbering | A, P1 | Spec template | `CLAUDE.md`, "Way of working" | North (2006); Mavin et al. (2009) |
 | 40 | Fixed points of the risk table in this project (default: app actually starts, transactions, permissions and scope, existing data, affected screens) | A, P1 | Mandatory rows of every plan | Plan template | House rule |
 | 41 | Verification commands per area; affected tests during each step and the full suite at verification | A, P1 | Definition of "ready for commit" | `CLAUDE.md`, "Verification"; `rules/` | Google, *Engineering Practices* |
-| 42 | Git: branch flow, commit format, who runs git, one commit per green step or per cycle, AI traces | A, P1 | Git rules and attribution | `rules/git.md`; `settings.json` | Conventional Commits 1.0.0; DORA, small batches |
+| 42 | Git: branch flow, commit format, who runs git, one commit per green step or per cycle, AI traces, cloud sessions (commits only to the cycle branch) | A, P1 | Git rules and attribution | `rules/git.md`; `settings.json` | Conventional Commits 1.0.0; DORA, small batches |
 
 ## Quality, documentation and delivery
 | # | Question | Applies | Decides | Written in | Source |

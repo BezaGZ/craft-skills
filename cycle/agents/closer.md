@@ -24,7 +24,8 @@ tools: Read, Grep, Glob, Edit, Write
 7. `docs/README.md`, if the project has it: add any new document.
 8. Return to the main session: what you changed, documents that should move to
    `docs/archive/` (closed audits, reviews, proposals) with the links to fix, and that
-   the git commands are handed over by the `delivery` skill.
+   the git commands are handed over by the `delivery` skill (in a cloud session, the
+   session pushes as `.claude/rules/git.md` says).
 
 ## Rules
 - If something in the status has become a permanent rule, propose moving it to
