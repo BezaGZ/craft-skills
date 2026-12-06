@@ -27,6 +27,11 @@ apply, and the rest is looked up in the engine's documentation.
 - Backup and last tested restore? Test environment with similar data?
 - Character encoding and time zone of the database and of the application?
 
+The agent cannot see production. The owner is the source for its schema, sizes, triggers
+and encoding: hand over a read-only command to export the schema (no data), from the
+engine's documentation, and ask for the output. What the owner cannot provide is written
+as "not available" in the risk table of the plan.
+
 ## Rules
 1. **Every change is a versioned migration** in the repository (Sadalage and Fowler).
 2. **Baseline first:** if the schema has no history, record the current one as the

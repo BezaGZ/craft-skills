@@ -28,7 +28,7 @@ description: "Work cycle with the Elephant-Goldfish model: context, spec, plan, 
   to verify its work; start fresh after repeated failed corrections).
 - Claude Code documentation on subagents and skills, code.claude.com/docs.
 
-House rules of the method, with no external source: the four levels, the limit of two
+House rules of the method, with no external source: the five levels, the limit of two
 review rounds and of two failed attempts per step, the word "approved", blocking the
 plan while questions remain open, and the cycle log.
 
@@ -54,24 +54,53 @@ each one as a subagent whose prompt is the body of its file in `agents/`, plus t
 skills listed in its frontmatter and the fixed message of its step. If the chat has no
 subagent tool, say so and stop: a review without context cannot be guaranteed. Offer
 instead that the owner opens a new chat with only the fixed message and the files.
+At urgent level in a project not yet adopted, do not stop: launch the agents as in a
+chat; the owner gives the verification commands; there is no status line and no closer,
+and the follow-up goes into the debug log. Propose `/adopt-method` after the incident.
 
 **Neither the agents nor the main session write to git.** The `delivery` skill hands over
 the commands and the owner runs them.
 
 ## 0. Choose the level
-| Level | When | Documents | Review |
-|---|---|---|---|
-| **Urgent** | Production failure that cannot wait | Short note of the problem and the fix | `code-reviewer` on the diff; spec and regression test afterwards |
-| **Small** | Text, visual tweak, obvious and contained bug | None | `code-reviewer` on the diff |
-| **Intermediate** | New behavior without money, permissions, sensitive data or security | Spec and plan in a single document | One goldfish pass |
-| **Full** | Touches money, permissions, sensitive data, security or migrations | `spec.md` and `plan.md` | One per document |
+| Level | When | Documents | Document review | Code review |
+|---|---|---|---|---|
+| **Trivial** | Text, a typo, a configuration value that changes no behavior | None | None | None: the main session edits, runs the affected check, adds the cycle-log line and hands over one commit with both |
+| **Small** | Visual tweak, obvious and contained bug, refactor that keeps behavior, minor dependency update | None | None | `code-reviewer` |
+| **Intermediate** | New behavior outside the critical areas | Spec and plan in one document | Goldfish on the one document (up to two rounds) | `code-reviewer` |
+| **Full** | Touches a critical area | `spec.md` and `plan.md` | One per document | `code-reviewer` |
+| **Urgent** | The owner declares that production cannot wait (down, or causing ongoing damage) | The debug log | None before the fix | `code-reviewer` |
 
-The project's critical areas are defined in its instructions. When in doubt between
-levels, intermediate; full whenever a critical area is touched.
+**Critical areas** are listed in the "Critical areas" section of the project's
+instructions. Defaults: money calculations, authentication and the permission model,
+migrations on tables with production data, exposure of personal data, secrets.
+**A change that touches a critical area is never trivial or small**; only urgent
+overrides full.
+
+**Who chooses.** The main session states the level and its reason in one line; the owner
+can change it. When in doubt between trivial and small, small; between small and
+intermediate, intermediate. A major dependency update or one with a security fix is
+intermediate at least.
+
+**Urgent wins for the fix**, even in a critical area. Before closing, the regression
+test is required; the closer adds to the BACKLOG ("Now") whatever the area's normal level
+still requires (spec, wider tests, data correction).
+
 At intermediate level, steps 3 and 5 produce one document (spec sections first, plan
 sections once no open-question marker remains), reviewed and approved once. Fixed
 message at that level: *"Read only `docs/spec/NNN-topic/spec.md` and review the spec and
 the plan sections according to your instructions."*
+
+## Where the cycle is
+At each step of a small, intermediate, full or urgent cycle, the main session updates one
+line in the status file: `Active cycle: NNN topic, level, step N` (small and urgent use
+the date and a short topic instead of NNN). A new session reads it and continues from
+there. The closer sets it back to `Active cycle: none`. Trivial changes do not use it.
+
+## Findings of any review
+The main session routes each finding of the goldfish or the code reviewer: a defect goes
+to the planner (documents) or the developer (code); a question goes to the owner; a
+finding the owner decides not to apply is marked "dismissed" in `review.md`, with the
+reason. Only the owner dismisses.
 
 ## Before the cycle
 - **A bug, a failing test or unexpected behavior:** the `debugging` skill finds the
@@ -86,13 +115,17 @@ As defined in the project's `.claude/rules/git.md`. If the project uses branches
 main session hands over the command to create one.
 
 ## 2. Context — main session
-Write `docs/spec/NNN-topic/context.md` from `templates/context.md`: the base commit
+First, the main session asks the owner, one at a time, the open questions of
+`docs/questions.md` that touch this area and the questions the applicable skills ask
+first (for example `security/users-and-passwords.md`). Then it writes
+`docs/spec/NNN-topic/context.md` from `templates/context.md`: the base commit
 (output of `git rev-parse HEAD` before any change), the owner's request in their words,
 goal, what was agreed
 with the owner, constraints, what was ruled out, and which skills apply. Without it the
 planner does not start. When calling the planner, the main session gives it the absolute
 paths of `templates/spec.md` and `templates/plan.md`, of each skill listed in
-`context.md`, and of `adopt-method/architecture.md`.
+`context.md`, and of `adopt-method/architecture.md`. The planner reads the documents
+linked in the context (brief, debug log).
 
 ## 3. Specification — `planner`
 `spec.md` from `templates/spec.md`: problem, scope, out of scope, criteria in the
@@ -101,24 +134,30 @@ project's format (Given / When / Then or EARS), risks.
 In existing code: if the task touches code without reliable tests, the plan starts with
 **characterization tests** (`testing` skill; Feathers, 2004, ch. 13).
 
+Before the goldfish: if the spec has `[NEEDS CLARIFICATION: …]` markers, the main session
+asks the owner and the planner updates the spec, so no review round is spent on known
+gaps. If the spec already shows the work will not fit in about 10 plan steps, the planner
+proposes splitting it now.
+
 `goldfish` review, fixed message: *"Read only `docs/spec/NNN-topic/spec.md` and review
 it according to your instructions."* Findings go to `review.md`. Two rounds at most;
-after that the owner decides.
+after that the owner decides. Findings: see "Findings of any review".
 
 ## Questions, clarifications and pending decisions
 - `[NEEDS CLARIFICATION: …]`: in `spec.md`, a doubt that changes what a criterion says
   (including a value that is part of the criterion). Blocks approval of the spec.
 - "Pending decision": in `plan.md`, a value or rule a step needs that does not change any
   criterion (a page size, a label, a default). Blocks only the steps that depend on it.
-- `docs/questions.md`: the main session records every question it takes to the owner or
-  to whoever decides, with its date. When answered, the answer goes into the spec, the
-  plan or an ADR, and the row is deleted.
+- `docs/questions.md`: the main session records the questions that stay open beyond the
+  current session, with their date. When answered, the answer goes into the spec, the
+  plan, an ADR or `.claude/rules/<area>.md`, and the row is deleted.
 A pending decision answered after the plan was approved: the planner fills in the value,
 the owner confirms that single change in one line, and the plan stays approved. If the
 answer changes a criterion, follow "Changing an approved spec".
 
 ## 4. Approval
-The owner replies **"approved"** (or the agreed word in their language). The main
+The main session asks for approval naming the word: *"Reply 'approved' to continue"* (or
+its equivalent in the owner's language). The owner replies with it. The main
 session sets the status to `approved (YYYY-MM-DD)`. Without it, nothing moves forward.
 A spec with any `[NEEDS CLARIFICATION: …]` marker cannot be approved: the main session
 asks the owner and the planner updates the spec.
@@ -140,20 +179,35 @@ reports it to the owner and launches the next step, unless there was a deviation
 owner asked to approve each step. If something unplanned shows up: stop and report.
 
 - **Commit per green step**, if the project chose it (`.claude/rules/git.md`): after each
-  green step the main session hands over the commit commands with the `delivery` skill.
-  Small commits are easy to review and revert (DORA, small batches).
+  green step the main session hands over the short form of `delivery` (`git status
+  --short`, then `git add` and `git commit`) and waits for "done" before the next step.
+  Nothing is pushed until the code review says `PASS`. Small commits are easy to review
+  and revert (DORA, small batches).
+- **Documents of `docs/design/`** that the plan's "Design" section names are updated by
+  the developer, as steps of the plan.
 - **Two failed attempts** on the same step: stop. The planner rewrites or splits the
-  step; the owner approves the rewritten step in one line (if it changes the files or
-  the tests of the plan, the goldfish reviews the plan again first). Then a new
+  step, as in "Changing an approved plan" (if it changes the files or the tests, the
+  plan returns to `draft` and is reviewed again). Then a new
   `developer` subagent does it with clean context, not the one that failed.
 
 Verification of the whole project runs after the last step.
 
+## Changing an approved plan
+Something unplanned (a missing test, an extra file, a step in the wrong order): the
+developer stops and reports; the planner updates `plan.md`; the owner confirms the
+change in one line. If it changes the tests or the files of the plan, the plan returns
+to `draft`, the goldfish reviews it again (a new round count starts) and the owner
+approves it. A change to a criterion follows "Changing an approved
+spec".
+
 ## 7. Verification
 Commands in the "Verification" section of `CLAUDE.md` (or `AGENTS.md`) for the whole
 project and in `.claude/rules/` (per area): full test suite, lint, types if the stack
-has them, architecture, coverage of the change, report-only checks. Without CI, the main
-session runs them locally, in an environment that does not point to production. It also
+has them, architecture, coverage of the change, report-only checks. The main session
+always runs them locally, in an environment that does not point to production; CI, if
+there is one, runs again after the push. If something fails, the developer fixes it and
+step 7 runs again; this does not count as a review round, but the limit of two failed
+attempts applies (step 6). It also
 checks every item of the plan's "Verification" list (UI criteria in a browser, including
 a mobile width, if a browser tool is available). It writes the results to
 `docs/spec/NNN-topic/verification.md`.
@@ -167,13 +221,14 @@ nothing. For urgent and small levels, the main session notes `git rev-parse HEAD
 the change and sends: *"Review the changes from `<base commit>` to the working tree.
 Verification results: <pasted by the main session>."*
 
-On `CHANGES NEEDED`, the developer fixes, step 7 runs again and the review repeats. Two
-rounds at most; after that the owner decides.
+Findings: see "Findings of any review". On `CHANGES NEEDED`, the developer fixes, step 7
+runs again and the review repeats. Two rounds at most; after that the owner decides.
 
 ## 9. Close — `closer`
 The main session gives the closer a summary of what was decided and, at urgent and
-small levels (no cycle folder), the level, review rounds and findings accepted and
-dismissed. The closer updates the project status, the BACKLOG and the roadmap if any,
+small levels (no cycle folder), the level, review rounds, findings accepted and
+dismissed, and the debug log if there is one. At trivial level there is no closer.
+The closer updates the project status, the BACKLOG and the roadmap if any,
 adds one line to `docs/cycle-log.md`, and proposes an ADR if a decision was made. With
 the owner's approval, the main session applies what the closer proposes: moving a rule
 to `CLAUDE.md` and moving closed documents to `docs/archive/` (fixing the links to
@@ -201,7 +256,8 @@ merged verdict is `CHANGES NEEDED` if any instance says so. One parallel run cou
 one round (house rule).
 
 ## Definition of done
-- [ ] Every acceptance criterion has its test and it passes.
+- [ ] Every acceptance criterion has its test and it passes (urgent: the regression test).
+- [ ] The status line no longer shows this cycle as active.
 - [ ] No "Pending decision" left in the plan.
 - [ ] Verification green (or reported, if there is no CI).
 - [ ] No `[NEEDS CLARIFICATION: …]` left in the spec.

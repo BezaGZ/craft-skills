@@ -6,7 +6,8 @@ Tool tables go stale and bias the analysis. This procedure runs for each project
    migration folders) and imports. From connection settings, note only the engine and
    the environment; do not read credentials. Confirm with the owner.
 2. **For each part of the stack, look up the current official documentation, if the
-   stack offers it:**
+   stack offers it,** only for the pieces the owner chose (a project that did not adopt
+   mutation testing does not need its tool):
    - official or recognized style guide;
    - recommended project structure;
    - linter and type checker;

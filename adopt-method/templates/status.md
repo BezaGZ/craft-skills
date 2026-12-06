@@ -3,6 +3,8 @@
 Current state only. Limit: 40 lines and 4,000 characters (house rule). No cycle history
 (git and `cycle-log.md`), no decision detail (ADRs), no open questions (`questions.md`).
 
+Active cycle: none | NNN topic, level, step N (main session at each step; the closer sets it to none)
+
 ## Phase
 [What stage the project is in.]
 

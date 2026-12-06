@@ -5,8 +5,11 @@ Test cases for the skills, in the format of Anthropic's `skill-creator` skill
 
 | File | What it checks |
 |---|---|
-| `<skill>/trigger.json` | Whether the skill is chosen: 5 messages that should load it and 5 near misses that should not |
+| `<skill>/trigger.json` | All skills except `adopt-method`. Whether the skill is chosen: 5 messages that should load it and 5 near misses that should not |
 | `<skill>/evals.json` | Whether the skill behaves as written: a prompt and the expectations a reviewer checks |
+
+`adopt-method` has no `trigger.json`: it runs only when the owner types `/adopt-method`
+(`disable-model-invocation: true`), so there is no automatic choice to test.
 
 ## How to run them
 In Claude Code, signed in, from this repository:
@@ -34,9 +37,12 @@ A new feature that touches authentication or permissions can fairly load `cycle`
 `cycle` for the work. A miss between these two on such messages is recorded, not fixed.
 
 ## Results
+The two rows below are historical: both counted 10 `adopt-method` cases that are no longer
+in the set.
+
 | Date | Run | Result | Notes |
 |---|---|---|---|
 | 2026-12-05 | Proxy, not Claude Code: Claude Sonnet chose one skill per message from the descriptions alone. Competing skills listed: engineering:debug, engineering:testing-strategy, engineering:code-review, engineering:incident-response, design:user-research. One run | 78 / 80 | Earlier descriptions. Misses: "change password" went to `security` (accepted overlap); "clean copy" missed `delivery` (description fixed) |
-| 2026-12-05 | Same proxy, current descriptions and trigger files, one run | 79 / 80 | Miss: "login with roles" went to `cycle` (accepted overlap) |
+| 2026-12-05 | Same proxy, descriptions and trigger files of that day, one run (included `adopt-method`, which cannot be picked automatically; its 10 cases are no longer counted) | 79 / 80 | Miss: "login with roles" went to `cycle` (accepted overlap) |
 
 A proxy run is not a substitute for step 1.

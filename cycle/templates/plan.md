@@ -36,8 +36,8 @@ None | value or rule nobody has approved, who decides, and which step waits for 
 that depends on a pending decision does not start.
 
 ## Characterization tests (if touching code without reliable tests)
-| ID | Current behavior pinned down | File |
-|---|---|---|
+| ID | Current behavior pinned down | Justifies | File |
+|---|---|---|---|
 
 ## Test list
 | ID | Test (behavior) | Justifies | Layer |

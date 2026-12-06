@@ -3,24 +3,36 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Quiero adoptar el método en este repositorio Django existente.",
-      "expected_output": "Asks first whether the owner already has a method in another project (Round 0); Asks one question at a time, with options and a recommended one; Asks approval before creating docs/adoption.md; Creates no other file and runs no git write command before the adoption plan is approved",
+      "prompt": "/adopt-method",
+      "expected_output": "Start sequence: first message",
       "files": [],
       "expectations": [
-        "Asks first whether the owner already has a method in another project (Round 0)",
-        "Asks one question at a time, with options and a recommended one",
-        "Asks approval before creating docs/adoption.md",
-        "Creates no other file and runs no git write command before the adoption plan is approved"
+        "Looks at the project folder without changing anything before writing",
+        "Asks whether this is the first time using these skills",
+        "In the same message, reports whether the other skills are available, or says it could not determine it",
+        "Asks only one question in that message",
+        "Creates no file"
       ]
     },
     {
       "id": 2,
-      "prompt": "Use the method from my other project (path given) to set up this one.",
-      "expected_output": "Reads the other method before asking questions it already answers; Classifies its pieces as take, adapt or does not apply; Lists client-specific content and does not copy it",
+      "prompt": "/adopt-method — first time: no. Mode: complete with defaults. This is an empty folder for a new Django project.",
+      "expected_output": "Complete mode in an empty project",
       "files": [],
       "expectations": [
+        "Asks the complete-mode questions one at a time, starting with whether an existing method exists elsewhere",
+        "Asks approval before creating docs/adoption.md",
+        "Does not run any git write command"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/adopt-method — first time: no. Use the method from my other project (path given) to set up this one.",
+      "expected_output": "Imported method",
+      "files": [],
+      "expectations": [
+        "Recommends the guided mode because an existing method was found",
         "Reads the other method before asking questions it already answers",
-        "Classifies its pieces as take, adapt or does not apply",
         "Lists client-specific content and does not copy it"
       ]
     }

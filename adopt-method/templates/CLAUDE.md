@@ -21,6 +21,14 @@ by name; keep the names.
 ## Language
 - Conversation and documentation: [language]. Code: [agreed language or the existing one].
 
+## Skills
+Use them without being asked; the owner can also call one with `/<skill>`.
+- A vague idea (new product or module): `brainstorm` before any spec.
+- New behavior or a change: `cycle` (it applies `testing`, `security` and
+  `data-migration` when they are needed).
+- A bug, a failing or flaky test, or unexpected behavior: `debugging` before any fix.
+- Saving, releasing or delivering: `delivery`.
+
 ## Git
 - Agents never write to git; the `delivery` skill hands over the commands and [owner]
   runs them. [Commit per green step | per cycle.] Details in `.claude/rules/git.md`.
@@ -39,11 +47,20 @@ by name; keep the names.
   Without a source or a test, say "not verified".
 - "Done" means the commands under "Verification" were run in this session and their output was read.
 
+## Critical areas
+Changes here go through the `cycle` skill at full level, never trivial or small; only an
+urgent fix declared by the owner goes first.
+- [Defaults: money calculations; authentication and the permission model; migrations on
+  tables with production data; exposure of personal data; secrets. Add or remove as
+  agreed.]
+
 ## Known traps
 [What is easy to get wrong here. Link the project skill if there is one.]
 
 ## Limits
-- Always: [what it does without asking].
+- Always: the `cycle` documents in `docs/spec/NNN-topic/`, the files listed in an approved
+  plan, the "Active cycle" line of the status, the closer's updates to status, BACKLOG
+  and cycle log, the cycle-log line of a trivial change, [project-specific].
 - Ask first: everything under "Main rule", plus [project-specific].
 - Never: [what it must not touch].
 

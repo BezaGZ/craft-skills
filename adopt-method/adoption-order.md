@@ -2,19 +2,22 @@
 
 From cheapest and safest to most expensive. Adjusted to the owner's goals.
 
+The diagnosis is already done (phase 2); this list orders what comes after it.
+
 1. **Safety net:** backup with a tested restore; `CLAUDE.md`, project status and BACKLOG.
-2. **Diagnosis** (`diagnosis.md`).
-3. **Git:** rules, branch protection on the server if the plan allows it, local lock if
+2. **Git:** rules, branch protection on the server if the plan allows it, local lock if
    requested.
-4. **Retroactive ADRs** for current decisions.
-5. **Cycle** (`cycle` skill) for new changes only.
-6. **Testing** (`testing` skill): characterize hotspots before touching them; then audit
-   the suite.
-7. **Migration baseline** (`data-migration` skill) before any data change.
-8. **Security and users** (`security` skill).
-9. **Dependencies** (`templates/dependencies.md`), if adopted.
-10. **Structure** (`architecture.md`), piece by piece, only if decided.
-11. **Report-only checks:** mutation, complexity, duplication.
+3. **Retroactive ADRs** for current decisions.
+4. **Cycle** (`cycle` skill) for new changes only.
+5. **Testing** (`testing` skill): audit the suite; characterize each further hotspot
+   before touching it.
+6. **Security and users** (`security` skill).
+7. **Dependencies** (`templates/dependencies.md`), if adopted.
+8. **Structure** (`architecture.md`), piece by piece, only if decided.
+9. **Report-only checks:** mutation, complexity, duplication.
+
+After adoption closes, the **foundation cycle** is the first BACKLOG item
+(`SKILL.md`, phase 6).
 
 ## Ratchet (do not stop the project)
 House conventions of the method, to be confirmed with an ADR:

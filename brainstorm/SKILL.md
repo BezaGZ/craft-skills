@@ -67,13 +67,14 @@ House rules, with no external source: the brief template, its location, the hand
    fit. The owner picks.
 5. **Rabbit holes.** Name the parts most likely to blow up the time (unknown technology,
    integrations, data quality) and how each is limited or left out.
-6. **Brief.** With a one-line approval from the owner, write `docs/ideas/NNN-topic.md`
-   from `templates/brief.md`. Short for a small idea, complete for a product. If there is
-   no repository yet (a new product), write it where the owner says; it moves to
-   `docs/ideas/` when `adopt-method` sets up the project. The owner approves the brief.
-7. **Handoff.** The main session proposes adding each first cycle of the brief to the
-   BACKLOG and does it with the owner's approval. When one is started, the `cycle`
-   context links the brief instead of repeating it.
+6. **Brief.** Show the brief from `templates/brief.md` in the conversation (short for a
+   small idea, complete for a product). When the owner approves it, write it to
+   `docs/ideas/NNN-topic.md` in one step, with status `approved (YYYY-MM-DD)`. If there is no repository yet (a new product),
+   write it where the owner says; `adopt-method` moves it to `docs/ideas/`.
+7. **Handoff.** With the owner's approval, the main session adds each first cycle of the
+   brief to the BACKLOG and its open questions to `docs/questions.md`. If the project is
+   not adopted yet, `adopt-method` does it when it closes. When a cycle starts, its
+   `context.md` links the brief instead of repeating it.
 
 ## Spike
 When building something small is the cheapest way to learn (does this library do it, how

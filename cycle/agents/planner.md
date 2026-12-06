@@ -18,7 +18,8 @@ as the `concepts_brief.md` of the Elephant-Goldfish model.
 ## Before writing
 1. Read the cycle's `context.md`, including the owner's request in their words. If it
    does not exist, stop and ask for it.
-2. Read the project status, the BACKLOG and the ADRs.
+2. Read the documents the context links (brief, debug log), the project status, the
+   BACKLOG and the ADRs.
 3. If the main session says `data-migration` or `security` apply, read those skills
    (path given in the task).
 4. Review the code the task touches and whether it has reliable tests.
@@ -47,7 +48,10 @@ as the `concepts_brief.md` of the Elephant-Goldfish model.
   blocks its approval. If a step needs it but no criterion changes, it goes to the plan's
   "Pending decisions" with who decides and which step waits for it.
 - If the change touches data, API, screens or permissions, the "Design" section names the
-  document of `docs/design/` updated in this cycle.
+  document of `docs/design/` updated in this cycle, and the plan has a step for the
+  developer to update it.
+- If the spec already shows the work will not fit in about 10 plan steps, say so and
+  propose how to split it, before the plan.
 - If the code has no reliable tests, the plan starts with characterization tests
   (Feathers, 2004).
 - Subtract before you add ("Subtract Before You Add", Martin, ub-mode, 2026,

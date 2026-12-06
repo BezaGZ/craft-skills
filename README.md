@@ -1,52 +1,178 @@
-# craft-skills
+<p align="center">
+  <img src="assets/banner.svg" alt="craft-skills: spec before code, review without context, cause before fix, a source for every rule">
+</p>
 
-Claude Code skills for working with a method: specify before building, review without
-the conversation's context, test what matters, and back every rule with a verifiable
-source. They are stack-agnostic by design, for new or existing projects.
+<p align="center">
+  <img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-skills-D97757?logo=claude&logoColor=white">
+  <img alt="Agent Skills" src="https://img.shields.io/badge/format-Agent_Skills-6E56CF">
+  <img alt="OWASP ASVS 5.0" src="https://img.shields.io/badge/OWASP-ASVS_5.0-000000?logo=owasp&logoColor=white">
+  <img alt="Stack agnostic" src="https://img.shields.io/badge/stack-agnostic-0E7A52">
+  <img alt="Status: early" src="https://img.shields.io/badge/status-early-C98A15">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5A6570">
+</p>
 
-**Status:** early. The method has not yet been validated over several real cycles.
+Skills for Claude Code and the Claude apps to work with a method: specify before
+building, review without the conversation's context, find the cause before fixing, and
+back every rule with a verifiable source. Stack-agnostic, for new or existing projects.
 
-The skills are written in English. Claude talks to you and writes the project files in
-the language you choose during the interview.
+> [!NOTE]
+> **Early status.** The method has not yet been validated over several real cycles.
 
-## Skills
+> [!TIP]
+> The skills are written in English. Claude talks to you and writes the project files in
+> the language you choose.
 
-| Skill | Purpose |
+## First steps
+
+1. **Install** the skills ([Installation](#installation)).
+   *Only an idea so far?* Start with `brainstorm`; no folder is needed yet. Its brief
+   feeds the next step.
+2. **Open your project** (an empty folder with `git init` and a first commit is enough)
+   and type `/adopt-method`. It asks whether this is your first time and, if so, shows
+   these steps before starting.
+3. **Choose a mode:**
+   - **Complete with defaults:** about a dozen questions; everything else uses the
+     standard rules already set. Recommended for new projects.
+   - **Guided interview:** you decide each rule. Recommended for existing projects.
+4. **Approve the plan.** Before that, only the interview notes (`docs/adoption.md`) are
+   created, with your approval. At the end it shows the files it created and what each
+   one is for.
+5. **Run the foundation cycle**, the first item of the BACKLOG: skeleton, tests, lint
+   and a test database (or, in an existing project, a safety net of tests).
+6. **Ask for work in your own words.** The project's instructions already tell Claude
+   which skill to use; see [Which skill, when](#which-skill-when).
+
+> [!IMPORTANT]
+> The skills tell Claude never to write to git. Every commit, push or release is a
+> command it hands you to run.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    I([Vague idea]) --> B[💡 brainstorm<br/>approved brief]
+    B --> A
+    A[🧭 adopt-method<br/>once per project] --> C
+    N([New feature or change]) --> C[🔁 cycle<br/>spec · plan · TDD · review]
+    C -.uses.-> T[🧪 testing]
+    C -.uses.-> S[🔐 security]
+    C -.uses.-> M[🗄️ data-migration]
+    E([Bug or failing test]) --> D[🐞 debugging<br/>cause before fix]
+    D --> C
+    C --> V[📦 delivery<br/>commands for you to run]
+
+    classDef input fill:#E8E1D5,stroke:#5A6570,color:#141A1F
+    classDef main fill:#0E7A52,stroke:#0B5E40,color:#FFFFFF
+    classDef support fill:#FFFFFF,stroke:#0E7A52,color:#141A1F
+    classDef alert fill:#B3402F,stroke:#8A3123,color:#FFFFFF
+    classDef out fill:#141A1F,stroke:#141A1F,color:#FFFFFF
+    class I,N,E input
+    class B,A,C main
+    class T,S,M support
+    class D alert
+    class V out
+```
+
+## Which skill, when
+
+| Situation | Skill | What you get |
+|---|---|---|
+| An idea whose why or scope is still open | 💡 `brainstorm` | An approved brief in `docs/ideas/` |
+| A new project, or ordering an existing one | 🧭 `adopt-method` | Instructions, rules, agents and documents |
+| A feature or change | 🔁 `cycle` | Five levels, from trivial to full; spec, plan, tests and independent review when the level needs them |
+| Something fails and nobody knows why | 🐞 `debugging` | Cause, failing test, then the fix |
+| Saving, releasing or delivering | 📦 `delivery` | The git commands, explained, for you to run |
+| Auth, permissions, personal data, money | 🔐 `security` | ASVS 5.0 checklist (used by `cycle`) |
+| Deciding what to test, cleaning a suite | 🧪 `testing` | Test list, characterization tests (used by `cycle`) |
+| A schema or data change | 🗄️ `data-migration` | Backup, expand-migrate-contract (used by `cycle`) |
+
+Claude usually picks them from their descriptions and the project's instructions; type
+`/<skill>` to force one. In Claude Code, `adopt-method` always needs `/adopt-method`.
+
+## What gets created
+
+Only the essentials at the start; the rest appears the first time it is needed.
+
+**At the start**
+
+```
+project/
+├── AGENTS.md            rules that never break, skill map, verification commands
+├── CLAUDE.md            @AGENTS.md plus Claude-specific lines
+├── docs/
+│   ├── README.md        index of documents
+│   ├── status.md        where work stopped and the next step (40 lines max)
+│   ├── BACKLOG.md       prioritized pending work
+│   └── decisions/       ADRs, starting with 0001 (method and stack)
+└── .claude/
+    ├── settings.json    forbidden paths, git lock, AI attribution (as you chose)
+    ├── hooks/           git_guard.py
+    ├── rules/           git, dependencies, testing, security (+ ui, api, data by stack)
+    └── agents/          planner, goldfish, developer, code-reviewer, closer
+```
+
+**When needed**
+
+| File or folder | Appears when |
 |---|---|
-| `adopt-method` | Interviews the project, diagnoses it without changing anything, proposes a staged plan and, with approval, creates or edits the method's files |
-| `cycle` | Context, specification, plan, TDD, review with the Elephant-Goldfish model, and close |
-| `testing` | What to test, characterization tests for existing code, and audits of bloated test suites |
-| `security` | Checklist based on OWASP ASVS 5.0 and Top 10:2025; migrating users and passwords |
-| `delivery` | Guided commits, pull requests, releases and deployments: reads git, explains, and hands over the commands |
-| `data-migration` | Schema and data changes in three phases, with backup and validation (relational databases) |
-| `debugging` | Root cause before the fix: reproduce, compare, one hypothesis at a time, failing test, then the fix |
-| `brainstorm` | Turns a vague idea into an approved brief (why, success, appetite, approaches, first cycles) before any spec |
+| `docs/spec/NNN-topic/` | The first cycle starts |
+| `docs/cycle-log.md` | The first cycle closes |
+| `docs/questions.md` | The first open question comes up (in the complete mode, often during adoption) |
+| `docs/ideas/` | `brainstorm` writes a brief |
+| `docs/debug/` | `debugging` investigates a bug |
+| `docs/design/`, `docs/reference/`, `docs/archive/` | There is a design, a client document or a closed review to keep |
 
-## Principles
+<details>
+<summary><b>AGENTS.md and CLAUDE.md</b></summary>
 
-The skills instruct Claude to:
+`AGENTS.md` holds what any coding agent must follow: the rules that never break, what to
+read first, the skill map and the verification commands. `CLAUDE.md` imports it with
+`@AGENTS.md` and adds only what is specific to Claude. Kept short on purpose: the Claude
+Code documentation recommends under 200 lines.
+</details>
 
-- **Ask before acting.** Nothing is created, edited or deleted without approval.
-- **Cite a source for every rule.** House rules and unverified claims are labeled as such.
-- **Avoid stack bias.** Tools are researched in the current official documentation of
-  each project's stack.
-- **Use the Elephant-Goldfish model.** An agent with the project's context (the
-  elephant) plans; reviewers that do not see the conversation (the goldfish) find what
-  was taken for granted. Based on Google's
-  [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) ("not an
-  officially supported Google product"); this repository is independent and not
-  affiliated with it.
-- **Offer standard rules, not impose them.** A few rules are built in; the rest are
-  offered in the interview (`adopt-method/standard-rules.md`), and you pick.
-- **Never write to git.** They hand over the commands; a person runs them. This is an
-  instruction, not a guarantee; the optional git lock adds a local check, and branch
-  protection on the server is the real barrier.
+<details>
+<summary><b>docs/</b>: the project's memory</summary>
+
+Status and backlog say where work stands; decisions record why; `spec/` holds each cycle;
+`ideas/` and `debug/` hold briefs and bug investigations. Sizes, owners and when each
+file is created: `adopt-method/file-guide.md`.
+</details>
+
+<details>
+<summary><b>.claude/rules/</b>: rules per area</summary>
+
+One file per area. Those with `paths:` load only when that area is touched; git and
+dependencies always apply. Written from the official
+documentation of your stack's pinned versions. `data.md` only appears if the project
+has a database.
+</details>
+
+<details>
+<summary><b>.claude/agents/</b>: the Elephant-Goldfish model</summary>
+
+The planner (elephant) has the project's context. The goldfish and the code reviewer do
+not receive the conversation, so they find what was taken for granted.
+Whoever writes does not review their own work.
+</details>
+
+<details>
+<summary><b>.claude/settings.json and hooks/</b>: local guards</summary>
+
+Blocks git write commands and reading `.env` and forbidden paths; removes AI attribution
+from commits if you chose no AI traces.
+
+> [!WARNING]
+> They are local aids, not security boundaries: branch protection on the server is the
+> real barrier.
+</details>
 
 ## Installation
 
 Download the repository (**Code → Download ZIP** on GitHub, or `git clone`).
 
-### Claude Code
+<details>
+<summary><b>Claude Code</b></summary>
 
 Copy the eight folders directly into `~/.claude/skills/` (not as a `craft-skills`
 subfolder):
@@ -55,11 +181,11 @@ subfolder):
 cp -R adopt-method cycle testing security delivery data-migration debugging brainstorm ~/.claude/skills/
 ```
 
-Check with `/skills`. Then, inside your project, run `/adopt-method`. It copies the
-agents from `cycle/agents/` into the project's `.claude/agents/`; `cycle` cannot run
-until they are there.
+Check with `/skills`. Then, inside your project, run `/adopt-method`.
+</details>
 
-### Claude apps (claude.ai, desktop)
+<details>
+<summary><b>Claude apps (claude.ai, desktop)</b></summary>
 
 Build one ZIP per skill and upload each one in **Customize → Skills → + → Create skill →
 Upload a skill**:
@@ -68,115 +194,79 @@ Upload a skill**:
 bash scripts/package.sh
 ```
 
-The ZIPs land in `dist/`. Then, in a chat with the project's folder
-connected, type `/adopt-method` (it only runs when you call it). In a chat there is no `.claude/agents/`: the `cycle` skill launches the
-agents as subagents with the instructions in `cycle/agents/`; if the chat cannot launch
-subagents, it says so, because a review without context cannot be guaranteed. The git
-lock, `.claude/rules/` and the read-only git checks only work in Claude Code.
+The ZIPs land in `dist/`. In a chat with the project's folder connected, ask for it by
+name: "use the adopt-method skill". The packaged copy leaves out
+`disable-model-invocation`, a Claude Code field the apps do not accept; the skill's
+text still says to run it only when you ask. In a chat, the `cycle` agents run as subagents; the git lock and
+`.claude/rules/` only work in Claude Code. To update a skill: delete it and upload the
+new ZIP. Skills uploaded to your account also sync to Claude Code when you sign in with the same
+account (v2.1.273 or later; one-way, not with an API key).
+</details>
 
-Skills uploaded to your account also sync to Claude Code (v2.1.273 or later, signed in
-with the same account). If you also keep a local copy with the same name, keep only
-one, to avoid confusion.
+<details>
+<summary><b>Teams</b></summary>
 
-To update an uploaded skill: delete it in Customize → Skills and upload the new ZIP.
+On Team and Enterprise plans, uploaded skills can be shared with specific people (groups
+on Enterprise) or published to the whole organization from Customize → Skills;
+publishing may require review. Otherwise, the project can keep its own copies
+([Later: project-owned copies](#later-project-owned-copies)).
+</details>
 
-### Teams
+## Use with other agents
 
-Skills copied to `~/.claude/skills/` stay on that machine. Skills uploaded to your
-account also load in your cloud sessions; on Team and Enterprise plans they can be shared
-with the organization from Customize → Skills. Otherwise, the project can keep its own
-versions (see "Later: project-owned copies").
+The seven working skills follow the open Agent Skills format (agentskills.io), which
+other coding agents also read; `adopt-method` uses a Claude Code field
+(`disable-model-invocation`). They have not been tested in other agents. What should
+carry over and what will not:
 
-## Example flow
+| Should carry over | Claude Code only |
+|---|---|
+| The skills' rules, steps and templates | The agents in `.claude/agents/` |
+| `AGENTS.md` | Hooks and `.claude/settings.json` |
+| The `docs/` structure | `CLAUDE.md` imports and `.claude/rules/` with `paths:` |
 
-1. `/adopt-method` → asks first whether you already have a method elsewhere and builds on
-   it; then an interview one question at a time, a read-only diagnosis and a plan. You
-   approve each batch.
-2. Ask for a task. `cycle` picks a level (urgent, small, intermediate, full); when in
-   doubt, intermediate, unless a critical area is touched.
-3. The main session writes the context; the planner writes the spec; the goldfish
-   reviews it.
-4. You reply "approved". The planner writes the plan; the goldfish reviews it; you
-   approve it.
-5. The developer builds with TDD, one step at a time; `delivery` can hand you a commit
-   per green step. The code reviewer checks the changes.
-6. The closer updates status, backlog and the cycle log; `delivery` hands you the git
-   commands.
+In another agent, the review without context still needs a separate session or
+subagent; check what that tool offers.
 
-## Reference structure
+## Principles
 
-What a project looks like after `/adopt-method` with its default answers and a first
-full-level cycle:
-
-```
-project/
-├── CLAUDE.md                 # short rules for agents (optional: @AGENTS.md)
-├── docs/
-│   ├── README.md             # index of documents
-│   ├── status.md             # current state, not a history
-│   ├── BACKLOG.md
-│   ├── questions.md          # open questions for whoever decides
-│   ├── cycle-log.md          # one line per cycle
-│   ├── ideas/                # briefs from brainstorm (when used)
-│   ├── debug/                # one log per investigated bug
-│   ├── decisions/            # ADRs
-│   ├── design/               # data, permissions, design system (when needed)
-│   ├── reference/            # client source documents (when there is a client)
-│   ├── archive/              # closed audits and reviews
-│   └── spec/NNN-topic/       # context, spec, plan, verification, review
-│                             #   (full level; lower levels write fewer)
-└── .claude/
-    ├── settings.json         # deny rules, attribution, optional git lock and Stop hook
-    ├── hooks/                # git_guard.py, stop_check.py (optional)
-    ├── rules/                # git, dependencies, ui, api, security, data, testing
-    ├── agents/               # planner, goldfish, developer, code-reviewer, closer
-    └── skills/               # optional: project skills (recurring traps, own versions)
-```
-
-In an existing project, `/adopt-method` keeps the paths and conventions it already has
-for status, backlog and decisions. Cycle documents always live in `docs/spec/`. Sizes,
-owners and when each file is created: `adopt-method/file-guide.md`.
+- **Ask before acting.** Nothing is created, edited or deleted without approval.
+- **Cite a source for every rule.** House rules and unverified claims are labeled.
+- **No stack bias.** Tools come from the current official documentation of your stack.
+- **Elephant-Goldfish.** Based on Google's
+  [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) ("not an
+  officially supported Google product"); this repository is independent of it.
+- **Offer standard rules, not impose them.** A few are built in; the rest are offered
+  (`adopt-method/standard-rules.md`).
+- **Never write to git.** The skills hand over the commands; you run them.
 
 ## Later: project-owned copies
 
-Once a project's stack and rules are settled, you can copy the working skills (not
-`adopt-method`) into the project's `.claude/skills/` and adapt them. The general skills
-ask; the project's own versions already know the answers, and they travel with the
-repository.
-
-- Use different folder and `name:` values (e.g. `myproject-cycle`): a personal skill
-  overrides a project skill with the same name.
-- Update the `skills:` lists in `.claude/agents/*.md` and the skill names cited in
-  `CLAUDE.md` and inside the copied skills.
-- Rewrite each `description`, or the general skill may still be picked.
-- Note the commit or tag you copied from, and keep the MIT copyright notice.
-
-Note that precedence differs for agents: a project agent overrides a user agent with the
-same name.
+Once a project's rules are settled, you can copy the working skills (not `adopt-method`)
+into the project's `.claude/skills/` and adapt them. Use different `name:` values (e.g.
+`myproject-cycle`), update the `skills:` lists in `.claude/agents/*.md`, rewrite each
+`description`, note the commit you copied from, and keep the MIT notices.
 
 ## Testing the skills
 
-`evals/` holds test cases for every skill: messages that should and should not load it,
-and expected behavior. How to run them and the results so far: `evals/README.md`.
+`evals/` holds test cases for every skill. How to run them and the results so far:
+[`evals/README.md`](evals/README.md).
 
 ## Requirements
 
-- Claude Code v2.1.271 or later.
-- For the optional git lock: Claude Code v2.1.295 or later and `python3`.
-- For the optional Stop hook: `python3`.
+- Claude Code v2.1.271 or later. For the git lock: v2.1.295 or later and `python3`.
 
 ## Main sources
 
-- Google, *Elephant-Goldfish Model* — github.com/google/elephant-goldfish-model
+- Google, *Elephant-Goldfish Model*
+- Sommerville, *Software Engineering*, 10th ed. (2015)
 - Winters, Manshreck and Wright, *Software Engineering at Google* (2020)
 - Feathers, *Working Effectively with Legacy Code* (2004)
-- Fowler, *Strangler Fig*; *Patterns of Enterprise Application Architecture* (2002)
+- Agans, *Debugging: The 9 Indispensable Rules* (2002)
 - OWASP ASVS 5.0 and Top 10:2025
-- Sommerville, *Software Engineering*, 10th ed. (2015)
-- Anthropic, *Best practices for Claude Code* — code.claude.com/docs
-- DORA, *2025 State of AI-assisted Software Development* — dora.dev
 
-Each skill lists its full sources.
+Each skill lists its full sources. `debugging` and `brainstorm` adapt parts of
+[superpowers](https://github.com/obra/superpowers) (MIT); notices in each folder.
 
 ## License
 

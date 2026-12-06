@@ -49,8 +49,11 @@ over this skill's stop rules.
 One line each: symptom, expected behavior, actual behavior, since when, where
 (environment, browser, user role), how often.
 
-**If production is down:** the owner decides first whether to stop the damage: deploy
-the previous version (`delivery`, "Deployment") or disable the feature. That is
+**If production is down or causing ongoing damage** (wrong money, corrupted data): the
+owner decides first whether to stop it: deploy the previous version (procedure in
+`.claude/rules/git.md`, "Deployment and rollback"; if it is empty, ask the owner how)
+or disable the feature. The owner also
+decides whether it is urgent (`cycle`, urgent level). That is
 mitigation, not the fix; the investigation continues after it (SRE, ch. 12).
 
 ## 1. Reproduce and observe
@@ -58,9 +61,13 @@ mitigation, not the fix; the investigation continues after it (SRE, ch. 12).
 - Reproduce it on demand with the fewest steps. If it cannot be reproduced, gather data
   instead of guessing (Agans, rule 3: "Quit thinking and look").
 - What changed? Recent commits, dependencies, configuration, environment, data.
-- If a version without the bug is known, give the owner these commands to run, one at a
-  time, pasting the output each time. First undo any temporary logging or experiment:
-  the owner confirms with `git status` that the working tree is clean.
+- If the bug appeared after a known deploy, read the diff between the two versions first
+  (`git diff <good>..<bad>`); bisect only if the range is too large to read.
+- To bisect, give the owner these commands to run, one at a time, pasting the output
+  each time. At each step the owner runs the reproduction (or the failing test) and says
+  whether the bug is there. First undo any temporary logging or experiment: the owner
+  confirms that `git status --short` shows no modified tracked files (an untracked debug
+  log does not get in the way).
   ```
   git bisect start
   git bisect bad                 # the current version has the bug
@@ -92,13 +99,17 @@ mitigation, not the fix; the investigation continues after it (SRE, ch. 12).
 1. **Failing test first** that reproduces the bug (`testing` skill). Exception: at the
    `cycle` urgent level the regression test may come right after the fix, as that level
    says.
-2. **One fix at the cause**, through the `cycle` level that fits: an obvious, contained
-   bug is "small"; a production failure is "urgent"; if the cause touches money,
-   permissions, data or security, "full". No unrelated improvements in the same change.
+2. **One fix at the cause**, through the `cycle` level that fits ("Choose the level"): a
+   critical area is never small, and only the owner declares urgent. No unrelated
+   improvements in the same change.
 3. Run the affected tests and the new one; then the project's verification commands.
 4. Remove the temporary logging. Confirm with the original reproduction steps, not only
    with the test: "If you didn't fix it, it ain't fixed" (Agans, rule 9).
-5. Optional, proposed to the owner: validation at other layers so the same bad value is
+5. **Damage already done.** If the bug produced wrong data or wrong outputs (stored
+   totals, issued reports, sent messages), list what was affected and since when, and
+   propose the correction to the owner as a separate change (`data-migration` skill for
+   data).
+6. Optional, proposed to the owner: validation at other layers so the same bad value is
    stopped earlier next time.
 
 ## When to stop
@@ -142,6 +153,9 @@ approval from the owner. If a cycle follows, its `context.md` links the log.
 |---|---|---|---|---|
 ## Cause
 <one paragraph, with the evidence>
+- Introduced in: <commit or cycle, if known>
+## Damage
+<what was affected and since when; correction proposed>
 ## Fix
 <test that reproduces it; the change; verification>
 ```

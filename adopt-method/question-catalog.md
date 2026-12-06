@@ -9,9 +9,9 @@ area exists in the project.
 | # | Question | Applies | Decides | Written in |
 |---|---|---|---|---|
 | 1 | Do you already have a working method in another project (instructions, spec and plan templates, agents)? Where, and may I read it? | A, P1 | Use it as the base instead of the default structure | ADR 0001 "source method"; `docs/adoption.md` |
-| 2 | From that method, what stays, what changes, and what grew too much? | A, P1 | Rules carried over and size limits | `docs/adoption.md` |
-| 3 | Which names and paths do you already use (instructions, status, backlog, `spec/NNN`)? | A, P1 | Paths, no renaming for taste | `CLAUDE.md`, `docs/README.md` |
-| 4 | What is specific to that client and must not be copied (names, codes, contract rules, data)? | A, P1 | Exclusion list when adapting | `docs/adoption.md` |
+| 2 | From that method, what stays, what changes, and what grew too much? | A, P1 if question 1 is yes | Rules carried over and size limits | `docs/adoption.md` |
+| 3 | Which names and paths do you already use (instructions, status, backlog, `spec/NNN`)? | A, P1 if question 1 is yes | Paths, no renaming for taste | `CLAUDE.md`, `docs/README.md` |
+| 4 | What is specific to that client and must not be copied (names, codes, contract rules, data)? | A, P1 if question 1 is yes | Exclusion list when adapting | `docs/adoption.md` |
 
 ## Product and users
 | # | Question | Applies | Decides | Written in | Source |
@@ -36,7 +36,7 @@ area exists in the project.
 ## Security: decisions
 | # | Question | Applies | Decides | Written in | Source |
 |---|---|---|---|---|---|
-| 17 | Data sensitivity and legal duties. What is the worst that can happen, and who would try it? | A, P1 | ASVS level and a short threat model | ADR; `docs/design/threats.md` | OWASP ASVS 5.0; Threat Modeling Cheat Sheet |
+| 17 | Data sensitivity and legal duties. What is the worst that can happen, and who would try it? Which areas are critical? | A, P1 | ASVS level, a short threat model, the critical areas | ADR; `docs/design/threats.md`; `CLAUDE.md`, "Critical areas" | OWASP ASVS 5.0; Threat Modeling Cheat Sheet |
 | 18 | Own authentication or a provider; cookie or token; MFA; password policy; lockout | A, P1 | Access design | ADR; `rules/security.md` | ASVS ch. 6 and 7; NIST SP 800-63B |
 | 19 | Roles and data scope: which rows does each role see? Applied in the query and denied by default? | A, P1 | Permission matrix and a scope test per route | `docs/design/permissions.md` | ASVS ch. 8; OWASP API Security Top 10:2023, API1 |
 | 20 | Adopt the three questions before exposing an endpoint: who may call it, which rows it sees, what goes to the audit log? | A, P1 | Gate for every route | `rules/api.md`; plan template | House rule |
@@ -86,7 +86,7 @@ area exists in the project.
 | 44 | Coverage: no minimum, coverage of the change, or a fixed threshold. One answer only | A, P1 | Avoids contradictory rules | ADR | Google Testing Blog (2020); Fowler, *TestCoverage* |
 | 45 | Performance budgets (query under X ms with N rows, bundle size). How and when measured? | A, P2 | Measurement script and criterion | `rules/api.md` | House rule |
 | 46 | Which documents exist, with which limits, and where decisions go so they do not end up in the status file | A, P1 | Document map (`file-guide.md`) | `docs/README.md` | House rule |
-| 47 | Delivery: clean copy for the client, environments, who deploys, delivered manuals | A, P1 | Delivery mechanism | `rules/git.md`, "Delivery" | 12-Factor V |
+| 47 | Delivery: clean copy for the client, environments, who deploys, delivered manuals | A, P1 | Delivery mechanism; how to deploy and roll back | `rules/git.md`, "Delivery" and "Deployment and rollback" | 12-Factor V |
 
 ## Rules that admit no exception
 Asked once, at the end of the interview, over a shortlist of P1 answers: "Which of these
