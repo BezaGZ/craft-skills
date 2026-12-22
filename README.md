@@ -49,22 +49,31 @@ back every rule with a verifiable source. Stack-agnostic, for new or existing pr
 
 ## How it fits together
 
-<p align="center">
-  <img src="assets/skills-map.svg" width="420" alt="Which skill, and when. brainstorm, optional: an idea whose why or scope is still open; you get an approved brief. adopt-method, once: sets up the method in a new or existing project. cycle, every change, at one of five levels: trivial, small, intermediate, full or urgent; it calls testing, security and data-migration when the change needs them. delivery, to finish: explains the changes and hands you the git commands. When something fails, debugging finds the cause and a failing test, then the fix goes through cycle. Agents never write to git; one optional exception: a cloud session pushes its own cycle branch.">
-</p>
+<img src="assets/skills-map.svg" width="100%" alt="Which skill, and when. In order: brainstorm, optional, for an idea whose why or scope is still open; adopt-method, once per project, sets up the method; cycle, for every change, at one of five levels: trivial, small, intermediate, full or urgent; delivery, to finish, hands you the git commands. cycle calls testing, security and data-migration when the change needs them. When something fails, debugging finds the cause and a failing test, then the fix goes through cycle. Agents never write to git; one optional exception: a cloud session pushes its own cycle branch.">
 
 ## How a skill talks to you
 
 `brainstorm`, `adopt-method` and `cycle` follow the same protocol: they look at the project
-first, say where your request stands, and ask only what the project cannot answer.
+first, say where your request stands, and ask only what the project cannot answer. The
+full rules are in [`adopt-method/interaction.md`](adopt-method/interaction.md).
 
-<p align="center">
-  <img src="assets/how-it-starts.svg" width="420" alt="When you call a skill: brainstorm, adopt-method and cycle follow the same protocol. 1. It looks first, without asking: instructions, BACKLOG, open questions, briefs and code. 2. It says where your request stands, in one line you can correct; if the method is not set up yet, adopt-method comes first. Clear, when there is no system yet and one concrete example can be written, goes to cycle; business unclear, when the example would need invented facts, goes to brainstorm; an existing system goes to cycle as above, with safety-net tests before changing code. 3. Its first message has four parts: what it understood, what it found, where this stands (adopt-method shows what it detected and the mode it recommends), and one thing: a question, up to four closed ones, or the next step it takes. 4. You answer: yes takes every recommendation, or change only what differs; open questions in your own words. If cycle asked nothing and no assumption is costly, it goes on. 5. It stops asking and writes when nothing has to be invented, the limit is reached, or you say start.">
-  &nbsp;
-  <img src="assets/what-it-asks.svg" width="420" alt="What each skill asks you, only what the project cannot answer. brainstorm, no fixed limit: the problem and who has it, what success looks like, how much time it is worth, what is left out; a summary every five questions. adopt-method, 12 questions or short rounds: stack, languages, data sensitivity, git flow, and where each document goes; it proposes a docs structure if you have none. cycle at trivial, small and urgent level: no questions, it states the level and works. cycle at intermediate level, up to 3: the problem, one concrete example, what is left out. cycle at full level, up to 6: the same three, what must never happen, odd cases and terms. Closed questions can come together, up to four, each with a recommended answer; a block counts as one question.">
-</p>
+### When you call a skill
 
-The full rules are in [`adopt-method/interaction.md`](adopt-method/interaction.md).
+<img src="assets/how-it-starts.svg" width="100%" alt="When you call a skill, step by step. 1. It looks first, without asking: instructions, BACKLOG, open questions, briefs and code. 2. It works out where your request stands: clear, business unclear or existing system. 3. Its first message has four parts: what it understood, in your words or as assumptions with a reason; what it found in the project; where this stands, with the level, or for adopt-method what it detected and the mode it recommends; and one thing: a question, up to four closed ones, or the next step it takes. 4. You answer: yes takes every recommendation, or change only what differs; open questions in your own words. If cycle asked nothing and no assumption is costly, it goes on. 5. It stops asking and writes when nothing has to be invented, the limit is reached, or you say start.">
+
+### Where your request stands
+
+<img src="assets/request-stands.svg" width="100%" alt="Where your request stands. The skill looks at the project first and says it in one line you can correct. Clear: no system yet, and one concrete example can be written; it goes to cycle. Business unclear: the example would need invented business facts; it goes to brainstorm first. Existing system: code already in use; it follows the same two paths, with safety-net tests before changing code. If the method is not set up in the project yet, adopt-method comes first.">
+
+### What each skill asks you
+
+<img src="assets/what-it-asks.svg" width="100%" alt="What each skill asks you, only what the project cannot answer. brainstorm, no fixed limit: the problem and who has it, what success looks like, how much time it is worth, what is left out; a summary every five questions. adopt-method, 12 questions or short rounds: stack and languages, data sensitivity and git flow, and where each document goes; it proposes a docs structure if you have none. cycle at trivial, small and urgent level: no questions, it states the level and works. cycle at intermediate level, up to 3: the problem, one concrete example, what is left out. cycle at full level, up to 6: the same three, what must never happen, odd cases and terms. Closed questions can come together, up to four, each with a recommended answer; a block counts as one question.">
+
+## A cycle, step by step
+
+The numbers are the steps of [`cycle/SKILL.md`](cycle/SKILL.md).
+
+<img src="assets/cycle-flow.svg" width="100%" alt="A cycle, step by step, with who does each step. 1. Branch: if the project uses branches, you create it before any document. 2. Context: the main session plays back what it understood and asks what is missing. 3. Spec: the planner writes it; the goldfish reviews it without context. 4. Approval: you reply approved. 5. Plan with the test list: the planner writes it; the goldfish reviews it and you approve it; at intermediate level spec and plan are one document, reviewed and approved once. 6. Build: the developer works test by test, red, green, refactor. 7. Verification: the main session runs every check. 8. Code review: the code reviewer reads the diff, spec, plan and verification, without the conversation, two rounds at most. 9. Close: the closer updates status, BACKLOG and the cycle log and proposes an ADR. Then delivery: you run the git commands. Trivial, small and urgent levels skip steps 2 to 5; trivial also skips the code review and the close. Urgent fixes first and adds the regression test before closing.">
 
 ## Which skill, when
 
@@ -97,37 +106,10 @@ a cycle, building an approved one, reporting a bug, picking up where you left of
 
 ## What gets created
 
-Only the essentials at the start; the rest appears the first time it is needed.
+<img src="assets/what-gets-created.svg" width="100%" alt="What gets created in your project. At the start: AGENTS.md and CLAUDE.md, the rules any agent follows; docs/status.md, where work stopped and the next step; docs/BACKLOG.md, prioritized pending work, 40 lines at most for the status; docs/README.md, the index; docs/decisions, one ADR per decision, starting with 0001; .claude/rules, rules per area; .claude/agents, the five agents of the cycle; .claude/settings.json and .claude/hooks, local guards. When needed: docs/spec, one folder per cycle; docs/ideas, briefs from brainstorm; docs/questions.md, open questions; docs/design, data design, threat model and architecture.md; docs/debug, bug investigations; docs/cycle-log.md, one line per cycle; docs/reference and docs/archive, client documents and closed reviews. If your project already has a structure, adopt-method maps it instead.">
 
-**At the start**
-
-```
-project/
-├── AGENTS.md            rules that never break, skill map, verification commands
-├── CLAUDE.md            @AGENTS.md plus Claude-specific lines
-├── docs/
-│   ├── README.md        index of documents
-│   ├── status.md        where work stopped and the next step (40 lines max)
-│   ├── BACKLOG.md       prioritized pending work
-│   └── decisions/       ADRs, starting with 0001 (method and stack)
-└── .claude/
-    ├── settings.json    forbidden paths, git lock, AI attribution (as you chose;
-    │                    with cloud sessions the lock is in settings.local.json)
-    ├── hooks/           git_guard.py
-    ├── rules/           git, dependencies, testing, security (+ ui, api, data by stack)
-    └── agents/          planner, goldfish, developer, code-reviewer, closer
-```
-
-**When needed**
-
-| File or folder | Appears when |
-|---|---|
-| `docs/spec/NNN-topic/` | The first cycle starts |
-| `docs/cycle-log.md` | The first cycle closes |
-| `docs/questions.md` | The first open question comes up (in the complete mode, often during adoption) |
-| `docs/ideas/` | `brainstorm` writes a brief |
-| `docs/debug/` | `debugging` investigates a bug |
-| `docs/design/`, `docs/reference/`, `docs/archive/` | There is a design, a client document or a closed review to keep |
+With cloud sessions the git lock lives in `.claude/settings.local.json`. Sizes, owners and
+when each file is created: [`adopt-method/file-guide.md`](adopt-method/file-guide.md).
 
 <details>
 <summary><b>AGENTS.md and CLAUDE.md</b></summary>
@@ -142,8 +124,7 @@ Code documentation recommends under 200 lines.
 <summary><b>docs/</b>: the project's memory</summary>
 
 Status and backlog say where work stands; decisions record why; `spec/` holds each cycle;
-`ideas/` and `debug/` hold briefs and bug investigations. Sizes, owners and when each
-file is created: `adopt-method/file-guide.md`.
+`ideas/` and `debug/` hold briefs and bug investigations.
 </details>
 
 <details>

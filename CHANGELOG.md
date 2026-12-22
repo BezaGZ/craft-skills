@@ -28,9 +28,10 @@ method.
 - `brainstorm`: a stop rule, and an optional draft brief kept during the conversation.
 - `USAGE.md`: four ways to work (Claude Code; Claude app + Claude Code; Claude app +
   cloud sessions; Claude app only) and message templates.
-- README: three diagrams as images (`assets/skills-map.svg`, `assets/how-it-starts.svg`,
-  `assets/what-it-asks.svg`), narrow so they read on a phone, and a section "How a skill
-  talks to you". `scripts/diagrams.py` rebuilds them.
+- README: six diagrams as images at full width (`assets/skills-map.svg`,
+  `how-it-starts.svg`, `request-stands.svg`, `what-it-asks.svg`, `cycle-flow.svg`,
+  `what-gets-created.svg`); a section "How a skill talks to you" in three parts and one
+  "A cycle, step by step". `scripts/diagrams.py` rebuilds them; `.gitignore` ignores `__pycache__/`.
 
 ### Changed
 - `adopt-method` starts with one message (what it detected, the recommended mode, and
@@ -40,7 +41,8 @@ method.
   each with a recommended option; open questions still go one at a time.
 - `brainstorm`: the first message has a fixed shape.
 - `evals/`: cases updated and added for the above.
-- README: the Mermaid diagram is replaced by `assets/skills-map.svg`.
+- README: the Mermaid diagram is replaced by `assets/skills-map.svg`, and the file tree and
+  the "When needed" table of "What gets created" by `assets/what-gets-created.svg`.
 - Optional cloud-session rule (`adopt-method/templates/git.md`): a cloud session pushes
   only its own cycle branch; the git lock moves to `.claude/settings.local.json`.
 
