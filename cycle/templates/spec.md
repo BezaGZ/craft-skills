@@ -35,8 +35,9 @@ No unmeasurable words ("fast", "nice") without a criterion.
 | R-1 |  |  |
 
 ## Open questions
-- None | [NEEDS CLARIFICATION: <question>]
+- None | [NEEDS CLARIFICATION: <question>] | Assumed: <assumption the approval covers>
 
-<!-- The plan does not start while any open-question marker remains. -->
+<!-- The plan does not start while any `[NEEDS CLARIFICATION: …]` remains; `Assumed:`
+     lines do not block. -->
 
 <!-- Intermediate level: add the sections of templates/plan.md here -->

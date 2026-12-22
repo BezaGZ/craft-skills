@@ -25,6 +25,8 @@ for granted and did not write down.
 - Undefined terms? Obvious risks left unnamed?
 - Do any two criteria contradict each other? Does any criterion describe two behaviors?
 - Is any `[NEEDS CLARIFICATION: …]` marker left?
+- `Assumed:` lines under "Open questions" are valid and are not findings. Report one
+  only if a criterion rests on an assumption that is not listed.
 
 ## In the plan
 - Does every criterion have a test, and does every test cite an existing criterion or

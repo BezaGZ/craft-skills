@@ -18,7 +18,8 @@ description: "Turn a vague idea into an approved brief before any spec: the why,
   and no-gos: what is deliberately left out).
 
 House rules, with no external source: the brief template, its location, the handoff to
-`cycle`, and keeping a spike out of the repository.
+`cycle`, keeping a spike out of the repository, the shape of the first message, the
+block of closed questions and the stop rule.
 
 ## When
 - An idea that is not yet a task: a new product, a module, a feature whose purpose,
@@ -33,20 +34,36 @@ House rules, with no external source: the brief template, its location, the hand
 2. **Look before asking.** Read the project, its instructions, the BACKLOG, the decisions
    and what the owner pointed to. Never ask what the project already answers.
 3. **One question at a time**, and only if the answer changes what gets built. Otherwise,
-   state your call and its reason as a proposal the owner can correct.
+   state your call and its reason as a proposal the owner can correct. Exception: closed
+   questions that do not depend on each other may go together, up to four in one
+   message, each with the recommended option first; the owner answers "yes" or changes
+   only what differs. Open questions always go alone. A block counts as one question.
 4. **Open questions first.** Until the why is known, ask without options; the owner's own
    words carry the intent. Once it is known, decisions with nameable choices get 2 to 4
    options, the recommended one first, each with its trade-off.
 5. **Claims about the market, a law or a technology carry a source**, or are marked "not
    verified".
 6. Plain language in the owner's language; no process jargon.
+7. **Know when to stop.** Every five questions, play back and offer: go on, or write the
+   brief with what there is (gaps go to "Open questions"). After two answers in a row of
+   "I don't know" or "you decide", stop asking: propose defaults and note who can
+   answer. The minimum for a brief: problem, success, appetite and what is left out.
+   Full tables, if available: `interaction.md` in the `adopt-method` skill; this file
+   is enough without it.
 
 ## Steps
-1. **First message.** If the owner already described the idea: say it back in your own
-   words in about 200 words (what, for whom, why), plus what you found in the project
-   that bears on it (a constraint, a conflict, a cheaper path). Then, if the why is not
-   stated, one open question about it. If the idea is barely described: one open question
-   about the biggest open point, and what its answer would change.
+1. **First message.** Four parts, in this order, without describing the method:
+   - what you understood (what, for whom, why), in about 200 words at most, the owner's
+     words as theirs and your guesses marked as guesses; if the idea is barely
+     described, one or two lines;
+   - what you found in the project that bears on it (a constraint, a conflict, a cheaper
+     path), if anything;
+   - where this stands, in one line: whether a system already exists (the folder has
+     code with history, or the owner names one in use), and whether one
+     concrete example could be written today without inventing how the business works
+     (detected, never asked);
+   - one open question: about the why if it is not stated, otherwise about the biggest
+     open point, and what its answer would change.
 2. **Conversation.** Territory to cover, not a script to read out:
    - the problem and who has it; why now;
    - what success looks like, and how it would be noticed;
@@ -61,6 +78,11 @@ House rules, with no external source: the brief template, its location, the hand
 3. **Play back in parts.** As soon as one part is understood (who it serves, how one
    piece behaves), describe it back briefly. What the owner said goes in as theirs; what
    you filled in goes in as a proposal with its reason. Ask what is wrong or missing.
+   After the first playback, if there is a repository, ask once to keep the brief as
+   `docs/ideas/NNN-topic.md` with status `draft` and update it as you go, so the answers
+   survive a long conversation. That request does not count toward the five questions
+   of rule 7. A `draft` brief is not agreed: `cycle` and `adopt-method` use only an
+   approved one.
 4. **Approaches.** Once the what and the why are clear: 2 or 3 real ways to build it,
    with what each trades off, grounded in what the project already uses. Recommend one
    and say why. If there is only one sensible way, say so and why the others do not
@@ -69,7 +91,8 @@ House rules, with no external source: the brief template, its location, the hand
    integrations, data quality) and how each is limited or left out.
 6. **Brief.** Show the brief from `templates/brief.md` in the conversation (short for a
    small idea, complete for a product). When the owner approves it, write it to
-   `docs/ideas/NNN-topic.md` in one step, with status `approved (YYYY-MM-DD)`. If there is no repository yet (a new product),
+   `docs/ideas/NNN-topic.md` in one step (or update the draft), with status
+   `approved (YYYY-MM-DD)`. If there is no repository yet (a new product),
    write it where the owner says; `adopt-method` moves it to `docs/ideas/`.
 7. **Handoff.** With the owner's approval, the main session adds each first cycle of the
    brief to the BACKLOG and its open questions to `docs/questions.md`. If the project is

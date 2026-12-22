@@ -28,8 +28,8 @@ back every rule with a verifiable source. Stack-agnostic, for new or existing pr
    *Only an idea so far?* Start with `brainstorm`; no folder is needed yet. Its brief
    feeds the next step.
 2. **Open your project** (an empty folder with `git init` and a first commit is enough)
-   and type `/adopt-method`. It asks whether this is your first time and, if so, shows
-   these steps before starting.
+   and type `/adopt-method`. Its first message says what it found and recommends a
+   mode; reply "explain" if it is your first time and it shows these steps first.
 3. **Choose a mode:**
    - **Complete with defaults:** about a dozen questions; everything else uses the
      standard rules already set. Recommended for new projects.
@@ -49,30 +49,22 @@ back every rule with a verifiable source. Stack-agnostic, for new or existing pr
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-    I([Vague idea]) --> B[💡 brainstorm<br/>approved brief]
-    B --> A
-    A[🧭 adopt-method<br/>once per project] --> C
-    N([New feature or change]) --> C[🔁 cycle<br/>spec · plan · TDD · review]
-    C -.uses.-> T[🧪 testing]
-    C -.uses.-> S[🔐 security]
-    C -.uses.-> M[🗄️ data-migration]
-    E([Bug or failing test]) --> D[🐞 debugging<br/>cause before fix]
-    D --> C
-    C --> V[📦 delivery<br/>commands for you to run]
+<p align="center">
+  <img src="assets/skills-map.svg" width="420" alt="Which skill, and when. brainstorm, optional: an idea whose why or scope is still open; you get an approved brief. adopt-method, once: sets up the method in a new or existing project. cycle, every change, at one of five levels: trivial, small, intermediate, full or urgent; it calls testing, security and data-migration when the change needs them. delivery, to finish: explains the changes and hands you the git commands. When something fails, debugging finds the cause and a failing test, then the fix goes through cycle. Agents never write to git; one optional exception: a cloud session pushes its own cycle branch.">
+</p>
 
-    classDef input fill:#E8E1D5,stroke:#5A6570,color:#141A1F
-    classDef main fill:#0E7A52,stroke:#0B5E40,color:#FFFFFF
-    classDef support fill:#FFFFFF,stroke:#0E7A52,color:#141A1F
-    classDef alert fill:#B3402F,stroke:#8A3123,color:#FFFFFF
-    classDef out fill:#141A1F,stroke:#141A1F,color:#FFFFFF
-    class I,N,E input
-    class B,A,C main
-    class T,S,M support
-    class D alert
-    class V out
-```
+## How a skill talks to you
+
+`brainstorm`, `adopt-method` and `cycle` follow the same protocol: they look at the project
+first, say where your request stands, and ask only what the project cannot answer.
+
+<p align="center">
+  <img src="assets/how-it-starts.svg" width="420" alt="When you call a skill: brainstorm, adopt-method and cycle follow the same protocol. 1. It looks first, without asking: instructions, BACKLOG, open questions, briefs and code. 2. It says where your request stands, in one line you can correct; if the method is not set up yet, adopt-method comes first. Clear, when there is no system yet and one concrete example can be written, goes to cycle; business unclear, when the example would need invented facts, goes to brainstorm; an existing system goes to cycle as above, with safety-net tests before changing code. 3. Its first message has four parts: what it understood, what it found, where this stands (adopt-method shows what it detected and the mode it recommends), and one thing: a question, up to four closed ones, or the next step it takes. 4. You answer: yes takes every recommendation, or change only what differs; open questions in your own words. If cycle asked nothing and no assumption is costly, it goes on. 5. It stops asking and writes when nothing has to be invented, the limit is reached, or you say start.">
+  &nbsp;
+  <img src="assets/what-it-asks.svg" width="420" alt="What each skill asks you, only what the project cannot answer. brainstorm, no fixed limit: the problem and who has it, what success looks like, how much time it is worth, what is left out; a summary every five questions. adopt-method, 12 questions or short rounds: stack, languages, data sensitivity, git flow, and where each document goes; it proposes a docs structure if you have none. cycle at trivial, small and urgent level: no questions, it states the level and works. cycle at intermediate level, up to 3: the problem, one concrete example, what is left out. cycle at full level, up to 6: the same three, what must never happen, odd cases and terms. Closed questions can come together, up to four, each with a recommended answer; a block counts as one question.">
+</p>
+
+The full rules are in [`adopt-method/interaction.md`](adopt-method/interaction.md).
 
 ## Which skill, when
 

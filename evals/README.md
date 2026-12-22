@@ -31,6 +31,19 @@ In Claude Code, signed in, from this repository:
 Record the date, the Claude Code version and the model with each result: they change
 over time.
 
+## Assumptions of the behavior cases
+Unless a prompt says otherwise, the `evals.json` cases assume:
+- All eight skills are installed, and a subagent tool is available.
+- `cycle` cases run in a project already adopted (instructions, status and
+  `.claude/agents/` exist) that commits to its main branch, with no cycle branches and
+  no open rows in `docs/questions.md` for the area.
+- `adopt-method` cases run in a folder that holds what the prompt describes, and nothing
+  else; when the prompt calls a file approved, the approval is already given; the file
+  may not exist yet.
+- `brainstorm` cases run with no project folder, unless the prompt describes one.
+A run in a different setup can stop earlier for a valid reason (a missing skill, a
+missing agent, a branch to create): record it, do not count it as a failure.
+
 ## Accepted overlap
 A new feature that touches authentication or permissions can fairly load `cycle` or
 `security` first: `cycle` applies `security` at full level, and `security` points to

@@ -7,10 +7,40 @@ method.
 ## [Unreleased]
 
 ### Added
+- `adopt-method/interaction.md`: the shared protocol for starting and asking, used by
+  `brainstorm`, `cycle` and `adopt-method`: shape of the first message, where the request
+  stands (does a system exist; can one concrete example be written), ask or recommend,
+  limits per level and when to stop asking.
+- `cycle`, step 2: an intake before `context.md` at intermediate and full level: a
+  playback of at most 5 lines marked `said` or `assumed`, and up to 3 or 6 questions.
+  `templates/context.md` gains "Example of success", "Must never happen", "Odd cases",
+  "Terms to define", "Assumed" and "Open questions". `templates/spec.md` and the
+  planner accept `Assumed:` lines, which the approval covers and which do not block;
+  the goldfish does not report them.
+- `cycle`, step 1: when to wait for the cycle branch before writing documents.
+- `docs/design/architecture.md` named in `file-guide.md` and `templates/docs-README.md`
+  as the description of the system, apart from `.claude/rules/architecture.md`.
+- `evals/README.md`: "Assumptions of the behavior cases".
+- `adopt-method`: a document-structure step (`interview.md`, "Document structure"):
+  proposes the structure of `file-guide.md` with the reason and source of each folder
+  when the project has none, and maps the existing one when it has. `file-guide.md`
+  gains "Why this structure", with sources.
+- `brainstorm`: a stop rule, and an optional draft brief kept during the conversation.
 - `USAGE.md`: four ways to work (Claude Code; Claude app + Claude Code; Claude app +
   cloud sessions; Claude app only) and message templates.
+- README: three diagrams as images (`assets/skills-map.svg`, `assets/how-it-starts.svg`,
+  `assets/what-it-asks.svg`), narrow so they read on a phone, and a section "How a skill
+  talks to you". `scripts/diagrams.py` rebuilds them.
 
 ### Changed
+- `adopt-method` starts with one message (what it detected, the recommended mode, and
+  one block asking for the mode and for approval of `docs/adoption.md`) instead of a
+  sequence of single questions; the first-time explanation is offered, not asked.
+- Closed questions that do not depend on each other may go in one block of up to four,
+  each with a recommended option; open questions still go one at a time.
+- `brainstorm`: the first message has a fixed shape.
+- `evals/`: cases updated and added for the above.
+- README: the Mermaid diagram is replaced by `assets/skills-map.svg`.
 - Optional cloud-session rule (`adopt-method/templates/git.md`): a cloud session pushes
   only its own cycle branch; the git lock moves to `.claude/settings.local.json`.
 

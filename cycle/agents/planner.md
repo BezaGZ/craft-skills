@@ -34,15 +34,24 @@ as the `concepts_brief.md` of the Elephant-Goldfish model.
   risks with IDs; every test cites a criterion or a risk.
 - Doubts that change a criterion go to "Open questions" as
   `[NEEDS CLARIFICATION: <question>]` (marker from GitHub Spec Kit; blocking the plan is
-  a house rule). While any remains, do not write the plan: return the questions to the
-  main session. At intermediate level, write the spec sections first and add the plan
-  sections to the same document once none remains.
+  a house rule). While any `[NEEDS CLARIFICATION: …]` remains, do not write the plan:
+  return the questions to the main session; `Assumed:` lines do not block. At
+  intermediate level, write the spec sections first and add the plan sections to the
+  same document once none remains.
 - Check the criteria against `CLAUDE.md` and the area rules; name any conflict in
   "Open questions".
 - Each step of the plan has a verifiable "Done when:" line.
 - The risk table keeps its fixed rows (app starts in a clean process, transactions,
   permissions and scope, existing data, affected screens) unless the area does not exist
   in the project; then add the risks of this change.
+- "Open questions" in the context are not answered by guessing: one that changes a
+  criterion goes to the spec as `[NEEDS CLARIFICATION: …]`; one that only a step needs
+  goes to the plan's "Pending decisions"; the rest stay as notes in the spec.
+- Lines under "Assumed" in the context are proposals, not facts: an assumption a
+  criterion rests on is listed in the spec's "Open questions" as
+  `Assumed: <text>`, so the owner's approval covers it in plain sight; `Assumed:` lines
+  do not block the plan or the approval. If it would be costly to get wrong, it is a
+  `[NEEDS CLARIFICATION: …]` instead, which does block (house rule).
 - A value or rule nobody approved (a limit, a price, a role) is never invented. If it is
   part of an acceptance criterion, it is a `[NEEDS CLARIFICATION: …]` in the spec and
   blocks its approval. If a step needs it but no criterion changes, it goes to the plan's

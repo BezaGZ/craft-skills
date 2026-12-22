@@ -85,7 +85,7 @@ area exists in the project.
 | 43 | Lint and strict types at zero from the start (N), or a baseline that only goes down (E)? | A, P1 | Close threshold | `rules/<area>.md` | `adoption-order.md` |
 | 44 | Coverage: no minimum, coverage of the change, or a fixed threshold. One answer only | A, P1 | Avoids contradictory rules | ADR | Google Testing Blog (2020); Fowler, *TestCoverage* |
 | 45 | Performance budgets (query under X ms with N rows, bundle size). How and when measured? | A, P2 | Measurement script and criterion | `rules/api.md` | House rule |
-| 46 | Which documents exist, with which limits, and where decisions go so they do not end up in the status file | A, P1 | Document map (`file-guide.md`) | `docs/README.md` | House rule |
+| 46 | Which documents exist, with which limits, and where decisions go so they do not end up in the status file. If there is no document structure, propose one; if there is, map it (`interview.md`, "Document structure") | A, P1 | Document map (`file-guide.md`) | `docs/README.md` | `file-guide.md`, "Why this structure" |
 | 47 | Delivery: clean copy for the client, environments, who deploys, delivered manuals | A, P1 | Delivery mechanism; how to deploy and roll back | `rules/git.md`, "Delivery" and "Deployment and rollback" | 12-Factor V |
 
 ## Rules that admit no exception

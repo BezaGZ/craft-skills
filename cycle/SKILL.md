@@ -30,7 +30,8 @@ description: "Work cycle with the Elephant-Goldfish model: context, spec, plan, 
 
 House rules of the method, with no external source: the five levels, the limit of two
 review rounds and of two failed attempts per step, the word "approved", blocking the
-plan while questions remain open, and the cycle log.
+plan while questions remain open, the intake of step 2 with its limits, and the cycle
+log.
 
 ## Language
 Talk to the owner in their language; write documents in the language set in the
@@ -82,12 +83,22 @@ can change it. When in doubt between trivial and small, small; between small and
 intermediate, intermediate. A major dependency update or one with a security fix is
 intermediate at least.
 
+At intermediate and full level, the same line says whether a system already exists (the
+folder has code with history, or the owner names one in use) and whether the request can
+be specified as it stands (one concrete example can be written without inventing a
+business fact). This is detected, never asked; the owner can correct it.
+
+**One message.** That line, the playback of step 2 and its question, if there is one,
+go in a single message. The branch command of step 1, when there is one, is handed over
+in that same message: it does not add a turn (step 1 says when to wait for it).
+
 **Urgent wins for the fix**, even in a critical area. Before closing, the regression
 test is required; the closer adds to the BACKLOG ("Now") whatever the area's normal level
 still requires (spec, wider tests, data correction).
 
 At intermediate level, steps 3 and 5 produce one document (spec sections first, plan
-sections once no open-question marker remains), reviewed and approved once. Fixed
+sections once no `[NEEDS CLARIFICATION: …]` remains; `Assumed:` lines do not block),
+reviewed and approved once. Fixed
 message at that level: *"Read only `docs/spec/NNN-topic/spec.md` and review the spec and
 the plan sections according to your instructions."*
 
@@ -109,12 +120,19 @@ reason. Only the owner dismisses.
   the level has one) links the debug log.
 - **A vague idea** (a new product or module whose why or scope is open): the `brainstorm`
   skill produces an approved brief; each of its first cycles starts here, and
-  `context.md` links the brief.
+  `context.md` links the brief. A brief with status `draft` is not agreed: finish it in
+  `brainstorm` first, or treat what it says as `assumed`.
 
 ## 1. Branch
 As defined in the project's `.claude/rules/git.md`. If the project uses branches, the
 main session hands over the command to create one. In a cloud session the owner created
 it before (`git.md`, "Cloud sessions").
+
+Wait for the owner's "done" only if the project uses branches and the cycle's branch
+does not exist yet: then no document is written until it does, so nothing of the cycle
+lands on the main branch. The playback and its question do not wait for it. If the
+project does not use branches, or the branch already exists, there is nothing to wait
+for (house rule).
 
 **Built in another session** (decided in a chat, built in Claude Code or the cloud): the
 build session checks that the base commit in `context.md` is an ancestor of `HEAD`
@@ -123,13 +141,50 @@ build session checks that the base commit in `context.md` is an ancestor of `HEA
 the "Active cycle" line from there.
 
 ## 2. Context — main session
-First, the main session asks the owner, one at a time, the open questions of
-`docs/questions.md` that touch this area and the questions the applicable skills ask
-first (for example `security/users-and-passwords.md`). Then it writes
-`docs/spec/NNN-topic/context.md` from `templates/context.md`: the base commit
-(output of `git rev-parse HEAD` before any change), the owner's request in their words,
-goal, what was agreed
-with the owner, constraints, what was ruled out, and which skills apply. Without it the
+**Intake.** Trivial, small and urgent skip it.
+1. **Look**: the request, the rows of `docs/questions.md` for this area, the linked
+   brief or debug log, and the code the request names.
+2. **Play back** in at most 5 lines: the problem and who has it; one concrete example of
+   success, as a draft criterion in the project's format; what is left out. Mark each
+   line `said` (the owner's words) or `assumed` (your proposal, with its reason). Do not
+   describe the method. The limit is for this first playback: what the owner adds later,
+   and the full-level items of 3, go to `context.md`, not into it.
+3. **Ask** only for a line you could not write without inventing a business fact: at
+   most 3 questions at intermediate level, 6 at full. At full level also cover, if the
+   request does not say: what must never happen, odd cases the owner already knows, and
+   terms to define. Open questions go one per message; closed questions that do not
+   depend on each other may go together, up to four in one message, each with the
+   recommended option first (a block counts as one question).
+4. **Stop** when those lines are written (at full level they include what must never
+   happen, and the odd cases and terms when the change has any), the owner says to go
+   on, or the limit is reached. What is still open goes to the planner as an open
+   question. Wait for the owner only if you asked something or an `assumed` line would
+   be costly to get wrong (data, money, permissions, a public contract); otherwise show
+   the playback and go on.
+   After two answers in a row of "I don't know" or "you decide", stop asking: propose
+   defaults and note in `docs/questions.md` who can answer.
+
+If the playback cannot be written at all (no example without inventing the business),
+say so and propose `brainstorm`; if that skill is not available, ask one open question
+about the why instead. Full tables, if available: `interaction.md` in the
+`adopt-method` skill; this file is enough without it. (Illustrating requirements with
+concrete examples: Adzic, *Specification by Example*, 2011; the limits are house rules.)
+
+The limit covers every question of this step. When there are more than fit, in this
+order: first the questions the applicable skills ask first about security and the
+critical areas (for example `security/users-and-passwords.md`); then the open questions
+of `docs/questions.md` that touch this area; then the rest of the intake. What does not
+fit goes to the planner as an open question (house rule).
+
+Asking for the change authorizes creating the documents of `docs/spec/NNN-topic/`, and
+only those (project instructions, "Limits"); any other file still needs approval.
+
+Then the main session writes `docs/spec/NNN-topic/context.md` from
+`templates/context.md`: the base commit (output of `git rev-parse HEAD` before any
+change), the owner's request in their words, the goal, the example, at full level what
+must never happen, the odd cases and the terms to define, what was agreed with the
+owner, what is only assumed, the open questions (what passed the limit or stayed
+unanswered), constraints, what was ruled out, and which skills apply. Without it the
 planner does not start. When calling the planner, the main session gives it the absolute
 paths of `templates/spec.md` and `templates/plan.md`, of each skill listed in
 `context.md`, and of `adopt-method/architecture.md`. The planner reads the documents
@@ -168,7 +223,8 @@ The main session asks for approval naming the word: *"Reply 'approved' to contin
 its equivalent in the owner's language). The owner replies with it. The main
 session sets the status to `approved (YYYY-MM-DD)`. Without it, nothing moves forward.
 A spec with any `[NEEDS CLARIFICATION: …]` marker cannot be approved: the main session
-asks the owner and the planner updates the spec.
+asks the owner and the planner updates the spec. `Assumed:` lines do not block: the
+approval covers them, and the request for approval names them.
 
 ## 5. Plan — `planner`
 `plan.md` from `templates/plan.md`: reading done, files, small steps, risk table with

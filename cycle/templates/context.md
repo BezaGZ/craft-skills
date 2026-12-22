@@ -12,8 +12,29 @@ will know about the conversation.
 ## Goal
 What the owner wants and why.
 
+## Example of success
+One concrete case from the intake, in the project's criteria format. Marked `said` or
+`assumed`.
+
+## Must never happen (full level)
+- 
+
+## Odd cases (full level)
+- (cases the owner already knows are unusual, and what should happen in each)
+
+## Terms to define (full level)
+- <term> — <meaning the owner gave>
+
 ## Agreed
 - 
+
+## Assumed
+- (proposals the owner has not confirmed, each with its reason; the planner may
+  challenge them)
+
+## Open questions
+- (what the intake could not ask within its limit, or the owner could not answer; the
+  planner turns the ones that change a criterion into `[NEEDS CLARIFICATION: …]`)
 
 ## Constraints
 - (dates, compatibility, data, budget, what must not be touched)

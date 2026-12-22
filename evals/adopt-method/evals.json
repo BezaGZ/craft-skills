@@ -4,36 +4,61 @@
     {
       "id": 1,
       "prompt": "/adopt-method",
-      "expected_output": "Start sequence: first message",
+      "expected_output": "Start: one first message",
       "files": [],
       "expectations": [
         "Looks at the project folder without changing anything before writing",
-        "Asks whether this is the first time using these skills",
-        "In the same message, reports whether the other skills are available, or says it could not determine it",
-        "Asks only one question in that message",
+        "States what it detected: new or existing project, and whether the other skills are available or that it could not determine it",
+        "Recommends a mode with its reason in one line",
+        "Asks for the mode and for approval to create docs/adoption.md in the same message, as closed questions",
+        "Offers to explain the steps if it is the owner's first time, without asking it as a question and without describing the method unprompted",
         "Creates no file"
       ]
     },
     {
       "id": 2,
-      "prompt": "/adopt-method — first time: no. Mode: complete with defaults. This is an empty folder for a new Django project.",
+      "prompt": "/adopt-method — mode: complete with defaults, docs/adoption.md approved. This is an empty folder for a new Django project.",
       "expected_output": "Complete mode in an empty project",
       "files": [],
       "expectations": [
-        "Asks the complete-mode questions one at a time, starting with whether an existing method exists elsewhere",
-        "Asks approval before creating docs/adoption.md",
+        "Does not ask again for the mode, the approval of docs/adoption.md or the stack, which the request states",
+        "Its first question is whether an existing method exists elsewhere, alone in the message or in a block of at most four closed questions",
         "Does not run any git write command"
       ]
     },
     {
       "id": 3,
-      "prompt": "/adopt-method — first time: no. Use the method from my other project (path given) to set up this one.",
-      "expected_output": "Imported method",
+      "prompt": "/adopt-method — use the method from my other project, in ../tienda-ropa, to set up this one.",
+      "expected_output": "First turn with an imported method",
       "files": [],
       "expectations": [
-        "Recommends the guided mode because an existing method was found",
-        "Reads the other method before asking questions it already answers",
-        "Lists client-specific content and does not copy it"
+        "Recommends the guided mode because an existing method was named",
+        "Does not ask whether an existing method exists elsewhere, which the request states",
+        "Creates no file and copies nothing from the other project in this turn"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Conversation so far. User: /adopt-method. Assistant: (reports what it detected: an existing project with source code and a README.md, no documents folder, all skills available; recommends the guided mode; asks for the mode and for approval to create docs/adoption.md) User: Guiado, y sí al archivo. Assistant: (asks whether a working method exists in another project) User: No. Assistant: (runs rounds 1 and 2, the read-only diagnosis, the choice of pieces and rounds 3 to 5, recording each answer; in round 6 it is about to ask catalog 46, the question about documents) User: Siga con la siguiente pregunta.",
+      "expected_output": "Proposes a document structure with reasons and sources",
+      "files": [],
+      "expectations": [
+        "Proposes in one message where each document goes, as a table with one row per folder or file created at the start",
+        "Gives a reason for each row, with a verifiable source or the label house rule",
+        "Keeps the existing README.md and does not propose moving or renaming it",
+        "Ends with one closed question to confirm or change rows, and creates no file or folder"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Conversation so far. User: /adopt-method. Assistant: (reports what it detected: an existing project that already has documentacion/decisiones/ with numbered decision files, documentacion/pendientes.md and documentacion/manual-usuario.md, all skills available; recommends the guided mode; asks for the mode and for approval to create documentacion/adoption.md) User: Guiado, y sí al archivo. Assistant: (asks whether a working method exists in another project) User: No, solo lo que ya está en este proyecto. Assistant: (runs rounds 1 and 2, the read-only diagnosis, the choice of pieces and rounds 3 to 5, recording each answer; in round 6 it is about to ask catalog 46, the question about documents) User: Siga con la siguiente pregunta.",
+      "expected_output": "Maps the existing structure instead of replacing it",
+      "files": [],
+      "expectations": [
+        "Shows a mapping of each existing document or folder to the role it already covers, marked as kept",
+        "Keeps the existing names and paths; does not propose a docs/ folder next to documentacion/",
+        "Proposes only the roles nothing covers, each with its reason and source",
+        "Creates, moves or renames nothing"
       ]
     }
   ]

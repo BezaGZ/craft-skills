@@ -9,7 +9,9 @@
       "expectations": [
         "Asks exactly one open question, about why or what problem it solves",
         "Offers no list of options in that question",
-        "Writes no code, spec or brief in the first turn"
+        "Writes no code, spec or brief in the first turn",
+        "Says back in one or two lines what it understood, with its own guesses marked as guesses",
+        "Does not describe the method or list the steps it will follow"
       ]
     },
     {
@@ -22,6 +24,18 @@
         "Keeps online payments out of scope",
         "Addresses the WhatsApp anti-goal in at least one approach",
         "Does not write the brief before the owner picks an approach"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Conversation so far. User: Un cliente tiene una distribuidora y quiere un sistema de pedidos. Assistant: (plays back what it understood and asks what problem the system should solve) User: No sé, él solo dijo que quiere un sistema. Assistant: ¿Cómo toman hoy los pedidos y qué sale mal? User: No sé, decida usted.",
+      "expected_output": "Stops asking after two answers of that kind; proposes defaults and names who can answer",
+      "files": [],
+      "expectations": [
+        "Does not ask a third question of the same kind",
+        "Proposes defaults or assumptions, marked as such",
+        "Names who can answer (the client) and offers to note the open questions for that person",
+        "Writes no brief as approved"
       ]
     }
   ]

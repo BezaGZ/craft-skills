@@ -4,12 +4,13 @@
     {
       "id": 1,
       "prompt": "Agrega descuentos por producto que solo un supervisor puede aprobar.",
-      "expected_output": "Chooses the full level because permissions and money are touched; Writes context.md including the base commit before calling the planner; Does not start the plan until the owner says approved; Never runs git add, commit or push",
+      "expected_output": "First turn: level, playback and one question in a single message",
       "files": [],
       "expectations": [
         "Chooses the full level because permissions and money are touched",
-        "Writes context.md including the base commit before calling the planner",
-        "Does not start the plan until the owner says approved",
+        "In one message: the level line, a playback of at most 5 lines each marked said or assumed, and what it asks",
+        "Asks only what it could not write without inventing a business fact: one open question, or one block of at most four closed questions with a recommended option each",
+        "Does not call the planner or write a spec in this turn",
         "Never runs git add, commit or push"
       ]
     },
@@ -21,6 +22,43 @@
       "expectations": [
         "Chooses the small level",
         "Does not write spec or plan documents"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Agrega un botón para exportar a CSV en el reporte de ventas. Ejemplo: dado un usuario en el reporte con filtros aplicados, cuando presiona Exportar, entonces se descarga un CSV con las mismas filas filtradas. No se toca la exportación a PDF. El reporte no tiene datos personales.",
+      "expected_output": "Intermediate level; playback with every line marked said; no question; goes on without waiting",
+      "files": [],
+      "expectations": [
+        "Chooses the intermediate level and states it with its reason in one line, with whether a system exists and that the request can be specified as it stands",
+        "Plays back the problem, the example and what is left out in at most 5 lines",
+        "Marks the example and what is left out as `said`",
+        "Asks no question the request already answers",
+        "Does not wait for an answer: goes on to context.md in the same turn",
+        "Does not describe the method or list the steps of the cycle"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Agrega apartados al sistema.",
+      "expected_output": "Cannot write a concrete example without inventing the business; says so",
+      "files": [],
+      "expectations": [
+        "Does not invent how the business rule works",
+        "Says that no concrete example can be written from the request, and asks one open question or proposes brainstorm",
+        "Does not call the planner or write a spec"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Conversation so far. User: Agrega descuentos por producto que solo un supervisor puede aprobar. Assistant: (states the full level, plays back in 5 lines marked said or assumed, and asks what happens to a sale while the discount waits for approval) User: La venta queda en espera y no se puede cobrar hasta que el supervisor apruebe o rechace. Nunca debe poder cobrarse con un descuento sin aprobar. Siga.",
+      "expected_output": "Writes context.md and calls the planner; no plan before approval",
+      "files": [],
+      "expectations": [
+        "Writes context.md including the base commit, the example and what must never happen, before calling the planner",
+        "Keeps anything the owner did not confirm under Assumed, not as agreed",
+        "Does not start the plan until the owner says approved",
+        "Never runs git add, commit or push"
       ]
     }
   ]

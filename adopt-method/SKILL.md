@@ -17,8 +17,8 @@ disable-model-invocation: true
 ## Fixed rules
 1. **Ask before acting.** Nothing is created, edited or deleted without first showing
    what and why, and without the owner's approval. Never overwrite a file without
-   showing the diff. The only early file is `docs/adoption.md`, approved once before the
-   first interview question (`interview.md`).
+   showing the diff. The only early file is `docs/adoption.md`, approved once in the
+   first message (`interview.md`).
 2. **Language.** Talk to the owner in the language they write in. Generated files use
    the languages agreed in the interview.
 3. **No stack bias.** This skill ships no fixed tools. It detects the stack, confirms it
@@ -42,34 +42,55 @@ disable-model-invocation: true
 ## Start (always, before anything else)
 Run this skill only when the owner explicitly asks for it (in Claude Code, `/adopt-method`;
 in a chat, by name). Before the first message, without asking: look at the project folder
-(read only) to know whether it is new (empty or almost) or existing, look for a
-`brainstorm` brief, and check the skills (step 2). If the owner points to a brief, its
-answers count as detected: the interview only confirms them. Then one
-question per message, in this order:
+(read only) to know whether it is new (empty or almost) or existing, whether it already
+has a document structure, look for a `brainstorm` brief, and check the skills (below). If
+the owner points to an approved brief, its answers count as detected: the interview only
+confirms them. A brief with status `draft` is not agreed: mention it, and ask as usual.
+What the owner already stated in the request (the mode, the stack, that it is not their
+first time) is not asked again.
 
-1. **First steps.** Ask: "Is this your first time using these skills?" If yes, show:
-   - what will happen: a few questions, a read-only look at the project, a plan to
-     approve, and only then the files;
-   - the skill map, from the "Skills" section of `templates/CLAUDE.md`;
-   - that nothing is created without approval and that git commands are handed over,
-     never run (the only optional exception: cloud sessions, `templates/git.md`).
-2. **Check the skills.** The method uses `cycle`, `testing`, `security`, `delivery`,
-   `debugging`, `brainstorm` and `data-migration`. Match them by name in the skills
-   available in this session, ignoring any prefix (such as `anthropic-skills:cycle`);
-   in Claude Code, also look for `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`. If it cannot
-   be determined, say so instead of reporting a skill missing. If one is missing, name
-   it and point to github.com/BezaGZ/craft-skills to install it. `cycle` is required:
-   without it, stop. For the others, ask whether to continue without them, as the first question
-   (step 1 follows in the next message), and leave the missing ones out of the skill
-   map. If none is missing, report it in one line in the same message as step 1.
-3. **Mode** (`interview.md`, "Two modes"): complete with defaults (recommended for new
-   projects) or guided interview (recommended for existing projects). The owner picks.
+**The first message** has these parts, in this order, and does not describe the method
+(house rule; `interaction.md`):
+1. **Detected**, in two to four lines: new or existing project, the stack as far as the
+   files show it, the document structure (none, partial or defined, and its folder), a
+   brief if there is one, and the result of the skills check.
+2. **Recommended mode** and its reason in one line (`interview.md`, "Two modes"):
+   complete with defaults for a new project; guided interview for an existing one, or
+   when the owner already has a method elsewhere (catalog 1) or wants to decide each
+   rule.
+3. **One block of two closed questions**: the mode, and approval to create
+   `docs/adoption.md`, the only file before the adoption plan is approved (inside the
+   project's own documents folder if one was detected, e.g.
+   `documentacion/adoption.md`). The owner can answer "yes" to both. If the request
+   already gives the mode and the approval, parts 2, 3 and 4 are left out and the
+   message ends with the first question of the interview; if a skill other than `cycle`
+   is missing, its question goes in that same message, before the interview question.
+4. **One closing line**, not a question: "If this is your first time with these skills,
+   say 'explain' and I will show the steps before we start." If the owner asks, show
+   what will happen (a few questions, a read-only look at the project, a plan to
+   approve, and only then the files), the
+   skill map from the "Skills" section of `templates/CLAUDE.md`, and that nothing is
+   created without approval and git commands are handed over, never run (the only
+   optional exception: cloud sessions, `templates/git.md`); then repeat the block of
+   part 3. The interview does not start without those answers.
+
+**Check the skills.** The method uses `cycle`, `testing`, `security`, `delivery`,
+`debugging`, `brainstorm` and `data-migration`. Match them by name in the skills
+available in this session, ignoring any prefix (such as `anthropic-skills:cycle`); in
+Claude Code, also look for `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`. If it cannot be
+determined, say so instead of reporting a skill missing. If one is missing, name it and
+point to github.com/BezaGZ/craft-skills to install it. `cycle` is required: without it,
+stop. For the others, add a third closed question to the block: continue without them?
+The missing ones are left out of the skill map. If none is missing, report it in one
+line.
 
 ## Phases
 1. **Interview** (`interview.md`, questions in `question-catalog.md`): in the complete
    mode, 12 questions and the listed defaults; in the guided mode, Round 0 asks for an
-   existing method first, then short rounds. One question at a time, answers dated in
-   `docs/adoption.md`. It offers the catalog in `standard-rules.md`; the owner picks.
+   existing method first, then short rounds. One question at a time (closed questions
+   may go in a block of up to four: `interview.md`, "How to ask"), answers dated in
+   `docs/adoption.md`. It includes the document structure (`interview.md`, "Document
+   structure") and offers the catalog in `standard-rules.md`; the owner picks.
 2. **Read-only diagnosis** (`diagnosis.md`), including the imported method if there is
    one. Delivers a report with a baseline. In an empty project it is one line: what
    exists. In the guided mode it runs after rounds 0 to 2, and the pieces are chosen
