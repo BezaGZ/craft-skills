@@ -285,7 +285,8 @@ ASKS_ALT = ("What each skill asks you, only what the project cannot answer. brai
             "none. cycle at trivial, small and urgent level: no questions, it states the level and works. cycle "
             "at intermediate level, up to 3: the problem, one concrete example, what is left out. cycle at full "
             "level, up to 6: the same three, what must never happen, odd cases and terms. Closed questions can "
-            "come together, up to four, each with a recommended answer; a block counts as one question.")
+            "come together, up to four, each with a recommended answer; a block counts as one question. The pace "
+            "does not change these limits.")
 
 
 def what_it_asks():
@@ -325,7 +326,7 @@ def what_it_asks():
         s.y = y0 + h + 18
     s.y += 10
     s.y += s.para(M, s.y + 14, "Closed questions can come together, up to four, each with a recommended answer. "
-                  "A block counts as one question.", 23, W - 2 * M, MUTED)
+                  "A block counts as one question. The pace does not change these limits.", 23, W - 2 * M, MUTED)
     return s
 
 
@@ -341,7 +342,10 @@ CYCLE_ALT = ("A cycle, step by step, with who does each step. 1. Branch: if the 
              "spec, plan and verification, without the conversation, two rounds at most. 9. Close: the closer updates status, BACKLOG and the cycle "
              "log and proposes an ADR. Then delivery: you run the git commands. Trivial, small and urgent levels "
              "skip steps 2 to 5; trivial also skips the code review and the close. Urgent fixes first "
-             "and adds the regression test before closing.")
+             "and adds the regression test before closing. At fast pace, planning stays the same; at intermediate "
+             "level the developer does every step in one run, and intermediate and small get one code-review "
+             "round; a change in a critical area is never "
+             "affected.")
 
 
 def cycle_flow():
@@ -385,7 +389,9 @@ def cycle_flow():
     s.y += 14
     s.y += s.para(M, s.y + 10, "Trivial, small and urgent levels skip steps 2 to 5; trivial also skips the code "
                   "review and the close. At intermediate level, spec and plan are one document, reviewed and approved "
-                  "once. Urgent fixes first and adds the regression test before closing.",
+                  "once. Urgent fixes first and adds the regression test before closing. At fast pace, planning stays "
+                  "the same; at intermediate level the developer does every step in one run, and intermediate and "
+                  "small get one code-review round; a change in a critical area is never affected.",
                   22, W - 2 * M, MUTED)
     return s
 
@@ -451,9 +457,78 @@ def what_gets_created():
     return s
 
 
+# 7. Which pace ----------------------------------------------------------------------------
+
+PACE_ALT = ("Which pace. First: does the change touch a critical area, such as money, "
+            "permissions, personal data, a migration with production data or secrets? If yes, standard, always, "
+            "even in a fast project. If not: does the project have users in production, or would a mistake be "
+            "costly to correct? If yes, standard. If not, for example a prototype, an internal tool or a project "
+            "with no users yet, fast. At fast pace, planning stays as in standard: questions, spec, plan, the "
+            "goldfish review and your approval. Only building is faster: at intermediate level the developer does "
+            "every step in one run, and at intermediate and small level the code review gets one round, after "
+            "which you accept or dismiss each finding.")
+
+
+def which_pace():
+    s = Svg("Which pace", PACE_ALT)
+    s.header("CRAFT-SKILLS · PACE", "Which pace",
+             "Fast plans as in standard and builds faster.")
+    qs = [("Does the change touch a critical area?", "Money, permissions, personal data, secrets…",
+           "standard, always"),
+          ("Users in production, or a costly mistake?", "A defect that reaches users costs more.",
+           "standard")]
+    for i, (q, hint, yes) in enumerate(qs, 1):
+        y0 = s.y
+        h = 132
+        s.rect(M, y0, W - 2 * M, h)
+        s.add(f'<circle cx="{M + 48}" cy="{y0 + 50}" r="24" fill="{JADE}"/>')
+        s.text(M + 48, y0 + 59, str(i), 24, TEXT, 700, anchor="middle")
+        s.text(M + 92, y0 + 58, q, 27, TEXT, 700)
+        s.text(M + 92, y0 + 98, hint, 21, MUTED)
+        bx = W - M - 262
+        s.rect(bx, y0 + 30, 236, 72, fill=BG, stroke=TONE[CLAY])
+        s.text(bx + 118, y0 + 60, "YES", 18, MUTED, anchor="middle", mono=True, spacing=2)
+        s.text(bx + 118, y0 + 88, yes, 20, TONE[CLAY], anchor="middle", mono=True)
+        s.y = y0 + h
+        s.varrow(W / 2 - 120, s.y + 4, s.y + 44)
+        s.text(W / 2 - 100, s.y + 32, "no", 20, MUTED, mono=True)
+        s.y += 48
+    y0 = s.y
+    s.rect(M, y0, W - 2 * M, 96, stroke=TONE[JADE])
+    s.text(M + 32, y0 + 44, "Prototype, internal tool, no users yet", 25, TEXT, 700)
+    s.text(M + 32, y0 + 76, "A mistake is cheap to correct.", 21, MUTED)
+    s.text(W - M - 32, y0 + 62, "fast", 26, TONE[JADE], anchor="end", mono=True)
+    s.y = y0 + 96 + 34
+    cols = [(JADE, "Same at both paces", ["Questions before the spec", "Spec and plan", "Goldfish review",
+                                         "Your \"approved\"", "Verification; you run git"]),
+            (AMBER, "Faster at fast pace", ["Intermediate: the developer does every step in one run",
+                                           "Intermediate and small: one code-review round; you accept or "
+                                           "dismiss each finding"])]
+    gap = 24
+    cw = (W - 2 * M - gap) / 2
+    y0 = s.y
+    heights = []
+    for c, title, items in cols:
+        heights.append(70 + sum(s.para_h(it, 22, cw - 74) + 8 for it in items) + 14)
+    h = max(heights)
+    for i, (c, title, items) in enumerate(cols):
+        x = M + i * (cw + gap)
+        s.rect(x, y0, cw, h)
+        s.bar(x, y0, h, c)
+        s.text(x + 30, y0 + 46, title, 23, TONE[c], 700)
+        yy = y0 + 88
+        for it in items:
+            s.add(f'<circle cx="{x + 36:.1f}" cy="{yy - 8:.1f}" r="4.5" fill="{TONE[c]}"/>')
+            yy += s.para(x + 52, yy, it, 22, cw - 74, SOFT) + 8
+    s.y = y0 + h + 28
+    s.y += s.para(M, s.y + 10, "You can switch for one cycle: \"this cycle in fast\" or \"in standard\".", 22,
+                  W - 2 * M, MUTED)
+    return s
+
+
 DIAGRAMS = [("skills-map", skills_map), ("how-it-starts", how_it_starts),
             ("request-stands", request_stands), ("what-it-asks", what_it_asks),
-            ("cycle-flow", cycle_flow), ("what-gets-created", what_gets_created)]
+            ("cycle-flow", cycle_flow), ("which-pace", which_pace), ("what-gets-created", what_gets_created)]
 
 
 def accessible(svg_text, title, alt):

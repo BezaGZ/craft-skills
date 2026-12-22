@@ -8,13 +8,14 @@ where it is written once chosen.
 | Rule | Where it lives |
 |---|---|
 | The reviewer checks every risk in the plan's table | `cycle/agents/code-reviewer.md` |
-| After each step, mark it in the plan and return | `cycle/agents/developer.md`, `cycle/SKILL.md`, step 6 |
+| After each step, mark it in the plan and return (at fast pace, intermediate level: marks each step and returns at the end of the run or on a stop; `cycle`, "Pace") | `cycle/agents/developer.md`, `cycle/SKILL.md`, step 6 |
 | The status file stays under 40 lines and 4,000 characters, with no history | `cycle/agents/closer.md`, `templates/status.md` |
 | Tests use a disposable database, separate from development | `testing/SKILL.md` |
 | Every reversible migration's rollback is tested | `data-migration/SKILL.md` |
 | No plan while the spec has `[NEEDS CLARIFICATION: …]` | `cycle/agents/planner.md` |
 | Review criterion by criterion, with a verdict on the first line | `cycle/agents/code-reviewer.md` |
 | A spec change goes spec → plan → code | `cycle/SKILL.md` |
+| A change in a critical area is never affected by the pace: full level, as in standard | `cycle/SKILL.md`, "Pace" |
 
 ## Optional
 | Rule | Why | Source | Written in |

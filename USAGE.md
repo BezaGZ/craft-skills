@@ -41,6 +41,53 @@ you run it in a chat; for C they are committed.
 4. **Back in the chat** for the next cycle: "Where did we leave off?" reads
    `docs/status.md` (in C, after you merge or pull the cycle branch).
 
+## Pace: standard or fast
+
+Your project's instructions (`AGENTS.md` or `CLAUDE.md`, "Way of working") hold one
+line: `Pace: standard` or `Pace: fast`. `/adopt-method` asks for it; without the line,
+the pace is standard.
+
+- **Standard:** the developer does one step of the plan per run, and the code review has
+  up to two rounds.
+- **Fast:** plan as in standard, build faster. The questions, the spec, the plan, the
+  goldfish review and your approval are the same. Then two things change: at
+  intermediate level the developer does all the steps of the plan in one run (it marks
+  each step, runs its tests, and stops if anything departs from the plan or a test
+  still fails after two attempts); and the code review (intermediate and small level)
+  has one round: if it asks for changes you decide on each finding (fix without a new
+  review, or dismiss), or ask for one more round.
+
+**The trade-off.** At fast pace a cycle uses fewer tokens and less time because the
+developer runs once and there is one code-review round. More defects can reach later
+steps. Use it where a mistake is cheap to correct (a prototype, an internal tool, no
+users yet); stay on standard otherwise. No figures are given because none have been
+measured: every 5 to 10 cycles `cycle` shows you the cycle log, which records the pace
+of each cycle and the defects found later.
+
+**Why planning is not shortened.** A mistake in the requirements usually costs much
+more to fix after the system is built than a mistake in the code (Sommerville, 2015,
+ch. 4); extending that to the plan and its review is a house rule.
+
+**Approving each step.** At fast pace you can still ask to approve each step; the
+developer then runs one step at a time, as in standard.
+
+**What fast never changes.** A change in a critical area (by default money,
+authentication and permissions, migrations on production data, personal data, secrets)
+is never affected: it runs at full level exactly as in standard. Verification is the
+same at both paces. You still approve with "approved". Agents still never write to git
+(cloud sessions: way C). The `security` skill still applies. If the project commits per
+green step, at fast pace you get the commit commands once per run of the developer: one
+commit that covers the steps it completed, with a message that names them. If the run
+stopped, you run that commit before the plan is changed.
+
+**To change it:** ask Claude to edit the `Pace:` line (it shows you the change first);
+the new line applies from the next cycle. Or set it for one cycle ("this cycle in fast"
+or "in standard"): in your request, for the whole cycle, or during it, from the next
+step:
+```
+This cycle in fast. [the request]
+```
+
 ## Cloud sessions (way C)
 
 Chosen in the interview (catalog 42) and written in `.claude/rules/git.md`, "Cloud
@@ -96,6 +143,8 @@ need changes; do not change them.
 Implement cycle [NNN]: the approved spec and plan are in docs/spec/[NNN-topic]/.
 Follow AGENTS.md. Stop after each step and report.
 ```
+"Stop after each step and report" makes the build go one step at a time at any pace.
+Remove that sentence to let a cycle at fast pace do all the steps in one run.
 
 ### Build an approved cycle in a cloud session (way C)
 ```

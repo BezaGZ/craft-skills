@@ -6,6 +6,11 @@ will know about the conversation.
 ## Base commit
 `<output of git rev-parse HEAD before any change>`
 
+## Pace
+`standard | fast`: the effective pace of this cycle. `standard` whenever the level is
+full (critical area). Otherwise the owner's choice for this cycle or, without one, the
+`Pace:` line of the project's instructions; `standard` if there is neither.
+
 ## The owner's request, in their words
 > (copy it as written, not summarized)
 

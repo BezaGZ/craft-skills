@@ -28,10 +28,14 @@ only there:
   branch, commits the cycle's documents (`docs/spec/NNN-topic/`, the status file,
   `docs/questions.md`) and pushes it. The cloud session starts from that branch.
 - **During:** the session works on that branch. With commit per green step, it commits
-  locally after each step without waiting; it pushes nothing yet.
+  locally after each step without waiting (in a cycle at fast pace, once per run of the
+  developer; for the files of a step left unfinished, `cycle` skill, step 6); it pushes
+  nothing yet.
 - **At the end, after the close (step 9):** one push of that branch, including the
-  closer's updates. If the review did not reach `PASS` after two rounds, it still pushes,
-  with the status line saying "Not passed" and why; the owner decides.
+  closer's updates. If the review did not reach `PASS` after two rounds (at fast pace:
+  after its single round, unless the owner accepted or dismissed every finding, which
+  counts as `PASS`; asking for one more round does not), it still pushes, with the
+  status line saying "Not passed" and why; the owner decides.
 - **Never:** another branch, the main branch, tags, or pull requests. The owner reviews,
   opens the pull request if any and merges. A later fix goes on a new branch the owner
   names, such as `[claude/]cycle-NNN.1`.
@@ -61,7 +65,9 @@ first deployment.]
 - [Agreed format. E.g.: Conventional Commits 1.0.0, conventionalcommits.org.]
 - [Message language.]
 - [One commit per green step of the plan (recommended: small, easy to revert; DORA,
-  "Working in small batches") | one commit per cycle.]
+  "Working in small batches"; in a cycle at fast pace, one commit per run of the
+  developer, covering the steps it completed: `cycle` skill, step 6) | one commit per
+  cycle.]
 
 ## Authorship
 - [Author.] [Whether AI traces are allowed in commits and pull requests.]

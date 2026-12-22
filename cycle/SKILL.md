@@ -27,11 +27,15 @@ description: "Work cycle with the Elephant-Goldfish model: context, spec, plan, 
 - Anthropic, *Best practices for Claude Code*, code.claude.com/docs (give the model a way
   to verify its work; start fresh after repeated failed corrections).
 - Claude Code documentation on subagents and skills, code.claude.com/docs.
+- Boehm, B. and Turner, R. (2003). *Balancing Agility and Discipline: A Guide for the
+  Perplexed*, Addison-Wesley: criticality (what a defect can cost) is one of five
+  factors, with size, dynamism, personnel and culture, that decide how much discipline
+  a project needs. Hence a pace per project, and critical areas that no pace relaxes.
 
 House rules of the method, with no external source: the five levels, the limit of two
 review rounds and of two failed attempts per step, the word "approved", blocking the
-plan while questions remain open, the intake of step 2 with its limits, and the cycle
-log.
+plan while questions remain open, the intake of step 2 with its limits, the cycle
+log, and the two paces with what `fast` changes (planning is never shortened).
 
 ## Language
 Talk to the owner in their language; write documents in the language set in the
@@ -76,11 +80,12 @@ the commands and the owner runs them. Only exception: cloud sessions, as the pro
 instructions. Defaults: money calculations, authentication and the permission model,
 migrations on tables with production data, exposure of personal data, secrets.
 **A change that touches a critical area is never trivial or small**; only urgent
-overrides full.
+overrides full. Such a change is never affected by the pace ("Pace").
 
 **Who chooses.** The main session states the level and its reason in one line; the owner
-can change it. When in doubt between trivial and small, small; between small and
-intermediate, intermediate. A major dependency update or one with a security fix is
+can change it. The same line names the effective pace ("Pace" below).
+When in doubt between trivial and small, small; between small and intermediate,
+intermediate. A major dependency update or one with a security fix is
 intermediate at least.
 
 At intermediate and full level, the same line says whether a system already exists (the
@@ -102,11 +107,106 @@ reviewed and approved once. Fixed
 message at that level: *"Read only `docs/spec/NNN-topic/spec.md` and review the spec and
 the plan sections according to your instructions."*
 
+## Pace
+How fast a cycle is built, apart from its level. Two values: `standard` (this file as
+written) and `fast`: the cycle is planned as in standard and built faster. At fast pace
+the developer does all the steps in one run (at intermediate level) and the code review
+has one round, so a cycle uses fewer tokens and less time, but more defects can reach
+later steps. Fast is for work where a mistake is cheap to correct. Not measured yet: the
+cycle log compares the two (step 9).
+
+**Where it is set.** The line `Pace: standard | fast` in the "Way of working" section of
+the project's instructions. No such line means standard. Only the owner changes it: for
+the project, by asking to edit that line, which applies from the next cycle on and
+leaves a cycle in progress as it is; for one cycle, by saying so ("this cycle in fast",
+"this cycle in standard"), which does not edit the instructions. Only that phrase
+changes the current cycle: it applies from the next step on, and the main session
+updates `context.md` and the status line. The main session may recommend a pace; it
+never switches on its own.
+
+**Effective pace.** The pace a cycle really runs at. Take the first of these that
+exists: what the owner said for this cycle; the pace in the "Active cycle" line of the
+status; the "Pace" section of the cycle's `context.md`; the project's `Pace:` line.
+Then: it is `fast` only if that value is fast and the level is intermediate or small;
+at trivial, full and urgent level it is always `standard`. The main session writes the
+effective pace in the level line and, where they exist, in `context.md` and the status
+line, and gives it to the closer for the cycle log; the planner copies it from
+`context.md` to the spec header.
+
+**What fast changes.** At fast pace, these two things and nothing else:
+
+| | Standard | Fast |
+|---|---|---|
+| 1. Build (intermediate) | One developer run per step of the plan | One developer run for all the steps |
+| 2. Code review rounds (intermediate, small) | Two at most | One; on `CHANGES NEEDED` the owner decides on each finding |
+
+At small level only item 2 applies: it has no plan, and the developer already does the
+task in one run.
+
+1. **One run.** The main session launches the developer once, with this line added to
+   the task: *"Fast pace: do every pending step of the plan in this run, in order."*
+   The developer works each step as in step 6 (red, green, refactor; the affected
+   tests; the "Done when:" line), marks it in the plan as soon as it is done and goes
+   on to the next without returning. It stops and returns at once, with the completed
+   steps marked, in these cases: a deviation from the plan, something unplanned, a test
+   that still fails after two attempts on the same step, or a step that turns out to
+   touch a critical area (then the cycle becomes full level at standard pace, as
+   below).
+   The main session then follows step 6 and "Changing an approved plan" as written, and
+   a new developer does the remaining steps in one run. When the run ends, the main
+   session reports every step to the owner, and step 7 runs as in standard. If the
+   owner asked to approve each step, the steps run one at a time, as in standard.
+2. **One round.** The code reviewer runs once.
+   - `PASS`: there is nothing to decide; go on to step 9.
+   - `CHANGES NEEDED`: the main session shows the owner the findings and waits. The
+     owner decides on each finding, as in "Findings of any review": accept it (the
+     developer fixes it and step 7 runs again, with no new review) or dismiss it, with
+     the reason. Or the owner asks for one more round: the developer fixes, step 7 runs
+     again and the reviewer runs a second time; after that the owner decides, as in
+     step 8.
+
+   The decision is recorded in `review.md`; at small level, which has no cycle folder,
+   in the summary the main session gives the closer and in the cycle-log line (findings
+   accepted and dismissed). Where this file requires the verdict `PASS` (the push in
+   step 6, the definition of done), only this counts the same: every finding accepted
+   or dismissed, the accepted fixes done and step 7 green. Asking for one more round
+   does not count. In a cloud session the push follows `.claude/rules/git.md`, "Cloud
+   sessions".
+
+**What no pace changes.**
+- **Planning.** The intake and its limit of questions (step 2), the spec, the plan, the
+  goldfish review and the owner's approval with the word "approved" are the same at
+  both paces. Reason: fixing a requirements problem after the system is built usually
+  costs much more than fixing a coding error (Sommerville, 2015, ch. 4, requirements
+  validation); applying that to the plan as well is a house rule.
+- **A change in a critical area is never affected.** It runs at full level exactly as
+  in standard: one developer run per step and two code-review rounds. The level line
+  says so: "full level, standard pace (critical area: …)".
+- **A fast cycle that turns out to touch a critical area** (found at any step, at
+  intermediate or small level) becomes full level at standard pace from that point. The
+  main session says so, writes or updates `context.md` and updates the status line; it
+  completes the intake of full level (step 2, with up to 6 questions in all); the
+  planner writes or updates `spec.md` and `plan.md`; the goldfish reviews each; and the
+  owner approves again. Nothing more is built before that approval; then the build goes
+  one step per run and the code review has two rounds.
+- Trivial, full and urgent levels: nothing changes at any pace.
+- Verification (step 7): the same at both paces, including after every fix.
+- Neither the agents nor the main session write to git.
+- The `security` skill applies whenever the change calls for it.
+
+Limiting fast to changes outside the critical areas is a house rule.
+
+**Not part of fast.** A lighter model for the reviewers would save more, but is not
+recommended yet: nothing measures what those reviews would miss. The agents keep the
+model the project chose.
+
 ## Where the cycle is
 At each step of a small, intermediate, full or urgent cycle, the main session updates one
-line in the status file: `Active cycle: NNN topic, level, step N` (small and urgent use
-the date and a short topic instead of NNN). A new session reads it and continues from
-there. The closer sets it back to `Active cycle: none`. Trivial changes do not use it.
+line in the status file: `Active cycle: NNN topic, level, pace, step N`, where pace is
+the effective pace, always written: `standard pace` or `fast pace` ("Pace"). Small and
+urgent use the date and a short topic instead of NNN. A new session reads it and
+continues from there. The closer sets it back to `Active cycle: none`. Trivial changes do
+not use it.
 
 ## Findings of any review
 The main session routes each finding of the goldfish or the code reviewer: a defect goes
@@ -149,20 +249,19 @@ the "Active cycle" line from there.
    line `said` (the owner's words) or `assumed` (your proposal, with its reason). Do not
    describe the method. The limit is for this first playback: what the owner adds later,
    and the full-level items of 3, go to `context.md`, not into it.
-3. **Ask** only for a line you could not write without inventing a business fact: at
-   most 3 questions at intermediate level, 6 at full. At full level also cover, if the
-   request does not say: what must never happen, odd cases the owner already knows, and
-   terms to define. Open questions go one per message; closed questions that do not
-   depend on each other may go together, up to four in one message, each with the
-   recommended option first (a block counts as one question).
+3. **Ask** only for a line you could not write without inventing a business fact: at most
+   3 questions at intermediate level, 6 at full. At full level also cover, if the request
+   does not say: what must never happen, odd cases the owner already knows, and terms to
+   define. Open questions go one per message; closed questions that do not depend on each
+   other may go together, up to four in one message, each with the recommended option
+   first (a block counts as one question).
 4. **Stop** when those lines are written (at full level they include what must never
-   happen, and the odd cases and terms when the change has any), the owner says to go
-   on, or the limit is reached. What is still open goes to the planner as an open
-   question. Wait for the owner only if you asked something or an `assumed` line would
-   be costly to get wrong (data, money, permissions, a public contract); otherwise show
-   the playback and go on.
-   After two answers in a row of "I don't know" or "you decide", stop asking: propose
-   defaults and note in `docs/questions.md` who can answer.
+   happen, and the odd cases and terms when the change has any), the owner says to go on,
+   or the limit is reached. What is still open goes to the planner as an open question.
+   Wait for the owner only if you asked something or an `assumed` line would be costly to
+   get wrong (data, money, permissions, a public contract); otherwise show the playback
+   and go on. After two answers in a row of "I don't know" or "you decide", stop asking:
+   propose defaults and note in `docs/questions.md` who can answer.
 
 If the playback cannot be written at all (no example without inventing the business),
 say so and propose `brainstorm`; if that skill is not available, ask one open question
@@ -181,12 +280,12 @@ only those (project instructions, "Limits"); any other file still needs approval
 
 Then the main session writes `docs/spec/NNN-topic/context.md` from
 `templates/context.md`: the base commit (output of `git rev-parse HEAD` before any
-change), the owner's request in their words, the goal, the example, at full level what
-must never happen, the odd cases and the terms to define, what was agreed with the
-owner, what is only assumed, the open questions (what passed the limit or stayed
-unanswered), constraints, what was ruled out, and which skills apply. Without it the
-planner does not start. When calling the planner, the main session gives it the absolute
-paths of `templates/spec.md` and `templates/plan.md`, of each skill listed in
+change), the effective pace, the owner's request in their words, the goal, the example,
+at full level what must never happen, the odd cases and the terms to define, what was
+agreed with the owner, what is only assumed, the open questions (what passed the limit or
+stayed unanswered), constraints, what was ruled out, and which skills apply. Without it
+the planner does not start. When calling the planner, the main session gives it the
+absolute paths of `templates/spec.md` and `templates/plan.md`, of each skill listed in
 `context.md`, and of `adopt-method/architecture.md`. The planner reads the documents
 linked in the context (brief, debug log).
 
@@ -241,14 +340,25 @@ One step at a time. For each test on the list: red, green, refactor. The develop
 one step, runs the affected tests, marks it in `plan.md` and returns. The main session
 reports it to the owner and launches the next step, unless there was a deviation or the
 owner asked to approve each step. If something unplanned shows up: stop and report.
+At fast pace the developer does all the steps in one run ("Pace", item 1), unless the
+owner asked to approve each step.
 
 - **Commit per green step**, if the project chose it (`.claude/rules/git.md`): after each
   green step the main session hands over the short form of `delivery` (`git status
   --short`, then `git add` and `git commit`) and waits for "done" before the next step.
-  In a cloud session, it commits locally itself (`git.md`, "Cloud sessions").
-  Nothing is pushed until the code review says `PASS`, except in the cloud-session
-  case of `git.md`. Small commits are easy to review
-  and revert (DORA, small batches).
+  In a cloud session, it commits locally itself (`git.md`, "Cloud sessions"). When the
+  developer does the steps in one run (fast pace), there is no stop between steps, so
+  there is one commit per run: when the run ends or stops, the main session hands over
+  that short form once, as one commit that covers the completed steps, with a message
+  that names them; files of a step left unfinished stay out. If one of those files was
+  also changed by a completed step, the main session points it out and the owner decides:
+  include the whole file, or wait. It waits for "done" before step 7 or, if the run
+  stopped, before the plan is changed or a developer is launched again (in a cloud
+  session, one local commit per run). If the owner asked to approve each step, the commit
+  is per step again. The owner still runs every commit. Nothing is pushed until the code
+  review says `PASS` (at fast pace, or every finding accepted or dismissed by the owner:
+  "Pace", item 2), except in the cloud-session case of `git.md`. Small commits are easy
+  to review and revert (DORA, small batches).
 - **Documents of `docs/design/`** that the plan's "Design" section names are updated by
   the developer, as steps of the plan.
 - **Two failed attempts** on the same step: stop. The planner rewrites or splits the
@@ -289,20 +399,24 @@ Verification results: <pasted by the main session>."*
 
 Findings: see "Findings of any review". On `CHANGES NEEDED`, the developer fixes, step 7
 runs again and the review repeats. Two rounds at most; after that the owner decides.
+At fast pace, at small and intermediate level, there is one round ("Pace", item 2).
 
 ## 9. Close — `closer`
-The main session gives the closer a summary of what was decided and, at urgent and
-small levels (no cycle folder), the level, review rounds, findings accepted and
-dismissed, and the debug log if there is one. At trivial level there is no closer.
-The closer updates the project status, the BACKLOG and the roadmap if any,
-adds one line to `docs/cycle-log.md`, and proposes an ADR if a decision was made. With
-the owner's approval, the main session applies what the closer proposes: moving a rule
-to `CLAUDE.md` and moving closed documents to `docs/archive/` (fixing the links to
-them). Then the main session uses the `delivery` skill.
+The main session gives the closer a summary of what was decided, the effective pace
+and, at urgent and small levels (no cycle folder), the level, review rounds, findings
+accepted and dismissed, and the debug log if there is one. At trivial level there is no
+closer. The closer updates the project status, the BACKLOG and the roadmap if any, adds
+one line to `docs/cycle-log.md`, and proposes an ADR if a decision was made. With the
+owner's approval, the main session applies what the closer proposes: moving a rule to
+`CLAUDE.md` and moving closed documents to `docs/archive/` (fixing the links to them).
+Then the main session uses the `delivery` skill.
 
 Every 5 to 10 cycles, the main session shows the owner the cycle log: levels used,
-review rounds, findings dismissed, defects found later. The method is adjusted with
-data, not impressions.
+pace, review rounds, findings dismissed, defects found later. If the project has cycles
+at both paces, it compares the defects found later in each, counting only intermediate
+and small cycles (the only levels fast changes), and says what it sees; the owner
+decides whether to change the `Pace:` line. The method is adjusted with data, not
+impressions.
 
 ## Changing an approved spec
 Within a cycle the spec leads the code (house rule; compare "spec-first" in Böckeler,
@@ -327,7 +441,9 @@ one round (house rule).
 - [ ] No "Pending decision" left in the plan.
 - [ ] Verification green (or reported, if there is no CI).
 - [ ] No `[NEEDS CLARIFICATION: …]` left in the spec.
-- [ ] Review verdict `PASS`.
+- [ ] Review verdict `PASS` (at fast pace, or every finding of the single round accepted
+      and fixed, or dismissed by the owner; recorded in `review.md`, at small level in
+      the cycle-log line. Asking for one more round does not count).
 - [ ] Accessibility and UI text per the project's rules, if there is a UI.
 - [ ] No secrets, real data or personal data in code or logs.
 - [ ] Status, BACKLOG and ADRs up to date.

@@ -78,6 +78,7 @@ area exists in the project.
 | 40 | Fixed points of the risk table in this project (default: app actually starts, transactions, permissions and scope, existing data, affected screens) | A, P1 | Mandatory rows of every plan | Plan template | House rule |
 | 41 | Verification commands per area; affected tests during each step and the full suite at verification | A, P1 | Definition of "ready for commit" | `CLAUDE.md`, "Verification"; `rules/` | Google, *Engineering Practices* |
 | 42 | Git: branch flow, commit format, who runs git, one commit per green step or per cycle, AI traces, cloud sessions (commits only to the cycle branch) | A, P1 | Git rules and attribution | `rules/git.md`; `settings.json` | Conventional Commits 1.0.0; DORA, small batches |
+| 48 | Pace: standard or fast? (numbered 48 so the other numbers keep their meaning; how to ask it: `interview.md`, "Pace") | A, P1 | How a cycle is built and reviewed outside the critical areas; planning is the same at both | `CLAUDE.md`, "Way of working", line `Pace:` | Boehm and Turner (2003): criticality is one of five factors that decide how much discipline fits; fixing a requirements problem after the system is built usually costs much more than fixing a coding error (Sommerville, 2015, ch. 4, requirements validation), so planning is not shortened; the two paces are a house rule |
 
 ## Quality, documentation and delivery
 | # | Question | Applies | Decides | Written in | Source |

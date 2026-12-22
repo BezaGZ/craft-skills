@@ -26,6 +26,12 @@ not, do not start. At urgent and small level, build only what the task describes
   suite runs at verification. Then mark it as done in `plan.md` (or the plan section of `spec.md` at
   intermediate level) with `- [x]` and return; the main session decides whether to
   continue.
+- Only if the task says "Fast pace: do every pending step of the plan in this run": do
+  not return after each step. Mark the step, go on to the next in order, and return
+  when all are done. Still stop and return at once, with the completed steps marked,
+  on a deviation from the plan, on anything unplanned, after two failed attempts on
+  the same step, or if a step turns out to touch a critical area (project
+  instructions, "Critical areas").
 
 ## When something fails
 - Fix the root cause, not the symptom.
@@ -43,4 +49,5 @@ not, do not start. At urgent and small level, build only what the task describes
 
 ## Handover
 Completed steps, tests written with their criterion or risk, verification result and
-deviations from the plan.
+deviations from the plan. If you stopped in the middle of a step, list the files that
+unfinished step touched.

@@ -7,6 +7,22 @@ method.
 ## [Unreleased]
 
 ### Added
+- Pace per project: a line `Pace: standard | fast` in the project's instructions
+  (`adopt-method/templates/CLAUDE.md`, "Way of working"), asked in the interview with a
+  recommendation (catalog 48; `interview.md`, "Pace") and changeable at any time or for
+  one cycle. `cycle` gains a "Pace" section: at fast pace a cycle is planned as in
+  standard (same questions, spec, plan, goldfish review and approval) and built faster:
+  at intermediate level the developer does all the steps in one run, stopping on any
+  deviation, and the code review at intermediate and small level has one round. With
+  commit per green step, a fast run hands over one commit for the steps it completed. A
+  change in a critical area is never affected: it runs at full level as in standard.
+  The cycle log records the pace; `templates/context.md` and `templates/spec.md` name
+  it. Projects adopted before this change must copy `cycle/agents/closer.md` and
+  `cycle/agents/developer.md` again into `.claude/agents/`. Explained in README ("Pace:
+  standard or fast") and `USAGE.md`; cases added in `evals/cycle` and
+  `evals/adopt-method`. Sources: Boehm and Turner (2003) for criticality; Sommerville
+  (2015), ch. 4, for not shortening the planning; the paces are house rules, not yet
+  measured.
 - `adopt-method/interaction.md`: the shared protocol for starting and asking, used by
   `brainstorm`, `cycle` and `adopt-method`: shape of the first message, where the request
   stands (does a system exist; can one concrete example be written), ask or recommend,
@@ -28,10 +44,11 @@ method.
 - `brainstorm`: a stop rule, and an optional draft brief kept during the conversation.
 - `USAGE.md`: four ways to work (Claude Code; Claude app + Claude Code; Claude app +
   cloud sessions; Claude app only) and message templates.
-- README: six diagrams as images at full width (`assets/skills-map.svg`,
+- README: seven diagrams as images at full width (`assets/skills-map.svg`,
   `how-it-starts.svg`, `request-stands.svg`, `what-it-asks.svg`, `cycle-flow.svg`,
-  `what-gets-created.svg`); a section "How a skill talks to you" in three parts and one
-  "A cycle, step by step". `scripts/diagrams.py` rebuilds them; `.gitignore` ignores `__pycache__/`.
+  `which-pace.svg`, `what-gets-created.svg`); a section "How a skill talks to you" in
+  three parts and one "A cycle, step by step". `scripts/diagrams.py` rebuilds them;
+  `.gitignore` ignores `__pycache__/`.
 
 ### Changed
 - `adopt-method` starts with one message (what it detected, the recommended mode, and

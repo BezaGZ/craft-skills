@@ -1,6 +1,7 @@
 # NNN. Cycle title
 
 - Level: intermediate | full
+- Pace: standard | fast (`standard` whenever the level is full: critical area)
 - Status: draft | approved (YYYY-MM-DD)
 - Branch: [if the project uses branches]
 

@@ -34,7 +34,10 @@ below are the order of asking; "catalog N" refers to `question-catalog.md`.
 9. Catalog 41: verification commands, proposed from the stack's official documentation
    and confirmed.
 10. Catalog 42: git flow, commit format, commit per green step or per cycle, AI traces,
-    and whether cloud sessions will build (USAGE.md, way C).
+    and whether cloud sessions will build (USAGE.md, way C). Catalog 42 is one compound
+    row and counts as one closed question; catalog 48, the pace, is a separate closed
+    question in the same message, after it ("Pace" below). The pace question does not
+    count among the 12.
 11. Catalog 47: is it delivered to a client as a clean copy?
 12. From the answers above, a shortlist: which rules can never be skipped? They go to
     "Rules that never break" in `AGENTS.md` (last section of `question-catalog.md`).
@@ -85,6 +88,32 @@ Rule placeholders that no question answered are never invented: each becomes an 
 - Questions and their numbers come from `question-catalog.md`; each says what it decides
   and where the answer is written.
 
+## Pace
+Catalog 48. One closed question with two options, the recommended one first and its
+reason in one line taken from the answers already given:
+
+| Option | What it means | Recommend when |
+|---|---|---|
+| **Standard** | The developer does one step of the plan per run, and the code review has up to two rounds | By default; always when the project has users in production, or handles money, personal data or permissions in most of its changes |
+| **Fast** | Plan as in standard, build faster: same questions, spec, plan, goldfish review and approval; then the developer does all the steps in one run and the code review has one round | The project is a prototype or lower risk: no users in production yet, and a mistake is cheap to correct |
+
+Say both sides in the question, without figures: at fast pace a cycle uses fewer tokens
+and less time because the developer runs once and there is one code-review round, but
+more defects can reach later steps. Also say what the choice does not change: the
+planning (fixing a requirements problem after the system is built usually costs much more
+than fixing a coding error: Sommerville, 2015, ch. 4, requirements validation), a change
+that touches a critical area (never affected: full level, as in standard), the owner's
+approval with "approved", and that agents never write to git. And that it is not final:
+the owner can change the line at any time, or say "this cycle in fast" (or "in standard")
+for one cycle.
+
+The answer is written as the line `Pace: standard` or `Pace: fast` under "Way of working"
+in the project's instructions (`templates/CLAUDE.md`). An imported method that already
+sets a pace keeps its value: confirm it in one line instead of asking. If the owner says
+"you decide", write `Pace: standard`. (Criticality as a factor for how much discipline
+fits: Boehm and Turner, *Balancing Agility and Discipline*, 2003; the two paces and their
+contents are house rules, not yet measured.)
+
 ## Document structure
 Detected before the first message and in the diagnosis (`diagnosis.md`, "Documentation");
 proposed in the complete mode after question 4, in the message of question 5 when that
@@ -124,7 +153,7 @@ A reason without a verifiable source is labeled a house rule (fixed rule 4).
 
 | Piece | Catalog questions |
 |---|---|
-| Always, whatever the pieces | 14 (languages), 39 (criteria format), 40 (fixed risk rows), 41 (verification), 42 (git), 46 (documents), and the round 6 questions: working alone or with others, recurring traps, optional rules, critical areas, models |
+| Always, whatever the pieces | 14 (languages), 39 (criteria format), 40 (fixed risk rows), 41 (verification), 42 (git), 46 (documents), 48 (pace), and the round 6 questions: working alone or with others, recurring traps, optional rules, critical areas, models |
 | Testing (always included) | 37, 38, 43, 44 |
 | Standardization | 9 to 13, 15, 16 |
 | Security | 17 to 25, 27 to 29 |
@@ -142,7 +171,7 @@ A reason without a verifiable source is labeled a house rule (fixed rule 4).
 | 3 | Standardization | Catalog 9 to 16 |
 | 4 | Security | Catalog 17 to 24 and 26 to 29. ASVS level: L1 minimum, L2 the target for most applications, L3 highest assurance; when in doubt, L2 (`security` skill) |
 | 5 | Requests and API (if there is one) | Catalog 30 to 35 |
-| 6 | Way of working, delivery and models | Catalog 38 to 42 and 45 to 47, plus the questions below |
+| 6 | Way of working, delivery and models | Catalog 38 to 42, 45 to 47 and 48 (pace, after the critical areas are confirmed), plus the questions below |
 
 Round 6 questions not in the catalog:
 - Working alone or with others? → Weight of human review and of the repository server.

@@ -87,10 +87,11 @@ line.
 ## Phases
 1. **Interview** (`interview.md`, questions in `question-catalog.md`): in the complete
    mode, 12 questions and the listed defaults; in the guided mode, Round 0 asks for an
-   existing method first, then short rounds. One question at a time (closed questions
-   may go in a block of up to four: `interview.md`, "How to ask"), answers dated in
+   existing method first, then short rounds. One question at a time (closed questions may
+   go in a block of up to four: `interview.md`, "How to ask"), answers dated in
    `docs/adoption.md`. It includes the document structure (`interview.md`, "Document
-   structure") and offers the catalog in `standard-rules.md`; the owner picks.
+   structure") and the project's pace (`interview.md`, "Pace"), and offers the catalog in
+   `standard-rules.md`; the owner picks.
 2. **Read-only diagnosis** (`diagnosis.md`), including the imported method if there is
    one. Delivers a report with a baseline. In an empty project it is one line: what
    exists. In the guided mode it runs after rounds 0 to 2, and the pieces are chosen

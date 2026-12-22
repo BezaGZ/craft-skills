@@ -42,6 +42,12 @@ Use them without being asked; the owner can also call one with `/<skill>`.
   decisions").
 - Explaining something technical: plain explanation first, an example from this project,
   the official source. No file is modified while explaining.
+- Pace: [standard | fast]. At fast pace a cycle is planned as in standard and built
+  faster: at intermediate level the developer does all the steps in one run, and the
+  code review has one round. Less time and fewer tokens, but more defects can reach
+  later steps. A change in a critical area is never affected: full level, as in
+  standard. Only [owner] changes this line, or says "this cycle in fast" (or "in
+  standard") for one cycle (`cycle` skill, "Pace").
 
 ## Verify before asserting
 - Before stating how something works, read the file or the official documentation.

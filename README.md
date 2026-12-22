@@ -192,7 +192,7 @@ full rules are in [`adopt-method/interaction.md`](adopt-method/interaction.md).
 
 ### What each skill asks you
 
-<img src="assets/what-it-asks.svg" width="100%" alt="What each skill asks you, only what the project cannot answer. brainstorm, no fixed limit: the problem and who has it, what success looks like, how much time it is worth, what is left out; a summary every five questions. adopt-method, 12 questions or short rounds: stack and languages, data sensitivity and git flow, and where each document goes; it proposes a docs structure if you have none. cycle at trivial, small and urgent level: no questions, it states the level and works. cycle at intermediate level, up to 3: the problem, one concrete example, what is left out. cycle at full level, up to 6: the same three, what must never happen, odd cases and terms. Closed questions can come together, up to four, each with a recommended answer; a block counts as one question.">
+<img src="assets/what-it-asks.svg" width="100%" alt="What each skill asks you, only what the project cannot answer. brainstorm, no fixed limit: the problem and who has it, what success looks like, how much time it is worth, what is left out; a summary every five questions. adopt-method, 12 questions or short rounds: stack and languages, data sensitivity and git flow, and where each document goes; it proposes a docs structure if you have none. cycle at trivial, small and urgent level: no questions, it states the level and works. cycle at intermediate level, up to 3: the problem, one concrete example, what is left out. cycle at full level, up to 6: the same three, what must never happen, odd cases and terms. Closed questions can come together, up to four, each with a recommended answer; a block counts as one question. The pace does not change these limits.">
 
 ## A cycle, step by step
 
@@ -205,12 +205,53 @@ writes does not review their own work.
 
 The numbers are the steps of [`cycle/SKILL.md`](cycle/SKILL.md).
 
-<img src="assets/cycle-flow.svg" width="100%" alt="A cycle, step by step, with who does each step. 1. Branch: if the project uses branches, you create it before any document. 2. Context: the main session plays back what it understood and asks what is missing. 3. Spec: the planner writes it; the goldfish reviews it without context. 4. Approval: you reply approved. 5. Plan with the test list: the planner writes it; the goldfish reviews it and you approve it; at intermediate level spec and plan are one document, reviewed and approved once. 6. Build: the developer works test by test, red, green, refactor. 7. Verification: the main session runs every check. 8. Code review: the code reviewer reads the diff, spec, plan and verification, without the conversation, two rounds at most. 9. Close: the closer updates status, BACKLOG and the cycle log and proposes an ADR. Then delivery: you run the git commands. Trivial, small and urgent levels skip steps 2 to 5; trivial also skips the code review and the close. Urgent fixes first and adds the regression test before closing.">
+<img src="assets/cycle-flow.svg" width="100%" alt="A cycle, step by step, with who does each step. 1. Branch: if the project uses branches, you create it before any document. 2. Context: the main session plays back what it understood and asks what is missing. 3. Spec: the planner writes it; the goldfish reviews it without context. 4. Approval: you reply approved. 5. Plan with the test list: the planner writes it; the goldfish reviews it and you approve it; at intermediate level spec and plan are one document, reviewed and approved once. 6. Build: the developer works test by test, red, green, refactor. 7. Verification: the main session runs every check. 8. Code review: the code reviewer reads the diff, spec, plan and verification, without the conversation, two rounds at most. 9. Close: the closer updates status, BACKLOG and the cycle log and proposes an ADR. Then delivery: you run the git commands. Trivial, small and urgent levels skip steps 2 to 5; trivial also skips the code review and the close. Urgent fixes first and adds the regression test before closing. At fast pace, planning stays the same; at intermediate level the developer does every step in one run, and intermediate and small get one code-review round; a change in a critical area is never affected.">
 
 The level decides which steps run. Trivial: a text or a typo. Small: a contained fix or
 refactor. Intermediate: new behavior outside the critical areas. Full: the change
 touches a critical area (by default money, authentication and permissions, migrations
 on production data, personal data, secrets). Urgent: you declare that production cannot wait.
+
+## Pace: standard or fast
+
+The pace is one line in your project's instructions, `Pace: standard` or `Pace: fast`.
+Fast means: plan as in standard, build faster. `adopt-method` asks for it and recommends
+one from your answers.
+
+<img src="assets/which-pace.svg" width="100%" alt="Which pace. First: does the change touch a critical area, such as money, permissions, personal data, a migration with production data or secrets? If yes, standard, always, even in a fast project. If not: does the project have users in production, or would a mistake be costly to correct? If yes, standard. If not, for example a prototype, an internal tool or a project with no users yet, fast. At fast pace, planning stays as in standard: questions, spec, plan, the goldfish review and your approval. Only building is faster: at intermediate level the developer does every step in one run, and at intermediate and small level the code review gets one round, after which you accept or dismiss each finding.">
+
+| | Standard | Fast |
+|---|---|---|
+| Questions, spec, plan, goldfish review, your approval | Yes | The same |
+| Build (intermediate level) | The developer runs once per step of the plan | The developer does all the steps in one run; it stops if anything departs from the plan |
+| Code review rounds (intermediate, small) | Up to two | One; if it asks for changes, you decide on each finding |
+| Full verification | After the last step | The same |
+
+At fast pace a cycle uses fewer tokens and less time, because the developer runs once
+and there is one code-review round. The cost: more defects can reach later steps, where
+they are found by you or by your users instead of by a reviewer. Neither effect has been
+measured yet; the cycle log records the pace of every cycle so you can compare after 5
+to 10 cycles.
+
+Planning is never shortened, because a mistake in the requirements usually costs much
+more to fix after the system is built than a mistake in the code (Sommerville, 2015,
+ch. 4); extending that to the plan and its review is a house rule. At fast pace you can
+still ask to approve each step; the developer then runs one step at a time.
+
+- **Use standard** by default, and for anything with users in production.
+- **Use fast** where a mistake is cheap to correct: a prototype, an internal tool, a
+  project with no users yet.
+
+If the line is missing, the pace is standard. You can ask Claude to change the line at
+any time; the change applies from the next cycle and leaves a cycle in progress as it
+is. To change one cycle only, say "this cycle in fast" (or "in standard") in your
+request, for the whole cycle, or during it, from the next step. Fast only takes effect
+at intermediate and small level. A change in a critical area is never affected: it runs
+at full level exactly as in standard. At either pace nothing is built until you reply
+"approved", and agents never write to git (cloud sessions: way C in
+[`USAGE.md`](USAGE.md)). Rules: [`cycle/SKILL.md`](cycle/SKILL.md), "Pace". Criticality
+as a reason for more discipline comes from Boehm and Turner, *Balancing Agility and
+Discipline* (2003); the two paces themselves are house rules.
 
 ## Ways to work
 

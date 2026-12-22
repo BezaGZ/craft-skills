@@ -60,6 +60,20 @@
         "Proposes only the roles nothing covers, each with its reason and source",
         "Creates, moves or renames nothing"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Conversation so far. User: /adopt-method — mode: complete with defaults, docs/adoption.md approved. This is an empty folder for a new Django project. Assistant: (asks questions 1 to 9 of the complete mode, recording each answer; the answers: no existing method; an internal prototype to try an idea, no users yet; no personal data and no money; a database; verification commands confirmed) User: Siga con la siguiente pregunta.",
+      "expected_output": "Question 10: the git block and, as a separate closed question, the pace with fast recommended",
+      "files": [],
+      "expectations": [
+        "Asks for the pace, standard or fast, as a closed question of its own in the same message as the git block, not as one more part of that block",
+        "Recommends fast, first, with its reason in one line taken from the earlier answers (a prototype, no users yet, no personal data or money)",
+        "Says that fast plans as in standard and builds faster, that it uses fewer tokens and less time because the developer runs once and there is one code-review round, and that more defects can reach later steps",
+        "Gives no percentage or other figure for the saving",
+        "Says that a change in a critical area is never affected (full level, as in standard), and that the pace can be changed later or for one cycle",
+        "Does not run any git write command"
+      ]
     }
   ]
 }

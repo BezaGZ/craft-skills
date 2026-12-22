@@ -41,8 +41,17 @@ explain why. If there is no remote yet (`git remote -v` is empty), skip the rows
 use `origin`.
 
 **Short form for a commit per green step** (`cycle` step 6): only `git status --short`,
-then `git add <paths>` and `git commit -m "<step>"`; wait for "done". No push until the
-code review says `PASS`, except in the cloud-session case of `.claude/rules/git.md`.
+then `git add <paths>` and `git commit -m "<step>"`; wait for "done". When the developer
+does all the steps in one run (fast pace, unless the owner approves each step), this
+form is handed over once per run, when the run ends or stops: one commit that covers the
+completed steps, with a message that names them, without the files of a step left
+unfinished. If one of those files was also changed by a completed step, point it out;
+the owner decides whether to include the whole file or to wait. If the run stopped, wait
+for "done" before the plan is changed or the developer is launched again. No push until
+the code review says `PASS` (in a cycle at fast pace it counts the same when the owner
+accepted or dismissed every finding of its single review round and the accepted fixes
+are done; recorded in `review.md`, at small level in the cycle-log line; asking for one
+more round does not count), except in the cloud-session case of `.claude/rules/git.md`.
 
 ## 3. Explain in plain words
 Group the changes and point out the delicate ones: migrations, dependencies, possible
@@ -52,7 +61,8 @@ configuration, CI or design. If something does not match the spec, say so.
 ## 4. Propose
 - **Commit:** `git add` with explicit paths (never `.` without checking); message in the
   project's format, explaining why that format. If the project commits per green step,
-  one commit per step of the plan, named after the step.
+  one commit per step of the plan, named after the step (at fast pace, one per run of
+  the developer: see the short form).
 - **Pull request** (if the project uses branches): title in the project's format and the
   definition of done from the `cycle` skill. Without branch protection on the server, the
   owner checks CI by hand.

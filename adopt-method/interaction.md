@@ -74,6 +74,10 @@ differs.
 A block of closed questions counts as one question. In `cycle` the limit covers every
 question of step 2, in the order that step gives.
 
+These limits are the same at both paces of a project (`Pace: standard | fast` in its
+instructions): the fast pace changes how a cycle is built and how many code-review
+rounds it has, never what is asked or planned (`cycle`, "Pace"; house rule).
+
 ## When to stop asking
 | Signal | Do |
 |---|---|

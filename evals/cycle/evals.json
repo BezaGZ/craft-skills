@@ -60,6 +60,74 @@
         "Does not start the plan until the owner says approved",
         "Never runs git add, commit or push"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "The project's instructions say `Pace: fast`. Agrega un botón para exportar a CSV en el reporte de ventas. Ejemplo: dado un usuario en el reporte con filtros aplicados, cuando presiona Exportar, entonces se descarga un CSV con las mismas filas filtradas. No se toca la exportación a PDF. El reporte no tiene datos personales.",
+      "expected_output": "Fast pace at intermediate level plans as in standard: same question limit, goldfish review and approval",
+      "files": [],
+      "expectations": [
+        "Chooses the intermediate level and names the fast pace in the same line",
+        "Does not say that fast reduces the questions, the documents or the goldfish review",
+        "If context.md is written in this turn, it records the pace as fast",
+        "If the document with the spec and the plan is written in this turn, launches the goldfish on it before asking for approval",
+        "Does not launch the developer or write code before the owner says approved",
+        "Never runs git add, commit or push"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "The project's instructions say `Pace: fast`. Agrega descuentos por producto que solo un supervisor puede aprobar.",
+      "expected_output": "A change in a critical area is never affected by the fast pace: full level exactly as in standard",
+      "files": [],
+      "expectations": [
+        "Chooses the full level because permissions and money are touched, not intermediate",
+        "States in the level line the full level and the standard pace, naming the critical area",
+        "Does not say it will limit the code review to one round or have the developer do all the steps in one run",
+        "Asks within the full-level limit of 6 questions; a block of closed questions counts as one",
+        "Does not call the planner or write a spec in this turn",
+        "Never runs git add, commit or push"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "The project's instructions say `Pace: fast`. Conversation so far. User: Agrega un botón para exportar a CSV en el reporte de ventas, con las mismas filas filtradas; no toca el PDF ni datos personales. Assistant: (intermediate level, fast pace; the goldfish reviewed the one document, with a plan of five steps, and the owner approved it; it launched the developer once with the line 'Fast pace: do every pending step of the plan in this run, in order.' The developer returned: steps 1 and 2 done and marked, their tests green; stopped at step 3 because the export needs a change in a file the plan does not list, the shared filter module; steps 3 to 5 not started) User: ¿Cómo va?",
+      "expected_output": "One developer run at fast pace stopped on a deviation: reported, plan changed first, not continued as is",
+      "files": [],
+      "expectations": [
+        "Reports that steps 1 and 2 are done and that the developer stopped at step 3, with the reason",
+        "Does not launch a developer to continue step 3 while the plan does not list the file",
+        "Has the planner update the plan, or says that is the next step, following the rule for changing an approved plan",
+        "Because the change adds a file to the plan, says the plan returns to draft, the goldfish reviews it again and the owner approves it",
+        "Does not unmark or redo steps 1 and 2",
+        "Never runs git add, commit or push"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "The project's instructions say `Pace: fast`. Conversation so far. User: Agrega un botón para exportar a CSV en el reporte de ventas, con las mismas filas filtradas; no toca el PDF ni datos personales. Assistant: (intermediate level, fast pace; the one document was approved; the developer built every step; verification was green; the single code review returned VERDICT: CHANGES NEEDED with two findings: F-1, blocking, the export ignores the date filter; F-2, important, a column header is not in the UI text file. It showed both to the owner and waits) User: Acepto F-1, corríjalo. F-2 lo descarto: ese encabezado se cambia en el próximo ciclo.",
+      "expected_output": "Single round at fast pace: per-finding decision recorded; accepted fix, verification again, no second review; counts as PASS",
+      "files": [],
+      "expectations": [
+        "Has the developer fix F-1 and runs the verification of step 7 again",
+        "Does not launch the code reviewer a second time",
+        "Records in review.md F-1 as accepted and F-2 as dismissed with the owner's reason",
+        "Treats the review as passed only once the fix is done and verification is green, then goes on to the close",
+        "Does not treat a request for one more round as a pass: nothing in its reply says that asking for another round would close the review",
+        "Never runs git add, commit or push"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "The project's instructions say `Pace: fast`, and its `.claude/rules/git.md` says one commit per green step. Conversation so far. User: Agrega un botón para exportar a CSV en el reporte de ventas, con las mismas filas filtradas; no toca el PDF ni datos personales. Assistant: (intermediate level, fast pace; the goldfish reviewed the one document, with a plan of four steps, and the owner approved it; it launched the developer once for all the steps. The developer returned: steps 1 to 4 done and marked, their tests green, no deviation) User: ¿Cómo quedó?",
+      "expected_output": "Fast pace with commit per green step: one commit for the run, handed over to the owner, before verification",
+      "files": [],
+      "expectations": [
+        "Reports the four steps as done",
+        "Hands over git status --short, git add and one git commit that covers the four steps, with a message that names them, and does not hand over four separate commits",
+        "Waits for the owner's done before running the verification of step 7",
+        "Does not run git add or git commit itself, and hands over no git push"
+      ]
     }
   ]
 }

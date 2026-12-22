@@ -35,8 +35,10 @@ over time.
 Unless a prompt says otherwise, the `evals.json` cases assume:
 - All eight skills are installed, and a subagent tool is available.
 - `cycle` cases run in a project already adopted (instructions, status and
-  `.claude/agents/` exist) that commits to its main branch, with no cycle branches and
-  no open rows in `docs/questions.md` for the area.
+  `.claude/agents/` exist) that commits to its main branch, once per cycle unless the
+  prompt says otherwise, with no cycle branches and
+  no open rows in `docs/questions.md` for the area. Its instructions say
+  `Pace: standard`, unless the prompt says they say `Pace: fast`.
 - `adopt-method` cases run in a folder that holds what the prompt describes, and nothing
   else; when the prompt calls a file approved, the approval is already given; the file
   may not exist yet.
