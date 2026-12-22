@@ -45,6 +45,13 @@ method.
   the "When needed" table of "What gets created" by `assets/what-gets-created.svg`.
 - Optional cloud-session rule (`adopt-method/templates/git.md`): a cloud session pushes
   only its own cycle branch; the git lock moves to `.claude/settings.local.json`.
+- README: reordered as what it is, why, example, installation, first steps, how it
+  works, what gets created and reference. Adds a "Why" section and a collapsed example of
+  the first reply of `cycle`; defines its terms on first use. "Which skill, when" moves
+  under "How it fits together"; the "Ways to work" table becomes a paragraph that points
+  to `USAGE.md`; "Principles" drops the two bullets repeated elsewhere; "Requirements"
+  moves right after "Installation"; "Later: project-owned copies", "Testing the skills"
+  and a collapsed "Use with other agents" move under "Reference".
 
 ## [0.1.0] - 2026-12-05
 First public release.
